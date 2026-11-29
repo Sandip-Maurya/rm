@@ -87,6 +87,13 @@ import {
   FPS as REWIND_FPS,
   TOTAL_DURATION_IN_FRAMES as REWIND_FRAMES,
 } from "./projects/project-04-dev-rewind";
+import {
+  Nexus4Keynote,
+  VIDEO_WIDTH as NEXUS_WIDTH,
+  VIDEO_HEIGHT as NEXUS_HEIGHT,
+  FPS as NEXUS_FPS,
+  TOTAL_DURATION_IN_FRAMES as NEXUS_FRAMES,
+} from "./projects/project-05-nexus4";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -899,6 +906,18 @@ export const RemotionRoot: React.FC = () => {
         fps={REWIND_FPS}
         width={REWIND_WIDTH}
         height={REWIND_HEIGHT}
+      />
+
+      <Composition
+        id="Project05-Nexus4"
+        component={Nexus4Keynote}
+        defaultProps={{
+          enableAudio: true,
+        }}
+        durationInFrames={NEXUS_FRAMES}
+        fps={NEXUS_FPS}
+        width={NEXUS_WIDTH}
+        height={NEXUS_HEIGHT}
       />
     </>
   );
