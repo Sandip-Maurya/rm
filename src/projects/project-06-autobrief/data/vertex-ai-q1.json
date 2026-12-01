@@ -1,0 +1,19 @@
+{
+  "companyName": "Vertex AI",
+  "periodLabel": "Q1 GROWTH REPORT",
+  "brandColor": "#10B981",
+  "headlineMetric": {
+    "label": "Active API Developers",
+    "value": 420,
+    "suffix": "K"
+  },
+  "trendPoints": [120, 155, 190, 235, 290, 340, 385, 420],
+  "trendLabels": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug"],
+  "highlights": [
+    "Inference latency reduced by 54%",
+    "Zero-downtime multi-region failover",
+    "Enterprise SLA uptime hit 99.99%",
+    "4x growth in batch workflow runs"
+  ],
+  "enableAudio": false
+}

@@ -74,5 +74,9 @@ Focus: **Mental models, video architecture, animation math, and prompt engineeri
 *Created as a living index. Updated as modules complete.*
 
 
+## Production Workflow
+See **[WORKFLOW.md](./WORKFLOW.md)** for the 5-stage pipeline (Practice Selection → Script & Voiceover → Scene Stills → Final Video → YouTube Metadata).
+
 ## Voice generation instruction
-Confident and energetic technology trainer speaking naturally to a YouTube Shorts and Insta Reels audience. Clear and conversational pacing with crisp pronunciation and emphasis on numbers, important words/phrases.
+- **Shorts / Reels:** Confident and energetic technology trainer speaking naturally to a YouTube Shorts and Insta Reels audience. Clear and conversational pacing with crisp pronunciation and emphasis on numbers, important words/phrases.
+- **YouTube Full Video (`Dylan`):** Confident and energetic technology trainer speaking naturally to a YouTube audience. Clear and conversational pacing with crisp pronunciation and emphasis on numbers, technical terms/phrases.

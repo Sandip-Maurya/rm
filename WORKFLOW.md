@@ -1,0 +1,44 @@
+# Video Production Workflow
+
+Every real video project in this repository follows a 5-stage reviewable pipeline so you can validate voice, pacing, and visuals before rendering the final MP4.
+
+---
+
+## Stage 1 — Visual Style & Practice Selection
+1. Review existing motion katas in `src/practices/` (`practice-01` through `practice-52`) to pick reusable patterns (e.g. `CodeHighlighter`, `WordByWord`, `Keypad/ScreenWipe`, `LeaderboardRankSwap`).
+2. Identify if any new visual mechanic or practice kata is needed before starting the project.
+3. Lock target format (`1920x1080` 16:9 full video vs. `1080x1920` 9:16 Shorts/Reels) and FPS (`30`).
+
+## Stage 2 — Script & Voiceover (Manual Review Gate #1)
+1. **Draft config:** Author the scene-by-scene narration, voice preset, and single style instruction in the project's `content/voice.json` (plus optional `content/voiceover-script.md`). Use natural spoken English (spell out symbols/punctuation like `dot`, `from`, `try, except`, `D-T-A-A`, `O-S error` for clean TTS pronunciation).
+2. **Manual generation & iteration (`bun run vo`):** Generate and iterate on voices directly via `tools/tts/qwen_generate.py` using the official `Qwen/Qwen3-TTS` defaults (`--speaker Dylan`, `--model-size 1.7B`):
+   ```powershell
+   # Generate all scenes from voice.json
+   bun run vo all
+
+   # Re-roll only scene 4 (or multiple scenes: 1 4 6)
+   bun run vo 4
+
+   # Test an instruction or text tweak into tools/tts/out/preview_*.wav without overwriting live audio
+   bun run vo 4 --preview
+   ```
+   * **Semantic scenes (~30–60s):** Keep each scene in `voice.json` as a clean semantic unit.
+   * **Manual iteration loop:** Listen to each WAV in `public/audio/<project>/`. If a scene sounds off, tweak `instruct` or phrasing in `voice.json`, preview with `--preview` (or re-roll the specific scene number) until every clip is acceptable, keeping raw Qwen WAVs untouched.
+3. **Handoff to build:** Once all scene WAVs are finalized, confirm so the video build can lock exact frame durations (`duration * fps + buffer`) and sync animation cues to the actual spoken timestamps.
+
+## Stage 3 — Scene Stills (Review Gate #2)
+1. Build modular per-scene compositions (`Part01`..`Part0N`) plus the master composition in `src/Root.tsx`, wiring exact frame durations from the reviewed audio (`duration * fps + buffer`) and syncing animation cues to spoken segments.
+2. Render representative still frames for each scene (`.\node_modules\.bin\remotion.exe still src/remotion-index.ts <CompositionId> <out.png> --frame=<frame>`) into `out/stills/<project>/`.
+3. **Review scene stills** for typography, contrast, layout balance, and safe zones before rendering video.
+
+## Stage 4 — Final Video Render (Review Gate #3)
+1. Add subtle SFX hits/transitions per scene and run `bun run typecheck`.
+2. Render individual sub-videos (`out/parts/<project>/scene01.mp4` .. `scene0N.mp4`) so any later revision only re-renders the changed scene, then stitch with `ffmpeg -f concat -c copy` into `out/<project>.mp4`.
+3. **Watch the full rendered MP4** with audio to verify sync, transitions, and readability.
+
+## Stage 5 — YouTube Upload Metadata
+Prepare a `metadata.md` alongside the project (or in `src/projects/<project>/content/metadata.md`) containing:
+- **Titles:** 2–3 high-CTR title options
+- **Description:** Hook, concise summary, chapter timestamps matching final scene timings, and links/resources
+- **Thumbnails (2–3 alternatives):** Minimal, high-contrast options (2–4 word curiosity hook + clean focal visual, suitable for YouTube Test & Compare) with rendered PNG path(s) / `<Still>` IDs
+- **Tags:** Searchable keywords & hashtags

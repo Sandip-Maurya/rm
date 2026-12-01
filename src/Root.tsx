@@ -1,5 +1,5 @@
 import React from "react";
-import { Composition } from "remotion";
+import { Composition, Still } from "remotion";
 import { StatCard } from "./practices/practice-01-stat-card";
 import { StaggeredCascade } from "./practices/practice-02-staggered-cascade";
 import { KeyframeBanner } from "./practices/practice-03-keyframe-banner";
@@ -94,6 +94,38 @@ import {
   FPS as NEXUS_FPS,
   TOTAL_DURATION_IN_FRAMES as NEXUS_FRAMES,
 } from "./projects/project-05-nexus4";
+import {
+  AutoBrief,
+  AutoBriefSchema,
+  DEFAULT_AUTOBRIEF_PROPS,
+  VIDEO_WIDTH as BRIEF_WIDTH,
+  VIDEO_HEIGHT as BRIEF_HEIGHT,
+  FPS as BRIEF_FPS,
+  computeSceneTimings,
+} from "./projects/project-06-autobrief";
+import {
+  PythonExceptionHandling,
+  Thumbnail as ExceptionHandlingThumbnail,
+  Part01Hook,
+  Part02Hierarchy,
+  Part03Specific,
+  Part04Else,
+  Part05Finally,
+  Part06Raise,
+  Part07Outro,
+  VIDEO_WIDTH as EXC_WIDTH,
+  VIDEO_HEIGHT as EXC_HEIGHT,
+  FPS as EXC_FPS,
+  SCENE_DURATIONS as EXC_SCENES,
+  TOTAL_DURATION_IN_FRAMES as EXC_FRAMES,
+} from "./projects/python-exception-handling";
+import {
+  PythonExceptionShort,
+  VIDEO_WIDTH as EXC_SHORT_WIDTH,
+  VIDEO_HEIGHT as EXC_SHORT_HEIGHT,
+  FPS as EXC_SHORT_FPS,
+  TOTAL_DURATION_IN_FRAMES as EXC_SHORT_FRAMES,
+} from "./projects/python-exception-handling-short";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -918,6 +950,140 @@ export const RemotionRoot: React.FC = () => {
         fps={NEXUS_FPS}
         width={NEXUS_WIDTH}
         height={NEXUS_HEIGHT}
+      />
+
+      <Composition
+        id="Project06-AutoBrief"
+        component={AutoBrief}
+        schema={AutoBriefSchema}
+        defaultProps={DEFAULT_AUTOBRIEF_PROPS}
+        calculateMetadata={({ props }) => ({
+          durationInFrames: computeSceneTimings(props).total,
+        })}
+        durationInFrames={505}
+        fps={BRIEF_FPS}
+        width={BRIEF_WIDTH}
+        height={BRIEF_HEIGHT}
+      />
+
+      <Composition
+        id="PythonExceptionHandling"
+        component={PythonExceptionHandling}
+        defaultProps={{
+          enableAudio: true,
+          showSubtitles: false,
+        }}
+        durationInFrames={EXC_FRAMES}
+        fps={EXC_FPS}
+        width={EXC_WIDTH}
+        height={EXC_HEIGHT}
+      />
+
+      <Composition
+        id="ExceptionHandling-01-Hook"
+        component={Part01Hook}
+        defaultProps={{ enableAudio: true }}
+        durationInFrames={EXC_SCENES.hook}
+        fps={EXC_FPS}
+        width={EXC_WIDTH}
+        height={EXC_HEIGHT}
+      />
+
+      <Composition
+        id="ExceptionHandling-02-Hierarchy"
+        component={Part02Hierarchy}
+        defaultProps={{ enableAudio: true }}
+        durationInFrames={EXC_SCENES.hierarchy}
+        fps={EXC_FPS}
+        width={EXC_WIDTH}
+        height={EXC_HEIGHT}
+      />
+
+      <Composition
+        id="ExceptionHandling-03-Specific"
+        component={Part03Specific}
+        defaultProps={{ enableAudio: true }}
+        durationInFrames={EXC_SCENES.specificVsGeneral}
+        fps={EXC_FPS}
+        width={EXC_WIDTH}
+        height={EXC_HEIGHT}
+      />
+
+      <Composition
+        id="ExceptionHandling-04-Else"
+        component={Part04Else}
+        defaultProps={{ enableAudio: true }}
+        durationInFrames={EXC_SCENES.elseBlock}
+        fps={EXC_FPS}
+        width={EXC_WIDTH}
+        height={EXC_HEIGHT}
+      />
+
+      <Composition
+        id="ExceptionHandling-05-Finally"
+        component={Part05Finally}
+        defaultProps={{ enableAudio: true }}
+        durationInFrames={EXC_SCENES.finallyBlock}
+        fps={EXC_FPS}
+        width={EXC_WIDTH}
+        height={EXC_HEIGHT}
+      />
+
+      <Composition
+        id="ExceptionHandling-06-Raise"
+        component={Part06Raise}
+        defaultProps={{ enableAudio: true }}
+        durationInFrames={EXC_SCENES.raiseAndChain}
+        fps={EXC_FPS}
+        width={EXC_WIDTH}
+        height={EXC_HEIGHT}
+      />
+
+      <Composition
+        id="ExceptionHandling-07-Outro"
+        component={Part07Outro}
+        defaultProps={{ enableAudio: true }}
+        durationInFrames={EXC_SCENES.checklistOutro}
+        fps={EXC_FPS}
+        width={EXC_WIDTH}
+        height={EXC_HEIGHT}
+      />
+
+      <Still
+        id="PythonExceptionHandling-Thumbnail"
+        component={ExceptionHandlingThumbnail}
+        defaultProps={{ variant: "looks-harmless" as const }}
+        width={1280}
+        height={720}
+      />
+
+      <Still
+        id="PythonExceptionHandling-Thumbnail-Alt2"
+        component={ExceptionHandlingThumbnail}
+        defaultProps={{ variant: "zero-logs" as const }}
+        width={1280}
+        height={720}
+      />
+
+      <Still
+        id="PythonExceptionHandling-Thumbnail-Alt3"
+        component={ExceptionHandlingThumbnail}
+        defaultProps={{ variant: "ctrl-c" as const }}
+        width={1280}
+        height={720}
+      />
+
+      <Composition
+        id="PythonExceptionHandling-Short"
+        component={PythonExceptionShort}
+        defaultProps={{
+          enableAudio: true,
+          showSafeZone: false,
+        }}
+        durationInFrames={EXC_SHORT_FRAMES}
+        fps={EXC_SHORT_FPS}
+        width={EXC_SHORT_WIDTH}
+        height={EXC_SHORT_HEIGHT}
       />
     </>
   );

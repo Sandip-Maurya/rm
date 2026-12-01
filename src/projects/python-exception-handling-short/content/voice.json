@@ -1,0 +1,17 @@
+{
+  "space": "Qwen/Qwen3-TTS",
+  "mode": "custom",
+  "speaker": "Dylan",
+  "model_size": "1.7B",
+  "language": "English",
+  "fps": 30,
+  "instruct": "Warm, expressive senior developer telling a quick coding story on YouTube Shorts. Conversational energy, clear enunciation, and natural emphasis on contrasts.",
+  "out_dir": "public/audio/exception-handling-short",
+  "preview_dir": "tools/tts/out",
+  "scenes": {
+    "voiceover": {
+      "out": "voiceover.wav",
+      "text": "It is two A.M., production is broken, and your logs are completely empty. Why? Because someone wrote except pass! One typo, silently swallowed. Even Control-C gets trapped! Fix it with three quick habits. First: catch exact errors before general ones. Handle File Not Found Error and Value Error separately, and save except Exception for the very bottom. Second: keep try tiny! Put everything that runs after success inside else, so unrelated crashes never hide behind a file error. Third: clean up locks inside finally, it always runs! And instead of returning None, chain your failure with raise Config Error from error. Full deep dive with real examples? Link is right below!"
+    }
+  }
+}

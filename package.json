@@ -9,7 +9,9 @@
     "remotion:render": "remotion render src/remotion-index.ts",
     "start": "NODE_ENV=production bun src/index.ts",
     "build": "bun run build.ts",
-    "typecheck": "bun check"
+    "typecheck": "bun check",
+    "vo": "tools/tts/.venv/Scripts/python.exe tools/tts/qwen_generate.py --config src/projects/python-exception-handling/content/voice.json",
+    "vo:short": "tools/tts/.venv/Scripts/python.exe tools/tts/qwen_generate.py --config src/projects/python-exception-handling-short/content/voice.json"
   },
   "dependencies": {
     "@react-three/fiber": "^9.8.2",
