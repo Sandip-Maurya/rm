@@ -121,6 +121,7 @@ import {
 } from "./projects/python-exception-handling";
 import {
   PythonExceptionShort,
+  ShortThumbnail as ExceptionShortThumbnail,
   VIDEO_WIDTH as EXC_SHORT_WIDTH,
   VIDEO_HEIGHT as EXC_SHORT_HEIGHT,
   FPS as EXC_SHORT_FPS,
@@ -1082,6 +1083,30 @@ export const RemotionRoot: React.FC = () => {
         }}
         durationInFrames={EXC_SHORT_FRAMES}
         fps={EXC_SHORT_FPS}
+        width={EXC_SHORT_WIDTH}
+        height={EXC_SHORT_HEIGHT}
+      />
+
+      <Still
+        id="PythonExceptionHandling-Short-Thumbnail"
+        component={ExceptionShortThumbnail}
+        defaultProps={{ variant: "danger-trap" as const }}
+        width={EXC_SHORT_WIDTH}
+        height={EXC_SHORT_HEIGHT}
+      />
+
+      <Still
+        id="PythonExceptionHandling-Short-Thumbnail-Alt2"
+        component={ExceptionShortThumbnail}
+        defaultProps={{ variant: "zero-logs-alert" as const }}
+        width={EXC_SHORT_WIDTH}
+        height={EXC_SHORT_HEIGHT}
+      />
+
+      <Still
+        id="PythonExceptionHandling-Short-Thumbnail-Alt3"
+        component={ExceptionShortThumbnail}
+        defaultProps={{ variant: "ctrl-c-lock" as const }}
         width={EXC_SHORT_WIDTH}
         height={EXC_SHORT_HEIGHT}
       />
