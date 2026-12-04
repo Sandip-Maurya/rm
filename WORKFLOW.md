@@ -22,7 +22,11 @@ Every real video project in this repository follows a 5-stage reviewable pipelin
    # Test an instruction or text tweak into tools/tts/out/preview_*.wav without overwriting live audio
    bun run vo 4 --preview
    ```
-   * **Semantic scenes (~30–60s):** Keep each scene in `voice.json` as a clean semantic unit.
+   * **Semantic scenes (~30–60s, full 16:9 videos):** Keep each scene in `voice.json` as a clean semantic unit.
+   * **Single-shot Shorts/Reels (`<60s`, 9:16):** Generate **one continuous `voiceover.wav`** rather than per-scene clips—multiple independent Qwen3-TTS calls drift in pitch, speed, and timbre. Use a **beat-specific `instruct`** + natural conversational `text` (~105–115 words for `52–59s` runtime), then derive exact scene cut frames from pause gaps in the WAV.
+   * **Canonical Shorts Reference (`instruct` + `text`):** See [python-underscore-short/content/voice.json](src/projects/python-underscore-short/content/voice.json):
+     - **Voice & style:** `speaker: "Dylan"`, `model_size: "1.7B"`, natural contractions (`it's`), ellipses (`...`) and em-dashes (`—`) for breath pauses, and capitalized punch words (`FIVE secret jobs!`).
+     - **Beat-specific `instruct` template:** Anchor one consistent warm persona, then call out exact words for skepticism/curiosity, pauses, quieter insider asides, smiling relief, and loud surprise peaks—avoid generic one-liners like *"energetic tech trainer"*.
    * **Manual iteration loop:** Listen to each WAV in `public/audio/<project>/`. If a scene sounds off, tweak `instruct` or phrasing in `voice.json`, preview with `--preview` (or re-roll the specific scene number) until every clip is acceptable, keeping raw Qwen WAVs untouched.
 3. **Handoff to build:** Once all scene WAVs are finalized, confirm so the video build can lock exact frame durations (`duration * fps + buffer`) and sync animation cues to the actual spoken timestamps.
 

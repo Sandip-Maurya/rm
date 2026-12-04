@@ -1,0 +1,17 @@
+{
+  "space": "Qwen/Qwen3-TTS",
+  "mode": "custom",
+  "speaker": "Dylan",
+  "model_size": "1.7B",
+  "language": "English",
+  "fps": 30,
+  "instruct": "High-energy tech creator on YouTube Shorts—never flat or sleepy. Keep a bright, expressive voice with sharp pitch contrast: snap sharply on 'WAIT—', then punch loudly with excitement on 'superpowers that feel unfair!'. Keep brisk momentum with crisp pauses after 'First:', 'Second:', 'Third:', 'Fourth:', and 'And fifth:'. Lean in with intrigue on 'Zero source code?', sound amazed on 'WRITES ITS OWN SKILLS!', smile brightly on the 'EVERY animation' twist, hit firm conviction on 'killing brittle scrapers!' and 'ONE command', and finish upbeat.",
+  "out_dir": "public/audio/top-github-repos-short",
+  "preview_dir": "tools/tts/out",
+  "scenes": {
+    "voiceover": {
+      "out": "voiceover.wav",
+      "text": "Still using AI just to create code? WAIT—these FIVE GitHub repos give agents superpowers that feel unfair! First: R-E-A, Reverse Engineer Anything! Zero source code? It hooks your agent into binary analyzers and rebuilds hidden features in minutes! Second: Open Claw! Text your P-C from Telegram—it runs shell commands, fixes bugs, and even WRITES ITS OWN SKILLS! Third: Remotion! Code M-P-4 videos in React! Even wilder? EVERY animation you're watching right now was built with it! Fourth: Browser Use! This Python repo gives AI real eyes in Chrome—clicking buttons, filling forms, and killing brittle scrapers! And fifth: Mark It Down! PDFs, Excels, slides—ONE command turns ALL of it into clean AI Markdown! Which one are you cloning tonight? Comment below!"
+    }
+  }
+}

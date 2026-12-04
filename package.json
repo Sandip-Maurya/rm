@@ -11,7 +11,9 @@
     "build": "bun run build.ts",
     "typecheck": "bun check",
     "vo": "tools/tts/.venv/Scripts/python.exe tools/tts/qwen_generate.py --config src/projects/python-exception-handling/content/voice.json",
-    "vo:short": "tools/tts/.venv/Scripts/python.exe tools/tts/qwen_generate.py --config src/projects/python-exception-handling-short/content/voice.json"
+    "vo:short": "tools/tts/.venv/Scripts/python.exe tools/tts/qwen_generate.py --config src/projects/python-exception-handling-short/content/voice.json",
+    "vo:underscore": "tools/tts/.venv/Scripts/python.exe tools/tts/qwen_generate.py --config src/projects/python-underscore-short/content/voice.json",
+    "vo:repos": "tools/tts/.venv/Scripts/python.exe tools/tts/qwen_generate.py --config src/projects/top-github-repos-short/content/voice.json"
   },
   "dependencies": {
     "@react-three/fiber": "^9.8.2",
@@ -21,8 +23,10 @@
     "@remotion/three": "4.0.545",
     "@remotion/transitions": "^4.0.545",
     "bun-plugin-tailwind": "^0.1.2",
+    "lucide-react": "^1.87.0",
     "react": "^19",
     "react-dom": "^19",
+    "react-icons": "^5.7.0",
     "remotion": "^4.0.545",
     "tailwindcss": "^4.1.11",
     "three": "^0.187.0"

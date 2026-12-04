@@ -1,0 +1,17 @@
+{
+  "space": "Qwen/Qwen3-TTS",
+  "mode": "custom",
+  "speaker": "Dylan",
+  "model_size": "1.7B",
+  "language": "English",
+  "fps": 30,
+  "instruct": "Authentic, expressive human Python developer speaking to camera on YouTube Shorts, never robotic or monotonous. Maintain one consistent warm, energetic voice throughout while following these beat cues: start curious and playfully skeptical on 'just for variable names?', pause briefly after 'Hold on', then punch loudly with genuine surprise on 'FIVE secret jobs!'. Keep a lively conversational rhythm with short crisp pauses after each numbered title ('First:', 'Second:', 'Third', 'Fourth:', 'And fifth:'). Drop slightly quieter like sharing an insider secret on 'and folks always forget this', brighten with smiling relief on 'way easier to read', peak with excited emphasis on 'Python's dunder magic!', and finish warm and inviting on the final question.",
+  "out_dir": "public/audio/python-underscore-short",
+  "preview_dir": "tools/tts/out",
+  "scenes": {
+    "voiceover": {
+      "out": "voiceover.wav",
+      "text": "Think the underscore in Python is just for variable names? Hold on—it actually has FIVE secret jobs! First: throwaway values! Loop without the count? Drop an underscore—or use star-underscore to skip the middle! Second: readable numbers! Python ignores underscores in digits, so one million with underscores... is way easier to read. Third—and folks always forget this—in the Python REPL, underscore grabs your very last result! Fourth: match-case wildcard! Inside match, case underscore catches everything when nothing else matches. And fifth: naming signals! Leading means internal, trailing avoids class-underscore, and double underscores power Python's dunder magic! Which one surprised you most? Comment below, and subscribe for more Python tips!"
+    }
+  }
+}

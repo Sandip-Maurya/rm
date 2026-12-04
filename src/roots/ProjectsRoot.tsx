@@ -75,10 +75,242 @@ import {
   FPS as EXC_SHORT_FPS,
   TOTAL_DURATION_IN_FRAMES as EXC_SHORT_FRAMES,
 } from "../projects/python-exception-handling-short";
+import {
+  PythonUnderscoreShort,
+  ShortThumbnail as UnderscoreShortThumbnail,
+  UnderscorePart01Hook,
+  UnderscorePart02Throwaway,
+  UnderscorePart03Numbers,
+  UnderscorePart04Repl,
+  UnderscorePart05MatchCase,
+  UnderscorePart06Naming,
+  UnderscorePart07Cta,
+  VIDEO_WIDTH as UNDERSCORE_WIDTH,
+  VIDEO_HEIGHT as UNDERSCORE_HEIGHT,
+  FPS as UNDERSCORE_FPS,
+  SCENE_DURATIONS as UNDERSCORE_SCENES,
+  TOTAL_DURATION_IN_FRAMES as UNDERSCORE_FRAMES,
+} from "../projects/python-underscore-short";
+import {
+  TopGithubReposShort,
+  ShortThumbnail as TopGithubShortThumbnail,
+  TopGithubPart01Hook,
+  TopGithubPart02Rea,
+  TopGithubPart03OpenClaw,
+  TopGithubPart04Remotion,
+  TopGithubPart05BrowserUse,
+  TopGithubPart06MarkItDown,
+  TopGithubPart07Cta,
+  VIDEO_WIDTH as REPOS_WIDTH,
+  VIDEO_HEIGHT as REPOS_HEIGHT,
+  FPS as REPOS_FPS,
+  SCENE_DURATIONS as REPOS_SCENES,
+  TOTAL_DURATION_IN_FRAMES as REPOS_FRAMES,
+} from "../projects/top-github-repos-short";
 
 export const ProjectsRoot: React.FC = () => {
   return (
     <Folder name="Projects">
+      <Folder name="Top-Github-Repos">
+        <Folder name="Short-9x16">
+          <Composition
+            id="TopGithubRepos-Short"
+            component={TopGithubReposShort}
+            defaultProps={{
+              enableAudio: true,
+              showSafeZone: false,
+            }}
+            durationInFrames={REPOS_FRAMES}
+            fps={REPOS_FPS}
+            width={REPOS_WIDTH}
+            height={REPOS_HEIGHT}
+          />
+
+          <Composition
+            id="TopGithubRepos-01-Hook"
+            component={TopGithubPart01Hook}
+            durationInFrames={REPOS_SCENES.hook}
+            fps={REPOS_FPS}
+            width={REPOS_WIDTH}
+            height={REPOS_HEIGHT}
+          />
+
+          <Composition
+            id="TopGithubRepos-02-Rea"
+            component={TopGithubPart02Rea}
+            durationInFrames={REPOS_SCENES.rea}
+            fps={REPOS_FPS}
+            width={REPOS_WIDTH}
+            height={REPOS_HEIGHT}
+          />
+
+          <Composition
+            id="TopGithubRepos-03-OpenClaw"
+            component={TopGithubPart03OpenClaw}
+            durationInFrames={REPOS_SCENES.openclaw}
+            fps={REPOS_FPS}
+            width={REPOS_WIDTH}
+            height={REPOS_HEIGHT}
+          />
+
+          <Composition
+            id="TopGithubRepos-04-Remotion"
+            component={TopGithubPart04Remotion}
+            durationInFrames={REPOS_SCENES.remotion}
+            fps={REPOS_FPS}
+            width={REPOS_WIDTH}
+            height={REPOS_HEIGHT}
+          />
+
+          <Composition
+            id="TopGithubRepos-05-BrowserUse"
+            component={TopGithubPart05BrowserUse}
+            durationInFrames={REPOS_SCENES.browserUse}
+            fps={REPOS_FPS}
+            width={REPOS_WIDTH}
+            height={REPOS_HEIGHT}
+          />
+
+          <Composition
+            id="TopGithubRepos-06-MarkItDown"
+            component={TopGithubPart06MarkItDown}
+            durationInFrames={REPOS_SCENES.markitdown}
+            fps={REPOS_FPS}
+            width={REPOS_WIDTH}
+            height={REPOS_HEIGHT}
+          />
+
+          <Composition
+            id="TopGithubRepos-07-Cta"
+            component={TopGithubPart07Cta}
+            durationInFrames={REPOS_SCENES.cta}
+            fps={REPOS_FPS}
+            width={REPOS_WIDTH}
+            height={REPOS_HEIGHT}
+          />
+
+          <Still
+            id="TopGithubRepos-Short-Thumbnail"
+            component={TopGithubShortThumbnail}
+            defaultProps={{ variant: "unfair-5" }}
+            width={REPOS_WIDTH}
+            height={REPOS_HEIGHT}
+          />
+
+          <Still
+            id="TopGithubRepos-Short-Thumbnail-Alt2"
+            component={TopGithubShortThumbnail}
+            defaultProps={{ variant: "zero-source" }}
+            width={REPOS_WIDTH}
+            height={REPOS_HEIGHT}
+          />
+        </Folder>
+      </Folder>
+
+      <Folder name="Python-Underscore">
+        <Folder name="Short-9x16">
+          <Composition
+            id="PythonUnderscore-Short"
+            component={PythonUnderscoreShort}
+            defaultProps={{
+              enableAudio: true,
+              showSafeZone: false,
+            }}
+            durationInFrames={UNDERSCORE_FRAMES}
+            fps={UNDERSCORE_FPS}
+            width={UNDERSCORE_WIDTH}
+            height={UNDERSCORE_HEIGHT}
+          />
+
+          <Composition
+            id="PythonUnderscore-01-Hook"
+            component={UnderscorePart01Hook}
+            durationInFrames={UNDERSCORE_SCENES.hook}
+            fps={UNDERSCORE_FPS}
+            width={UNDERSCORE_WIDTH}
+            height={UNDERSCORE_HEIGHT}
+          />
+
+          <Composition
+            id="PythonUnderscore-02-Throwaway"
+            component={UnderscorePart02Throwaway}
+            durationInFrames={UNDERSCORE_SCENES.throwaway}
+            fps={UNDERSCORE_FPS}
+            width={UNDERSCORE_WIDTH}
+            height={UNDERSCORE_HEIGHT}
+          />
+
+          <Composition
+            id="PythonUnderscore-03-Numbers"
+            component={UnderscorePart03Numbers}
+            durationInFrames={UNDERSCORE_SCENES.numbers}
+            fps={UNDERSCORE_FPS}
+            width={UNDERSCORE_WIDTH}
+            height={UNDERSCORE_HEIGHT}
+          />
+
+          <Composition
+            id="PythonUnderscore-04-Repl"
+            component={UnderscorePart04Repl}
+            durationInFrames={UNDERSCORE_SCENES.repl}
+            fps={UNDERSCORE_FPS}
+            width={UNDERSCORE_WIDTH}
+            height={UNDERSCORE_HEIGHT}
+          />
+
+          <Composition
+            id="PythonUnderscore-05-MatchCase"
+            component={UnderscorePart05MatchCase}
+            durationInFrames={UNDERSCORE_SCENES.matchCase}
+            fps={UNDERSCORE_FPS}
+            width={UNDERSCORE_WIDTH}
+            height={UNDERSCORE_HEIGHT}
+          />
+
+          <Composition
+            id="PythonUnderscore-06-Naming"
+            component={UnderscorePart06Naming}
+            durationInFrames={UNDERSCORE_SCENES.naming}
+            fps={UNDERSCORE_FPS}
+            width={UNDERSCORE_WIDTH}
+            height={UNDERSCORE_HEIGHT}
+          />
+
+          <Composition
+            id="PythonUnderscore-07-Cta"
+            component={UnderscorePart07Cta}
+            durationInFrames={UNDERSCORE_SCENES.cta}
+            fps={UNDERSCORE_FPS}
+            width={UNDERSCORE_WIDTH}
+            height={UNDERSCORE_HEIGHT}
+          />
+
+          <Still
+            id="PythonUnderscore-Short-Thumbnail"
+            component={UnderscoreShortThumbnail}
+            defaultProps={{ variant: "five-jobs" }}
+            width={UNDERSCORE_WIDTH}
+            height={UNDERSCORE_HEIGHT}
+          />
+
+          <Still
+            id="PythonUnderscore-Short-Thumbnail-Alt2"
+            component={UnderscoreShortThumbnail}
+            defaultProps={{ variant: "million-trick" }}
+            width={UNDERSCORE_WIDTH}
+            height={UNDERSCORE_HEIGHT}
+          />
+
+          <Still
+            id="PythonUnderscore-Short-Thumbnail-Alt3"
+            component={UnderscoreShortThumbnail}
+            defaultProps={{ variant: "repl-secret" }}
+            width={UNDERSCORE_WIDTH}
+            height={UNDERSCORE_HEIGHT}
+          />
+        </Folder>
+      </Folder>
+
       <Folder name="Exception-Handling">
         <Folder name="Regular-16x9">
           <Composition
