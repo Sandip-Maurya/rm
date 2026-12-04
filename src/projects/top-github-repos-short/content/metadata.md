@@ -38,9 +38,9 @@ Fun fact: every animation in this Short was written in React & rendered with **R
 ---
 
 ## Thumbnail / Shorts Cover Options (9:16 Custom Stills)
-1. **Option 1 (`5 UNFAIR GITHUB REPOS` — Primary Hook):** `out/stills/top-github-repos-short/thumbnail.png` (`1080x1920`, `TopGithubRepos-Short-Thumbnail`)
+1. **Option 1 (`5 UNFAIR GITHUB REPOS` — Primary Hook):** `src/projects/top-github-repos-short/content/out/thumbnail.png` (`1080x1920`, `TopGithubRepos-Short-Thumbnail`)
    - **Tone & Visual:** Glowing GitHub Octocat emblem above the bold `5 UNFAIR GITHUB REPOS` headline and 5 color-coded, icon-backed repository pills.
-2. **Option 2 (`ZERO SOURCE CODE?!` — Curiosity Hook):** `out/stills/top-github-repos-short/thumbnail_alt2.png` (`1080x1920`, `TopGithubRepos-Short-Thumbnail-Alt2`)
+2. **Option 2 (`ZERO SOURCE CODE?!` — Curiosity Hook):** `src/projects/top-github-repos-short/content/out/thumbnail_alt2.png` (`1080x1920`, `TopGithubRepos-Short-Thumbnail-Alt2`)
    - **Tone & Visual:** High-contrast coral `ZERO SOURCE CODE?!` headline paired with the locked `target_app.exe` → `AI Decompiled App` card and Telegram/Remotion/Chrome/PDF icon strip.
 
 ---

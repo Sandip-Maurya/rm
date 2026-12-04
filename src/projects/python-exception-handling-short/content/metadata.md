@@ -38,11 +38,11 @@ Full 4-minute breakdown with real-world patterns is linked in the Related Video 
 ---
 
 ## Thumbnail / Shorts Cover Options (9:16 Custom Stills)
-1. **Option 1 (`NEVER WRITE THIS CODE.` — Primary Alert):** `out/stills/python-exception-handling-short/thumbnail.png` (`1080x1920`, `PythonExceptionHandling-Short-Thumbnail`)
+1. **Option 1 (`NEVER WRITE THIS CODE.` — Primary Alert):** `src/projects/python-exception-handling-short/content/out/thumbnail.png` (`1080x1920`, `PythonExceptionHandling-Short-Thumbnail`)
    - **Tone & Visual:** High-contrast alert/warning framing (`⚠️ PYTHON BUG ALERT`), giant 4-line `try: / run() / except: / pass` card highlighted in coral, and `HIDES CRASHES • TRAPS CTRL+C` strip.
-2. **Option 2 (`ZERO LOGS. PROD DOWN.` — Incident Alert):** `out/stills/python-exception-handling-short/thumbnail_alt2.png` (`1080x1920`, `PythonExceptionHandling-Short-Thumbnail-Alt2`)
+2. **Option 2 (`ZERO LOGS. PROD DOWN.` — Incident Alert):** `src/projects/python-exception-handling-short/content/out/thumbnail_alt2.png` (`1080x1920`, `PythonExceptionHandling-Short-Thumbnail-Alt2`)
    - **Tone & Visual:** Minimal `🚨 02:00 AM ALERT` header paired with a 3-line `prod.log` card (`status: FAILED`, `logs: (empty)`, `cause: except: pass`).
-3. **Option 3 (`BLOCKS CTRL + C?!` — Lockout Warning):** `out/stills/python-exception-handling-short/thumbnail_alt3.png` (`1080x1920`, `PythonExceptionHandling-Short-Thumbnail-Alt3`)
+3. **Option 3 (`BLOCKS CTRL + C?!` — Lockout Warning):** `src/projects/python-exception-handling-short/content/out/thumbnail_alt3.png` (`1080x1920`, `PythonExceptionHandling-Short-Thumbnail-Alt3`)
    - **Tone & Visual:** `⛔ PYTHON WARNING` badge, bold `Ctrl + C` keycaps with a coral lock icon, and 2-line `except: pass` culprit card.
 
 ---

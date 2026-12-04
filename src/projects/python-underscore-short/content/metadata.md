@@ -36,11 +36,11 @@ Which underscore trick (1–5) surprised you most? Drop the number below!
 ---
 
 ## Thumbnail / Shorts Cover Options (9:16 Custom Stills)
-1. **Option 1 (`5 HIDDEN JOBS OF ONE SYMBOL` — Primary):** `out/stills/python-underscore-short/thumbnail.png` (`1080x1920`, `PythonUnderscore-Short-Thumbnail`)
+1. **Option 1 (`5 HIDDEN JOBS OF ONE SYMBOL` — Primary):** `src/projects/python-underscore-short/content/out/thumbnail.png` (`1080x1920`, `PythonUnderscore-Short-Thumbnail`)
    - **Tone & Visual:** Bold `PYTHON SECRETS` badge, glowing golden `_` centerpiece box, and 5 color-coded syntax chips (`for _`, `1_000_000`, `>>> _`, `case _:`, `__init__`).
-2. **Option 2 (`WHY USE 1_000_000?` — Curiosity Hook):** `out/stills/python-underscore-short/thumbnail_alt2.png` (`1080x1920`, `PythonUnderscore-Short-Thumbnail-Alt2`)
+2. **Option 2 (`WHY USE 1_000_000?` — Curiosity Hook):** `src/projects/python-underscore-short/content/out/thumbnail_alt2.png` (`1080x1920`, `PythonUnderscore-Short-Thumbnail-Alt2`)
    - **Tone & Visual:** `VALID PYTHON?!` pill + crisp 2-line editor card showing `n = 1_000_000` and `n == 1000000 # True!`.
-3. **Option 3 (`WHAT DOES _ + 80 DO?` — REPL Secret):** `out/stills/python-underscore-short/thumbnail_alt3.png` (`1080x1920`, `PythonUnderscore-Short-Thumbnail-Alt3`)
+3. **Option 3 (`WHAT DOES _ + 80 DO?` — REPL Secret):** `src/projects/python-underscore-short/content/out/thumbnail_alt3.png` (`1080x1920`, `PythonUnderscore-Short-Thumbnail-Alt3`)
    - **Tone & Visual:** `PYTHON SHELL SECRET` badge + interactive `python3 REPL` card (`>>> 42 * 10` → `420`, `>>> _ + 80` → `500`).
 
 ---

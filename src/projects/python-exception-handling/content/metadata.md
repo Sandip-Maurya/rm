@@ -32,13 +32,13 @@ In this video, we walk through a practical `load_config()` example (plus real-wo
 ---
 
 ## Thumbnail Options (Minimal & Curious)
-1. **Option 1 (`Looks Harmless?`):** `out/stills/python-exception-handling/thumbnail.png` (`1280x720`, `PythonExceptionHandling-Thumbnail`)
+1. **Option 1 (`Looks Harmless?`):** `src/projects/python-exception-handling/content/out/thumbnail.png` (`1280x720`, `PythonExceptionHandling-Thumbnail`)
    - **Focal Text:** `Looks Harmless?` (`The hidden trap in try / except`)
    - **Visual:** Minimal dark-studio split with oversized 4-line `prod.py` (`try: / run_task() / except: / pass`) highlighted in coral with a `?` curiosity badge and `PYTHON` / `02:00 AM` pills.
-2. **Option 2 (`Zero Logs. 2 AM.`):** `out/stills/python-exception-handling/thumbnail_alt2.png` (`1280x720`, `PythonExceptionHandling-Thumbnail-Alt2`)
+2. **Option 2 (`Zero Logs. 2 AM.`):** `src/projects/python-exception-handling/content/out/thumbnail_alt2.png` (`1280x720`, `PythonExceptionHandling-Thumbnail-Alt2`)
    - **Focal Text:** `Zero Logs. 2 AM.` (`How production silently broke`)
    - **Visual:** Minimal empty terminal card (`> status: FAILED`, `> logs: (empty)`, `> return: None` + blinking red cursor) paired with `PYTHON` / `except: pass` pills.
-3. **Option 3 (`Blocks Ctrl + C?!`):** `out/stills/python-exception-handling/thumbnail_alt3.png` (`1280x720`, `PythonExceptionHandling-Thumbnail-Alt3`)
+3. **Option 3 (`Blocks Ctrl + C?!`):** `src/projects/python-exception-handling/content/out/thumbnail_alt3.png` (`1280x720`, `PythonExceptionHandling-Thumbnail-Alt3`)
    - **Focal Text:** `Blocks Ctrl + C?!` (`Why except: traps everything`)
    - **Visual:** Minimal `Ctrl` + `C` keycaps with a lock icon above a 2-line `except: pass` snippet (`# catches Ctrl+C!`) and `PYTHON` / `BaseException` pills.
 
