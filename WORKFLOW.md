@@ -23,9 +23,11 @@ Every real video project in this repository follows a 5-stage reviewable pipelin
    bun run vo 4 --preview
    ```
    * **Semantic scenes (~30–60s, full 16:9 videos):** Keep each scene in `voice.json` as a clean semantic unit.
-   * **Single-shot Shorts/Reels (`<90s`, 9:16):** Generate **one continuous `voiceover.wav`** rather than per-scene clips—multiple independent Qwen3-TTS calls drift in pitch, speed, and timbre. Use a **beat-specific `instruct`** + natural conversational `text` (~105–125 words for `50–65s` runtime), then derive exact scene cut frames from pause gaps in the WAV.
-   * **Canonical Shorts Reference (`instruct` + `text`):** See [python-underscore-short/content/voice.json](src/projects/python-underscore-short/content/voice.json):
-     - **Voice & style:** `speaker: "Dylan"`, `model_size: "1.7B"`, natural contractions (`it's`), ellipses (`...`) and em-dashes (`—`) for breath pauses, and beat-specific emphasis cues—avoid generic one-liners like *"energetic tech trainer"*.
+   * **Single-shot Shorts/Reels (`<90s`, 9:16):** Generate **one continuous `voiceover.wav`** rather than per-scene clips—multiple independent Qwen3-TTS calls drift in pitch, speed, and timbre. Use **Director-Style Prompting** in `instruct` + natural conversational `text` (~105–125 words for `50–65s` runtime), then derive exact scene cut frames from pause gaps in the WAV.
+   * **Director-Style Prompting (`instruct` format):** See [top-github-repos-part2-short/content/voice.json](src/projects/top-github-repos-part2-short/content/voice.json) (and [python-underscore-short/content/voice.json](src/projects/python-underscore-short/content/voice.json)):
+     - **Voice & baseline:** `speaker: "Dylan"`, `model_size: "1.7B"`, natural contractions (`it's`), em-dashes (`—`) / ellipses (`...`) for breath beats—avoid generic one-liners like *"energetic tech trainer"*.
+     - **Beat-by-beat `\n\n` blocks:** Break `instruct` into separate paragraphs per section (Hook → `'First'` .. `'And fifth'` → Outro) with concrete pitch, pause, tone, and emphasis cues tied **verbatim** to quoted phrases in `text` (always re-sync quotes when editing `text`).
+     - **Closing guardrails:** End `instruct` with global pacing and anti-drift constraints (e.g., *"Maintain brisk pacing throughout, with short natural pauses only. Vary pitch naturally. Never sound monotonous, sleepy, or excessively theatrical."*).
    * **Manual iteration loop:** Listen to each WAV in `public/audio/<project>/`. If a scene sounds off, tweak `instruct` or phrasing in `voice.json`, preview with `--preview` (or re-roll the specific scene number) until every clip is acceptable, keeping raw Qwen WAVs untouched and removing test/preview audio once finalized.
 3. **Handoff to build:** Once all scene WAVs are finalized, confirm so the video build can lock exact frame durations (`duration * fps + buffer`) and sync animation cues to the actual spoken timestamps.
 

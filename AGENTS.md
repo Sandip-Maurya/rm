@@ -12,7 +12,7 @@ This repository builds animated developer & YouTube videos (Shorts/Reels and 16:
 
 ## 2. Script & Voiceover (`Qwen3-TTS`)
 * **One continuous clip for Shorts (`<90s`):** Generate a single `voiceover.wav` rather than per-scene clips; separate TTS calls drift in pitch, speed, and timbre.
-* **Beat-specific `instruct`:** Anchor one consistent voice persona, then tie explicit delivery cues (pauses, intrigue, surprise peaks, warmth) to exact quoted phrases from `text`. Avoid generic one-liners.
+* **Director-style `instruct`:** Anchor one consistent voice persona, structure `instruct` into `\n\n`-separated beat-by-beat direction blocks tied **verbatim** to exact quoted phrases from `text` (pauses, pitch, intrigue, surprise peaks), and close with global pacing/tone guardrails. Avoid generic one-liners.
 * **TTS-clean writing:**
   * Spell out acronyms and symbols for natural pronunciation (`A-P-I`, `P-D-F`, `O-S`, `dot`).
   * Avoid ALL-CAPS on normal multi-letter words (prevents letter-by-letter spelling by the model); reserve caps only for short emphasis words (`WAIT`, `ONE`, `FIVE`) and use `instruct` + punctuation for emphasis.

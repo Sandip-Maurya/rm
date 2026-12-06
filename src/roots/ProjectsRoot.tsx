@@ -107,10 +107,124 @@ import {
   SCENE_DURATIONS as REPOS_SCENES,
   TOTAL_DURATION_IN_FRAMES as REPOS_FRAMES,
 } from "../projects/top-github-repos-short";
+import {
+  TopGithubReposPart2Short,
+  ShortThumbnail as TopGithubPart2ShortThumbnail,
+  TopGithubPart201Hook,
+  TopGithubPart202GitDiagram,
+  TopGithubPart203Crawl4AI,
+  TopGithubPart204FastMCP,
+  TopGithubPart205Tldraw,
+  TopGithubPart206Marimo,
+  TopGithubPart207Cta,
+  VIDEO_WIDTH as REPOS2_WIDTH,
+  VIDEO_HEIGHT as REPOS2_HEIGHT,
+  FPS as REPOS2_FPS,
+  SCENE_DURATIONS as REPOS2_SCENES,
+  TOTAL_DURATION_IN_FRAMES as REPOS2_FRAMES,
+} from "../projects/top-github-repos-part2-short";
 
 export const ProjectsRoot: React.FC = () => {
   return (
     <Folder name="Projects">
+      <Folder name="Top-Github-Repos-Part2">
+        <Folder name="Short-9x16">
+          <Composition
+            id="TopGithubReposPart2-Short"
+            component={TopGithubReposPart2Short}
+            defaultProps={{
+              enableAudio: true,
+              showSafeZone: false,
+              fastMcpVariant: "plugin-bus" as const,
+            }}
+            durationInFrames={REPOS2_FRAMES}
+            fps={REPOS2_FPS}
+            width={REPOS2_WIDTH}
+            height={REPOS2_HEIGHT}
+          />
+
+          <Composition
+            id="TopGithubReposPart2-01-Hook"
+            component={TopGithubPart201Hook}
+            durationInFrames={REPOS2_SCENES.hook}
+            fps={REPOS2_FPS}
+            width={REPOS2_WIDTH}
+            height={REPOS2_HEIGHT}
+          />
+
+          <Composition
+            id="TopGithubReposPart2-02-GitDiagram"
+            component={TopGithubPart202GitDiagram}
+            durationInFrames={REPOS2_SCENES.gitDiagram}
+            fps={REPOS2_FPS}
+            width={REPOS2_WIDTH}
+            height={REPOS2_HEIGHT}
+          />
+
+          <Composition
+            id="TopGithubReposPart2-03-Crawl4AI"
+            component={TopGithubPart203Crawl4AI}
+            durationInFrames={REPOS2_SCENES.crawl4ai}
+            fps={REPOS2_FPS}
+            width={REPOS2_WIDTH}
+            height={REPOS2_HEIGHT}
+          />
+
+          <Composition
+            id="TopGithubReposPart2-04-FastMCP"
+            component={TopGithubPart204FastMCP}
+            defaultProps={{ diagramVariant: "plugin-bus" as const }}
+            durationInFrames={REPOS2_SCENES.fastmcp}
+            fps={REPOS2_FPS}
+            width={REPOS2_WIDTH}
+            height={REPOS2_HEIGHT}
+          />
+
+          <Composition
+            id="TopGithubReposPart2-05-Tldraw"
+            component={TopGithubPart205Tldraw}
+            durationInFrames={REPOS2_SCENES.tldraw}
+            fps={REPOS2_FPS}
+            width={REPOS2_WIDTH}
+            height={REPOS2_HEIGHT}
+          />
+
+          <Composition
+            id="TopGithubReposPart2-06-Marimo"
+            component={TopGithubPart206Marimo}
+            durationInFrames={REPOS2_SCENES.marimo}
+            fps={REPOS2_FPS}
+            width={REPOS2_WIDTH}
+            height={REPOS2_HEIGHT}
+          />
+
+          <Composition
+            id="TopGithubReposPart2-07-Cta"
+            component={TopGithubPart207Cta}
+            durationInFrames={REPOS2_SCENES.cta}
+            fps={REPOS2_FPS}
+            width={REPOS2_WIDTH}
+            height={REPOS2_HEIGHT}
+          />
+
+          <Still
+            id="TopGithubReposPart2-Short-Thumbnail"
+            component={TopGithubPart2ShortThumbnail}
+            defaultProps={{ variant: "more-gems" }}
+            width={REPOS2_WIDTH}
+            height={REPOS2_HEIGHT}
+          />
+
+          <Still
+            id="TopGithubReposPart2-Short-Thumbnail-Alt2"
+            component={TopGithubPart2ShortThumbnail}
+            defaultProps={{ variant: "hub-to-diagram" }}
+            width={REPOS2_WIDTH}
+            height={REPOS2_HEIGHT}
+          />
+        </Folder>
+      </Folder>
+
       <Folder name="Top-Github-Repos">
         <Folder name="Short-9x16">
           <Composition

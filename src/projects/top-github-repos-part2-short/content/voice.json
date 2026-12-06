@@ -1,0 +1,17 @@
+{
+  "space": "Qwen/Qwen3-TTS",
+  "mode": "custom",
+  "speaker": "Dylan",
+  "model_size": "1.7B",
+  "language": "English",
+  "fps": 30,
+  "instruct": "Start with an upbeat, conversational tone on 'Loved Part One?' Deliver \"WAIT—\" with a sharp, playful punch of surprise—lifting pitch and energy cleanly without shouting. Say 'five more GitHub gems' with crisp excitement and strong emphasis.\n\n'First' — brief pause, then confidently announce 'Git Diagram'. Keep the explanation smooth and enthusiastic. Emphasize 'interactive map'.\n\n'Second' — short pause. Say 'Crawl for A-I' clearly. Sound intrigued on 'messy websites' and punch 'clean Markdown' and 'structured data'.\n\n'Third' — brief pause. Announce 'Fast M C P' with confidence. Raise pitch slightly on 'AI assistants' and emphasize 'Python functions'.\n\n'Fourth' — maintain a lively pace. Say 'T L Draw' clearly. Sound impressed on 'infinite canvas' and emphasize 'multiplayer'.\n\n'And fifth' — build excitement cleanly. Say 'Marimo' brightly. Deliver 'actually react' with genuine surprise. Emphasize 'one slider' and 'update live' with an amazed, energetic lift.\n\nFinish with an upbeat, curious rising pitch on 'Which one are you trying first?' Then punch 'Comment one to five!' energetically.\n\nMaintain brisk pacing throughout, with short natural pauses only. Vary pitch naturally. Never sound monotonous, sleepy, or excessively theatrical.",
+  "out_dir": "public/audio/top-github-repos-part2-short",
+  "preview_dir": "tools/tts/out",
+  "scenes": {
+    "voiceover": {
+      "out": "voiceover.wav",
+      "text": "Loved Part One? WAIT—here are five more GitHub gems! First: Git Diagram. Replace GitHub dot com with Git Diagram dot com, and turn an entire codebase into an interactive map. Second: Crawl for A-I. Turn messy websites into clean Markdown and structured data that AI can actually use. Third: Fast M C P. Expose your Python functions as tools that AI assistants can call. Fourth: T L Draw. Build an infinite canvas with shapes, arrows, and multiplayer using React. And fifth: Marimo. Python notebooks that actually react. Change one slider, and connected cells update live! Which one are you trying first? Comment one to five!"
+    }
+  }
+}
