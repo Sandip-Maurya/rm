@@ -6,6 +6,7 @@ This repository builds animated developer & YouTube videos (Shorts/Reels and 16:
 
 ## 1. Workflow & Review Gates
 * **Read `WORKFLOW.md` first:** Every real video project follows the 5-stage pipeline in [WORKFLOW.md](WORKFLOW.md): **Style/R&D → Voiceover → Scene Stills → Final MP4 → Metadata**.
+* **Text-based overview during brainstorming:** Before writing scene code, sketch each beat's spatial layout as a concise text/ASCII diagram in Stage 1 brainstorming so hierarchy, pacing, and visual clarity are validated upfront.
 * **Respect manual review gates:** Never jump straight to rendering the final MP4. Pause for user sign-off after **Stage 2 (Voiceover)** and **Stage 3 (Scene Stills)** so timing, tone, and visuals are validated before full renders.
 
 ---
@@ -24,6 +25,7 @@ This repository builds animated developer & YouTube videos (Shorts/Reels and 16:
 
 ## 3. Mobile-First Visual Design
 * **Phone legibility first:** Assume Shorts (`1080×1920`, `30 FPS`) are watched on a 6-inch phone screen. Enforce platform `SAFE_ZONE` margins (`top: 120`, `bottom: 330`, `left: 48`, `right: 125`) and use bold, readable sizing (hero titles `~72–84px`, primary card copy `>= 28px`, code/badges `>= 22px`).
+* **Low cognitive load ("Less is More"):** Prefer simplicity over smartness. Keep **one focal idea per beat**, short node/card labels (`1–3` words), and generous whitespace—avoid simultaneous competing HUDs, dense metric bars, or noisy edge pills (aside from intentional external screenshots/B-roll clips).
 * **Visual-first storytelling:** Pair narration with recognizable brand/UI SVG icons (`lucide-react`, `react-icons`) and authentic UI mockups/diagrams (browsers, chat screens, document cards, pipelines) instead of repeating dense code walls across every scene. Keep CLI/code snippets minimal unless code is the hero.
 * **Layering & visual verification:** Ensure foreground blocks explicitly stack above backdrop layers (`position: "relative", zIndex: 1` over `zIndex: 0` backgrounds). Visually inspect every rendered still (`read_file`) before sharing to catch hidden elements, clipping, or overlap.
 

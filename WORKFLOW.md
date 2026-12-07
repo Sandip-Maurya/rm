@@ -8,6 +8,7 @@ Every real video project in this repository follows a 5-stage reviewable pipelin
 1. Review existing motion katas in `src/practices/` (`practice-01` through `practice-52`) to pick reusable patterns (e.g. `CodeHighlighter`, `WordByWord`, `Keypad/ScreenWipe`, `LeaderboardRankSwap`).
 2. Identify if any new visual mechanic, UI mockup, or icon set (`lucide-react`, `react-icons`) is needed before starting the project.
 3. Lock target format (`1920x1080` 16:9 full video vs. `1080x1920` 9:16 Shorts/Reels) and FPS (`30`).
+4. **Brainstorm with a text/ASCII layout & "Less is More" check:** Sketch each beat's spatial layout in plain text/ASCII before coding. Strip competing HUDs, extra badges, and dense sublabels so each beat carries **one clear focal idea** with low cognitive load (reserving denser visuals only for focused external screenshots or B-roll clips).
 
 ## Stage 2 — Script & Voiceover (Manual Review Gate #1)
 1. **Draft config:** Author the scene-by-scene narration, voice preset, and single style instruction in `src/projects/<project>/content/voice.json` (plus optional `content/voiceover-script.md`). Use natural spoken English (spell out symbols/acronyms like `dot`, `from`, `try, except`, `D-T-A-A`, `O-S error`, `A-P-I` for clean TTS pronunciation).

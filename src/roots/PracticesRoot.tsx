@@ -52,6 +52,13 @@ import { GlslShader } from "../practices/practice-49-glsl-shader";
 import { ScreenGlare } from "../practices/practice-50-screen-glare";
 import { RetroCrt } from "../practices/practice-51-retro-crt";
 import { MotionBlur } from "../practices/practice-52-motion-blur";
+import {
+  SystemDesign,
+  FPS as SYSTEM_DESIGN_FPS,
+  TOTAL_DURATION_IN_FRAMES as SYSTEM_DESIGN_FRAMES,
+  VIDEO_HEIGHT as SYSTEM_DESIGN_HEIGHT,
+  VIDEO_WIDTH as SYSTEM_DESIGN_WIDTH,
+} from "../practices/practice-53-system-design";
 
 export const PracticesRoot: React.FC = () => {
   return (
@@ -822,6 +829,20 @@ export const PracticesRoot: React.FC = () => {
           fps={30}
           width={1920}
           height={1080}
+        />
+      </Folder>
+
+      <Folder name="K-System-Design">
+        <Composition
+          id="Practice53-SystemDesign"
+          component={SystemDesign}
+          defaultProps={{
+            showSafeZone: false,
+          }}
+          durationInFrames={SYSTEM_DESIGN_FRAMES}
+          fps={SYSTEM_DESIGN_FPS}
+          width={SYSTEM_DESIGN_WIDTH}
+          height={SYSTEM_DESIGN_HEIGHT}
         />
       </Folder>
     </Folder>
