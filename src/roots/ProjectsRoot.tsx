@@ -1,6 +1,21 @@
 import React from "react";
 import { Composition, Folder, Still } from "remotion";
 import {
+  GodArchitectureShort,
+  ShortThumbnail as GodArchShortThumbnail,
+  GodArchPart01Hook,
+  GodArchPart02DominoCrash,
+  GodArchPart03SyncBoundaries,
+  GodArchPart04AsyncQueue,
+  GodArchPart05CrashContained,
+  GodArchPart06SummaryCta,
+  VIDEO_WIDTH as GOD_ARCH_WIDTH,
+  VIDEO_HEIGHT as GOD_ARCH_HEIGHT,
+  FPS as GOD_ARCH_FPS,
+  SCENE_DURATIONS as GOD_ARCH_SCENES,
+  TOTAL_DURATION_IN_FRAMES as GOD_ARCH_FRAMES,
+} from "../projects/god-architecture-short";
+import {
   Python315Part1,
   VIDEO_WIDTH,
   VIDEO_HEIGHT,
@@ -127,6 +142,93 @@ import {
 export const ProjectsRoot: React.FC = () => {
   return (
     <Folder name="Projects">
+      <Folder name="God-Architecture">
+        <Folder name="Short-9x16">
+          <Composition
+            id="GodArchitecture-Short"
+            component={GodArchitectureShort}
+            defaultProps={{
+              enableAudio: true,
+              showSafeZone: false,
+            }}
+            durationInFrames={GOD_ARCH_FRAMES}
+            fps={GOD_ARCH_FPS}
+            width={GOD_ARCH_WIDTH}
+            height={GOD_ARCH_HEIGHT}
+          />
+
+          <Composition
+            id="GodArchitecture-01-Hook"
+            component={GodArchPart01Hook}
+            durationInFrames={GOD_ARCH_SCENES.hook}
+            fps={GOD_ARCH_FPS}
+            width={GOD_ARCH_WIDTH}
+            height={GOD_ARCH_HEIGHT}
+          />
+
+          <Composition
+            id="GodArchitecture-02-DominoCrash"
+            component={GodArchPart02DominoCrash}
+            durationInFrames={GOD_ARCH_SCENES.dominoCrash}
+            fps={GOD_ARCH_FPS}
+            width={GOD_ARCH_WIDTH}
+            height={GOD_ARCH_HEIGHT}
+          />
+
+          <Composition
+            id="GodArchitecture-03-SyncBoundaries"
+            component={GodArchPart03SyncBoundaries}
+            durationInFrames={GOD_ARCH_SCENES.syncBoundaries}
+            fps={GOD_ARCH_FPS}
+            width={GOD_ARCH_WIDTH}
+            height={GOD_ARCH_HEIGHT}
+          />
+
+          <Composition
+            id="GodArchitecture-04-AsyncQueue"
+            component={GodArchPart04AsyncQueue}
+            durationInFrames={GOD_ARCH_SCENES.asyncQueue}
+            fps={GOD_ARCH_FPS}
+            width={GOD_ARCH_WIDTH}
+            height={GOD_ARCH_HEIGHT}
+          />
+
+          <Composition
+            id="GodArchitecture-05-CrashContained"
+            component={GodArchPart05CrashContained}
+            durationInFrames={GOD_ARCH_SCENES.crashContained}
+            fps={GOD_ARCH_FPS}
+            width={GOD_ARCH_WIDTH}
+            height={GOD_ARCH_HEIGHT}
+          />
+
+          <Composition
+            id="GodArchitecture-06-SummaryCta"
+            component={GodArchPart06SummaryCta}
+            durationInFrames={GOD_ARCH_SCENES.summaryCta}
+            fps={GOD_ARCH_FPS}
+            width={GOD_ARCH_WIDTH}
+            height={GOD_ARCH_HEIGHT}
+          />
+
+          <Still
+            id="GodArchitecture-Short-Thumbnail"
+            component={GodArchShortThumbnail}
+            defaultProps={{ variant: "one-bug-all-down" as const }}
+            width={GOD_ARCH_WIDTH}
+            height={GOD_ARCH_HEIGHT}
+          />
+
+          <Still
+            id="GodArchitecture-Short-Thumbnail-Alt2"
+            component={GodArchShortThumbnail}
+            defaultProps={{ variant: "god-app-trap" as const }}
+            width={GOD_ARCH_WIDTH}
+            height={GOD_ARCH_HEIGHT}
+          />
+        </Folder>
+      </Folder>
+
       <Folder name="Top-Github-Repos-Part2">
         <Folder name="Short-9x16">
           <Composition

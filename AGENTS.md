@@ -7,7 +7,7 @@ This repository builds animated developer & YouTube videos (Shorts/Reels and 16:
 ## 1. Workflow & Review Gates
 * **Read `WORKFLOW.md` first:** Every real video project follows the 5-stage pipeline in [WORKFLOW.md](WORKFLOW.md): **Style/R&D → Voiceover → Scene Stills → Final MP4 → Metadata**.
 * **Text-based overview during brainstorming:** Before writing scene code, sketch each beat's spatial layout as a concise text/ASCII diagram in Stage 1 brainstorming so hierarchy, pacing, and visual clarity are validated upfront.
-* **Respect manual review gates:** Never jump straight to rendering the final MP4. Pause for user sign-off after **Stage 2 (Voiceover)** and **Stage 3 (Scene Stills)** so timing, tone, and visuals are validated before full renders.
+* **Respect manual review gates:** Never jump straight to rendering the final MP4. Author `voice.json` in Stage 2 and pause for the user to generate/fine-tune the voiceover (Gate #1), then pause again after **Stage 3 (Scene Stills)** (Gate #2) before full renders.
 
 ---
 
@@ -19,12 +19,12 @@ This repository builds animated developer & YouTube videos (Shorts/Reels and 16:
   * Avoid ALL-CAPS on normal multi-letter words (prevents letter-by-letter spelling by the model); reserve caps only for short emphasis words (`WAIT`, `ONE`, `FIVE`) and use `instruct` + punctuation for emphasis.
   * Avoid consecutive `-ing` verbs in lists (attach nouns like `"clicking buttons, filling forms"` to prevent word stutters).
   * Keep single-shot Shorts scripts concise (`~105–125` words) to maintain brisk pacing and stay comfortably within ZeroGPU inference timeouts.
-* **Audio QA & timing:** Always listen to generated WAVs (`read_file`) to catch stutters or mispronunciations before presenting them. Clean up test/preview audio once finalized, and derive exact scene cut frames from measured pause midpoints (`ffmpeg silencedetect`) plus a short tail hold so cuts never clip words.
+* **Agent creates `voice.json`; user handles TTS generation:** Draft `src/projects/<project>/content/voice.json` (`speaker`, `model_size`, `instruct`, `out_dir`, `scenes`) and hand off. The user runs `qwen_generate.py`, fine-tunes phrasing/instructions if needed, and notifies once the WAVs are finalized—at which point the agent measures durations/pause midpoints (`ffmpeg silencedetect`) to lock exact scene cut frames.
 
 ---
 
 ## 3. Mobile-First Visual Design
-* **Phone legibility first:** Assume Shorts (`1080×1920`, `30 FPS`) are watched on a 6-inch phone screen. Enforce platform `SAFE_ZONE` margins (`top: 120`, `bottom: 330`, `left: 48`, `right: 125`) and use bold, readable sizing (hero titles `~72–84px`, primary card copy `>= 28px`, code/badges `>= 22px`).
+* **Phone legibility first (non-negotiable text size):** Assume Shorts (`1080×1920`, `30 FPS`) are watched on a 6-inch phone screen. Enforce platform `SAFE_ZONE` margins (`top: 120`, `bottom: 330`, `left: 48`, `right: 125`) and readable sizing (hero titles `~68–84px`, primary card/node labels `>= 30px`, badges/pills `>= 24–28px`). **Never shrink text below readable sizes to fit extra items—if something doesn't fit cleanly, drop or simplify the element instead.** Use balanced font weights (`600–700`, avoiding overly heavy `800–900` strokes on labels).
 * **Low cognitive load ("Less is More"):** Prefer simplicity over smartness. Keep **one focal idea per beat**, short node/card labels (`1–3` words), and generous whitespace—avoid simultaneous competing HUDs, dense metric bars, or noisy edge pills (aside from intentional external screenshots/B-roll clips).
 * **Visual-first storytelling:** Pair narration with recognizable brand/UI SVG icons (`lucide-react`, `react-icons`) and authentic UI mockups/diagrams (browsers, chat screens, document cards, pipelines) instead of repeating dense code walls across every scene. Keep CLI/code snippets minimal unless code is the hero.
 * **Layering & visual verification:** Ensure foreground blocks explicitly stack above backdrop layers (`position: "relative", zIndex: 1` over `zIndex: 0` backgrounds). Visually inspect every rendered still (`read_file`) before sharing to catch hidden elements, clipping, or overlap.
@@ -47,4 +47,4 @@ This repository builds animated developer & YouTube videos (Shorts/Reels and 16:
   * `content/out/` (**gitignored** via `src/projects/*/content/out/`): Final stitched `<Project>.mp4` and `thumbnail*.png` options.
   * `content/metadata.md`: Titles, timestamped description, pinned comment, tags, and thumbnail references.
   * *(Keep working `stills/` and `parts/` inside root `out/`.)*
-* **Review UX:** Present Stage 3 stills in a swipeable artifact carousel (`stage3_stills_review.md`) and keep chat updates concise and mobile-scannable.
+* **Review UX:** Share Stage 3 scene still paths directly as clickable links in chat (no separate review artifact doc) and keep updates concise and mobile-scannable. Defer thumbnail creation/rendering until Stage 5 after the final video is ready.

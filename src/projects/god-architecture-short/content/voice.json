@@ -1,0 +1,17 @@
+{
+  "space": "Qwen/Qwen3-TTS",
+  "mode": "custom",
+  "speaker": "Dylan",
+  "model_size": "1.7B",
+  "language": "English",
+  "fps": 30,
+  "instruct": "Start with a sharp, conversational hook on 'One tiny email bug'—sounding slightly incredulous. Pause briefly after 'checkout.' Then deliver 'God architecture' with knowing emphasis and land 'every day' cleanly.\n\n'Here's why.' — short dramatic pause, dropping pitch slightly into clear explainer mode. Pick up urgency on 'email retries' and 'eat every thread', building tension through 'taking everything down.'\n\n'The fix?' — crisp, upbeat shift in tone. Deliver 'Draw strict boundaries.' with decisive authority. Speak clearly on 'A-P-I Gateway', and punch 'its own database' with confidence.\n\n'Next' — brisk transition. Emphasize 'never send emails synchronously' firmly. Keep a smooth, relieved rhythm on 'returns fast' and 'in the background'.\n\n'Now watch' — spark curiosity and lean forward vocally. Sound reassured on 'wait safely in the queue', build bright momentum across 'Users still log in, orders still clear', and land 'never crosses the boundary' firmly.\n\nDeliver 'Separate databases, async queues, contained failures.' as three crisp, rhythmic takeaways. Finish with an engaging rising pitch on 'Which system should we break down next?' and punch 'Comment below!' energetically.\n\nMaintain brisk pacing throughout, with short natural pauses only. Vary pitch naturally. Never sound monotonous, sleepy, or excessively theatrical.",
+  "out_dir": "public/audio/god-architecture-short",
+  "preview_dir": "tools/tts/out",
+  "scenes": {
+    "voiceover": {
+      "out": "voiceover.wav",
+      "text": "One tiny email bug shouldn't crash your checkout. Yet in a God architecture, it happens every day. Here's why. When Auth, Orders, and Emails share one server and one database, email retries eat every thread and lock the tables—taking everything down. The fix? Draw strict boundaries. First, put an A-P-I Gateway in front, and split Auth and Orders into separate services—each with its own database. Next, never send emails synchronously. Drop an event onto a queue so the Gateway returns fast while a worker handles emails in the background. Now watch when Emails crash again. Messages wait safely in the queue. Users still log in, orders still clear, and the failure never crosses the boundary. Separate databases, async queues, contained failures. Which system should we break down next? Comment below!"
+    }
+  }
+}
