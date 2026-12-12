@@ -1,0 +1,24 @@
+{
+  "engine": "elevenlabs",
+  "speaker": "Adam",
+  "elevenlabs_model": "eleven_multilingual_v2",
+  "space": "Qwen/Qwen3-TTS",
+  "mode": "custom",
+  "qwen_speaker": "Dylan",
+  "model_size": "1.7B",
+  "language": "English",
+  "fps": 30,
+  "instruct": "Use brisk, natural conversational pacing with clear pronunciation. Emphasize key words, technical terms, numbers, and important phrases through variations in pitch, volume, stress, and pacing. Build excitement in hooks, clarity in explanations, and conviction in takeaways. Avoid flat or monotonous delivery—make key statements stand out noticeably.",
+  "out_dir": "public/audio/slowapi-fastapi-short",
+  "preview_dir": "tools/tts/out",
+  "scenes": {
+    "part1": {
+      "out": "part1.wav",
+      "text": "Why use Slow API when you already have Fast API? Because Fast API has zero built-in rate limiting. One runaway retry loop, scraper, or bot can hammer your routes, overload your database, and burn through paid AI credits in minutes. That's what Slow API solves. Adapted from Flask-Limiter for Starlette and Fast API, it puts a lightweight shield in front of your endpoints and blocks abuse with clean four-twenty-nine responses. Setup takes three quick steps. Run pip install slow-api. Create a Limiter with get remote address, and register it on app dot state along with the rate limit exception handler. Then add at-limiter dot limit five per minute above your route—just remember to include request in your function parameters!"
+    },
+    "part2": {
+      "out": "part2.wav",
+      "text": "Now look at its best features. First: per-route limits and exemptions. Lock down expensive endpoints at five per minute while skipping health checks with at-limiter dot exempt. Second: custom key functions. Track traffic by IP address, or switch to a user ID or API key so shared networks don't punish real customers. Third: Redis storage and standard headers. Plug in a Redis URI for distributed counting, and turn on headers so clients automatically see Retry-After and remaining quota. Now, the real trade-offs. Out of the box, its memory store doesn't share across multiple Uvicorn workers—so three workers turn a five-per-minute cap into fifteen unless you wire up Redis. Also, because Slow API runs inside Python, huge D-Dos floods still reach your app before being blocked. So use Slow API for smart app quotas, and put Cloudflare or Nginx in front for edge traffic. Which layer do you protect first? Comment below!"
+    }
+  }
+}

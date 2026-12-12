@@ -1,6 +1,37 @@
 import React from "react";
 import { Composition, Folder, Still } from "remotion";
 import {
+  SlowApiFastApiShort,
+  SlowApiPart01Problem,
+  SlowApiPart02Solution,
+  SlowApiPart03InstallSetup,
+  SlowApiPart04FeaturesKeys,
+  SlowApiPart05RedisHeaders,
+  SlowApiPart06TradeOffs,
+  SlowApiPart07VerdictCta,
+  VIDEO_WIDTH as SLOWAPI_WIDTH,
+  VIDEO_HEIGHT as SLOWAPI_HEIGHT,
+  FPS as SLOWAPI_FPS,
+  SCENE_DURATIONS as SLOWAPI_SCENES,
+  TOTAL_DURATION_IN_FRAMES as SLOWAPI_FRAMES,
+} from "../projects/slowapi-fastapi-short";
+import {
+  VibeLaunchPart1Short,
+  ShortThumbnail as VibeLaunch1ShortThumbnail,
+  VibeLaunchPart01Hook,
+  VibeLaunchPart02Mobile,
+  VibeLaunchPart03ErrorPages,
+  VibeLaunchPart04Branding,
+  VibeLaunchPart05AnalyticsLegal,
+  VibeLaunchPart06EnvSecrets,
+  VibeLaunchPart07Outro,
+  VIDEO_WIDTH as VIBE1_WIDTH,
+  VIDEO_HEIGHT as VIBE1_HEIGHT,
+  FPS as VIBE1_FPS,
+  SCENE_DURATIONS as VIBE1_SCENES,
+  TOTAL_DURATION_IN_FRAMES as VIBE1_FRAMES,
+} from "../projects/vibe-launch-part1-short";
+import {
   GodArchitectureShort,
   ShortThumbnail as GodArchShortThumbnail,
   GodArchPart01Hook,
@@ -142,6 +173,181 @@ import {
 export const ProjectsRoot: React.FC = () => {
   return (
     <Folder name="Projects">
+      <Folder name="SlowAPI-FastAPI">
+        <Folder name="Short-9x16">
+          <Composition
+            id="SlowApiFastApi-Short"
+            component={SlowApiFastApiShort}
+            defaultProps={{
+              enableAudio: true,
+              showSafeZone: false,
+            }}
+            durationInFrames={SLOWAPI_FRAMES}
+            fps={SLOWAPI_FPS}
+            width={SLOWAPI_WIDTH}
+            height={SLOWAPI_HEIGHT}
+          />
+
+          <Composition
+            id="SlowApiFastApi-01-Problem"
+            component={SlowApiPart01Problem}
+            durationInFrames={SLOWAPI_SCENES.problem}
+            fps={SLOWAPI_FPS}
+            width={SLOWAPI_WIDTH}
+            height={SLOWAPI_HEIGHT}
+          />
+
+          <Composition
+            id="SlowApiFastApi-02-Solution"
+            component={SlowApiPart02Solution}
+            durationInFrames={SLOWAPI_SCENES.solution}
+            fps={SLOWAPI_FPS}
+            width={SLOWAPI_WIDTH}
+            height={SLOWAPI_HEIGHT}
+          />
+
+          <Composition
+            id="SlowApiFastApi-03-InstallSetup"
+            component={SlowApiPart03InstallSetup}
+            durationInFrames={SLOWAPI_SCENES.installSetup}
+            fps={SLOWAPI_FPS}
+            width={SLOWAPI_WIDTH}
+            height={SLOWAPI_HEIGHT}
+          />
+
+          <Composition
+            id="SlowApiFastApi-04-FeaturesKeys"
+            component={SlowApiPart04FeaturesKeys}
+            durationInFrames={SLOWAPI_SCENES.featuresKeys}
+            fps={SLOWAPI_FPS}
+            width={SLOWAPI_WIDTH}
+            height={SLOWAPI_HEIGHT}
+          />
+
+          <Composition
+            id="SlowApiFastApi-05-RedisHeaders"
+            component={SlowApiPart05RedisHeaders}
+            durationInFrames={SLOWAPI_SCENES.redisHeaders}
+            fps={SLOWAPI_FPS}
+            width={SLOWAPI_WIDTH}
+            height={SLOWAPI_HEIGHT}
+          />
+
+          <Composition
+            id="SlowApiFastApi-06-TradeOffs"
+            component={SlowApiPart06TradeOffs}
+            durationInFrames={SLOWAPI_SCENES.tradeOffs}
+            fps={SLOWAPI_FPS}
+            width={SLOWAPI_WIDTH}
+            height={SLOWAPI_HEIGHT}
+          />
+
+          <Composition
+            id="SlowApiFastApi-07-VerdictCta"
+            component={SlowApiPart07VerdictCta}
+            durationInFrames={SLOWAPI_SCENES.verdictCta}
+            fps={SLOWAPI_FPS}
+            width={SLOWAPI_WIDTH}
+            height={SLOWAPI_HEIGHT}
+          />
+        </Folder>
+      </Folder>
+
+      <Folder name="Vibe-Launch-Part1">
+        <Folder name="Short-9x16">
+          <Composition
+            id="VibeLaunchPart1-Short"
+            component={VibeLaunchPart1Short}
+            defaultProps={{
+              enableAudio: true,
+              showSafeZone: false,
+            }}
+            durationInFrames={VIBE1_FRAMES}
+            fps={VIBE1_FPS}
+            width={VIBE1_WIDTH}
+            height={VIBE1_HEIGHT}
+          />
+
+          <Composition
+            id="VibeLaunchPart1-01-Hook"
+            component={VibeLaunchPart01Hook}
+            durationInFrames={VIBE1_SCENES.hook}
+            fps={VIBE1_FPS}
+            width={VIBE1_WIDTH}
+            height={VIBE1_HEIGHT}
+          />
+
+          <Composition
+            id="VibeLaunchPart1-02-Mobile"
+            component={VibeLaunchPart02Mobile}
+            durationInFrames={VIBE1_SCENES.mobile}
+            fps={VIBE1_FPS}
+            width={VIBE1_WIDTH}
+            height={VIBE1_HEIGHT}
+          />
+
+          <Composition
+            id="VibeLaunchPart1-03-ErrorPages"
+            component={VibeLaunchPart03ErrorPages}
+            durationInFrames={VIBE1_SCENES.errorPages}
+            fps={VIBE1_FPS}
+            width={VIBE1_WIDTH}
+            height={VIBE1_HEIGHT}
+          />
+
+          <Composition
+            id="VibeLaunchPart1-04-Branding"
+            component={VibeLaunchPart04Branding}
+            durationInFrames={VIBE1_SCENES.branding}
+            fps={VIBE1_FPS}
+            width={VIBE1_WIDTH}
+            height={VIBE1_HEIGHT}
+          />
+
+          <Composition
+            id="VibeLaunchPart1-05-AnalyticsLegal"
+            component={VibeLaunchPart05AnalyticsLegal}
+            durationInFrames={VIBE1_SCENES.analyticsLegal}
+            fps={VIBE1_FPS}
+            width={VIBE1_WIDTH}
+            height={VIBE1_HEIGHT}
+          />
+
+          <Composition
+            id="VibeLaunchPart1-06-EnvSecrets"
+            component={VibeLaunchPart06EnvSecrets}
+            durationInFrames={VIBE1_SCENES.envSecrets}
+            fps={VIBE1_FPS}
+            width={VIBE1_WIDTH}
+            height={VIBE1_HEIGHT}
+          />
+
+          <Composition
+            id="VibeLaunchPart1-07-Outro"
+            component={VibeLaunchPart07Outro}
+            durationInFrames={VIBE1_SCENES.outro}
+            fps={VIBE1_FPS}
+            width={VIBE1_WIDTH}
+            height={VIBE1_HEIGHT}
+          />
+
+          <Still
+            id="VibeLaunchPart1-Short-Thumbnail"
+            component={VibeLaunch1ShortThumbnail}
+            defaultProps={{ variant: "before-launch" as const }}
+            width={VIBE1_WIDTH}
+            height={VIBE1_HEIGHT}
+          />
+
+          <Still
+            id="VibeLaunchPart1-Short-Thumbnail-Alt2"
+            component={VibeLaunch1ShortThumbnail}
+            defaultProps={{ variant: "mobile-trap" as const }}
+            width={VIBE1_WIDTH}
+            height={VIBE1_HEIGHT}
+          />
+        </Folder>
+      </Folder>
       <Folder name="God-Architecture">
         <Folder name="Short-9x16">
           <Composition

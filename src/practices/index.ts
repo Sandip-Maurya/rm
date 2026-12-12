@@ -51,6 +51,9 @@ export * from "./practice-50-screen-glare";
 export * from "./practice-51-retro-crt";
 export * from "./practice-52-motion-blur";
 export * from "./practice-53-system-design";
+export * from "./practice-54-rate-gate";
+export * from "./practice-55-worker-cluster";
+export * from "./practice-56-http-inspector";
 
 
 

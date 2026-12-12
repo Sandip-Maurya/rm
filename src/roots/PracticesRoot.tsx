@@ -59,6 +59,27 @@ import {
   VIDEO_HEIGHT as SYSTEM_DESIGN_HEIGHT,
   VIDEO_WIDTH as SYSTEM_DESIGN_WIDTH,
 } from "../practices/practice-53-system-design";
+import {
+  RateGate,
+  RATE_GATE_FPS,
+  RATE_GATE_FRAMES,
+  RATE_GATE_HEIGHT,
+  RATE_GATE_WIDTH,
+} from "../practices/practice-54-rate-gate";
+import {
+  WorkerCluster,
+  WORKER_CLUSTER_FPS,
+  WORKER_CLUSTER_FRAMES,
+  WORKER_CLUSTER_HEIGHT,
+  WORKER_CLUSTER_WIDTH,
+} from "../practices/practice-55-worker-cluster";
+import {
+  HttpInspector,
+  HTTP_INSPECTOR_FPS,
+  HTTP_INSPECTOR_FRAMES,
+  HTTP_INSPECTOR_HEIGHT,
+  HTTP_INSPECTOR_WIDTH,
+} from "../practices/practice-56-http-inspector";
 
 export const PracticesRoot: React.FC = () => {
   return (
@@ -843,6 +864,45 @@ export const PracticesRoot: React.FC = () => {
           fps={SYSTEM_DESIGN_FPS}
           width={SYSTEM_DESIGN_WIDTH}
           height={SYSTEM_DESIGN_HEIGHT}
+        />
+        <Composition
+          id="Practice54-RateGate"
+          component={RateGate}
+          defaultProps={{
+            title: "API Rate Limiter",
+            limit: 5,
+            windowLabel: "5 / min",
+          }}
+          durationInFrames={RATE_GATE_FRAMES}
+          fps={RATE_GATE_FPS}
+          width={RATE_GATE_WIDTH}
+          height={RATE_GATE_HEIGHT}
+        />
+        <Composition
+          id="Practice55-WorkerCluster"
+          component={WorkerCluster}
+          defaultProps={{
+            title: "Multi-Worker Trap",
+            perWorkerLimit: 5,
+            workerCount: 3,
+          }}
+          durationInFrames={WORKER_CLUSTER_FRAMES}
+          fps={WORKER_CLUSTER_FPS}
+          width={WORKER_CLUSTER_WIDTH}
+          height={WORKER_CLUSTER_HEIGHT}
+        />
+        <Composition
+          id="Practice56-HttpInspector"
+          component={HttpInspector}
+          defaultProps={{
+            title: "Standard 429 Headers",
+            statusCode: 429,
+            statusText: "Too Many Requests",
+          }}
+          durationInFrames={HTTP_INSPECTOR_FRAMES}
+          fps={HTTP_INSPECTOR_FPS}
+          width={HTTP_INSPECTOR_WIDTH}
+          height={HTTP_INSPECTOR_HEIGHT}
         />
       </Folder>
     </Folder>

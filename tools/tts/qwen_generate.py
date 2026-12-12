@@ -1,12 +1,11 @@
 """
-Generate voiceover WAV files using Qwen/Qwen3-TTS on Hugging Face ZeroGPU.
+Generate voiceover WAV files using ElevenLabs (default) or Qwen/Qwen3-TTS on Hugging Face ZeroGPU.
 
 Supports both:
 1. File-based project config (`--config path/to/voice.json --scene 4` or `all`)
 2. Direct one-off CLI flags (`--text "..." --out ...`)
 
-Reads HF_TOKEN from the repository root .env (or environment) so HF Pro
-priority queue and ZeroGPU quota are used automatically.
+Reads ELEVENLABS_API_KEY (or XI_API_KEY) and HF_TOKEN from the repository root .env (or environment).
 """
 
 from __future__ import annotations
@@ -15,6 +14,11 @@ import argparse
 import json
 import os
 import shutil
+import subprocess
+import tempfile
+import urllib.error
+import urllib.parse
+import urllib.request
 from pathlib import Path
 
 import soundfile as sf
@@ -25,6 +29,13 @@ ROOT = Path(__file__).resolve().parent
 REPO_ROOT = ROOT.parent.parent
 DEFAULT_OUT = ROOT / "out" / "qwen-sample.wav"
 DEFAULT_SPACE = "Qwen/Qwen3-TTS"
+DEFAULT_ELEVENLABS_MODEL = "eleven_multilingual_v2"
+DEFAULT_ELEVENLABS_SPEAKER = "Adam"
+DEFAULT_QWEN_SPEAKER = "Ryan"
+
+ELEVENLABS_KNOWN_VOICES = {
+    "adam": "pNInz6obpgDQGcFmaJgB",
+}
 
 CUSTOM_SPEAKERS = [
     "Aiden",
@@ -77,10 +88,25 @@ def parse_args() -> argparse.Namespace:
         help="TTS mode: custom (preset speaker + instruct), design (voice description), or clone",
     )
     parser.add_argument(
+        "--engine",
+        choices=["elevenlabs", "qwen"],
+        default=None,
+        help="TTS engine: elevenlabs (default) or qwen (HF ZeroGPU)",
+    )
+    parser.add_argument(
         "--speaker",
-        default="Ryan",
-        choices=CUSTOM_SPEAKERS,
-        help="Preset speaker for custom mode (default: Ryan)",
+        default=None,
+        help="Speaker name or voice ID (ElevenLabs e.g. Adam, Michael, Alex; Qwen e.g. Dylan, Ryan)",
+    )
+    parser.add_argument(
+        "--voice-id",
+        default=None,
+        help="Explicit ElevenLabs voice ID (overrides --speaker lookup)",
+    )
+    parser.add_argument(
+        "--eleven-model",
+        default=None,
+        help=f"ElevenLabs model ID (default: {DEFAULT_ELEVENLABS_MODEL})",
     )
     parser.add_argument(
         "--instruct",
@@ -199,15 +225,123 @@ def _generate_one(
     print(f"Specs:  {info.samplerate} Hz | {duration:.2f}s | {frames} frames @ {fps}fps")
 
 
+def _elevenlabs_request(url: str, api_key: str, payload: dict | None = None) -> bytes:
+    headers = {"xi-api-key": api_key}
+    data = None
+    if payload is not None:
+        headers["Content-Type"] = "application/json"
+        data = json.dumps(payload).encode("utf-8")
+    req = urllib.request.Request(url, data=data, headers=headers, method="POST" if data else "GET")
+    try:
+        with urllib.request.urlopen(req, timeout=180) as resp:
+            return resp.read()
+    except urllib.error.HTTPError as exc:
+        body = exc.read().decode("utf-8", errors="replace")
+        raise RuntimeError(f"ElevenLabs API error {exc.code} on {url}: {body}") from exc
+
+
+def _elevenlabs_resolve_voice(api_key: str, speaker: str, voice_id: str | None = None) -> tuple[str, str]:
+    if voice_id:
+        return voice_id, speaker
+
+    raw = speaker.strip()
+    if len(raw) >= 18 and raw.isalnum():
+        return raw, raw
+
+    # 1. Search user's personal / premade ElevenLabs voices
+    voices_data = json.loads(
+        _elevenlabs_request("https://api.elevenlabs.io/v1/voices", api_key).decode("utf-8")
+    )
+    voices = voices_data.get("voices", [])
+    target = raw.lower()
+    for v in voices:
+        name = (v.get("name") or "").strip()
+        if name.lower() == target:
+            return v["voice_id"], name
+    for v in voices:
+        name = (v.get("name") or "").strip()
+        if name.lower().startswith(target) or target in name.lower():
+            return v["voice_id"], name
+
+    # 2. Fallback to ElevenLabs shared Voice Library
+    query = urllib.parse.quote(raw)
+    shared_data = json.loads(
+        _elevenlabs_request(
+            f"https://api.elevenlabs.io/v1/shared-voices?search={query}&page_size=5",
+            api_key,
+        ).decode("utf-8")
+    )
+    shared = shared_data.get("voices", [])
+    for v in shared:
+        name = (v.get("name") or "").strip()
+        if name.lower() == target:
+            return v["voice_id"], name
+    if shared:
+        top = shared[0]
+        return top["voice_id"], (top.get("name") or raw).strip()
+
+    # 3. Built-in known ID fallback (e.g. Adam)
+    if target in ELEVENLABS_KNOWN_VOICES:
+        return ELEVENLABS_KNOWN_VOICES[target], raw
+
+    available = ", ".join((v.get("name") or "") for v in voices[:15])
+    raise RuntimeError(
+        f"ElevenLabs voice '{speaker}' not found. Available in your account: {available}. "
+        "Add the voice in ElevenLabs or pass --voice-id."
+    )
+
+
+def _generate_one_elevenlabs(
+    *,
+    api_key: str,
+    text: str,
+    speaker: str,
+    voice_id: str | None,
+    model_id: str,
+    out_path: Path,
+    fps: int,
+) -> None:
+    resolved_id, resolved_name = _elevenlabs_resolve_voice(api_key, speaker, voice_id)
+    print(f"Generating [elevenlabs] voice={resolved_name} ({resolved_id}), model={model_id} -> {out_path}...")
+
+    audio_bytes = _elevenlabs_request(
+        f"https://api.elevenlabs.io/v1/text-to-speech/{resolved_id}?output_format=mp3_44100_128",
+        api_key,
+        payload={
+            "text": text,
+            "model_id": model_id,
+            "voice_settings": {
+                "stability": 0.45,
+                "similarity_boost": 0.78,
+                "style": 0.25,
+                "use_speaker_boost": True,
+            },
+        },
+    )
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(suffix=".mp3", delete=False) as tmp:
+        tmp.write(audio_bytes)
+        tmp_mp3 = Path(tmp.name)
+
+    try:
+        subprocess.run(
+            ["ffmpeg", "-y", "-loglevel", "error", "-i", str(tmp_mp3), "-ar", "44100", "-ac", "1", str(out_path)],
+            check=True,
+        )
+    finally:
+        tmp_mp3.unlink(missing_ok=True)
+
+    info = sf.info(str(out_path))
+    duration = info.duration
+    frames = round(duration * fps)
+    print(f"Saved:  {out_path}")
+    print(f"Specs:  {info.samplerate} Hz | {duration:.2f}s | {frames} frames @ {fps}fps")
+
+
 def main() -> None:
     args = parse_args()
     load_dotenv(REPO_ROOT / ".env")
-    token = os.getenv("HF_TOKEN") or os.getenv("HF_WRITE_TOKEN")
-    if not token:
-        raise RuntimeError(
-            f"HF_TOKEN not found in environment or {REPO_ROOT / '.env'}. "
-            "Add HF_TOKEN=hf_... to .env first."
-        )
 
     sampling_kwargs = {
         "do_sample": not args.no_sample,
@@ -228,16 +362,24 @@ def main() -> None:
         cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
         cfg_dir = cfg_path.parent
 
+        engine = args.engine or cfg.get("engine") or "elevenlabs"
         space = cfg.get("space", args.space)
         mode = cfg.get("mode", args.mode)
-        speaker = cfg.get("speaker", args.speaker)
         model_size = cfg.get("model_size", args.model_size)
+        eleven_model = args.eleven_model or cfg.get("elevenlabs_model", DEFAULT_ELEVENLABS_MODEL)
         language = cfg.get("language", args.language)
         fps = int(cfg.get("fps", args.fps))
         base_instruct = _load_text_or_file(cfg.get("instruct"), cfg.get("instruct_file"), cfg_dir)
         out_dir = _resolve_path(cfg["out_dir"])
         preview_dir = _resolve_path(cfg.get("preview_dir", "tools/tts/out"))
         scenes: dict = cfg.get("scenes", {})
+
+        default_speaker = (
+            cfg.get("qwen_speaker", cfg.get("speaker", DEFAULT_QWEN_SPEAKER))
+            if engine == "qwen"
+            else cfg.get("speaker", DEFAULT_ELEVENLABS_SPEAKER)
+        )
+        speaker = args.speaker or default_speaker
 
         requested = args.scene or args.scenes or ["all"]
         if len(requested) == 1 and requested[0].lower() == "all":
@@ -247,6 +389,36 @@ def main() -> None:
             missing = [k for k in keys if k not in scenes]
             if missing:
                 raise KeyError(f"Scene(s) {missing} not found in {cfg_path}. Available: {list(scenes.keys())}")
+
+        if engine == "elevenlabs":
+            api_key = os.getenv("ELEVENLABS_API_KEY") or os.getenv("XI_API_KEY")
+            if not api_key:
+                raise RuntimeError(
+                    f"ELEVENLABS_API_KEY not found in environment or {REPO_ROOT / '.env'}. "
+                    "Add ELEVENLABS_API_KEY=... to .env first, or pass --engine qwen."
+                )
+            for key in keys:
+                sc = scenes[key]
+                text = _load_text_or_file(sc.get("text"), sc.get("text_file"), cfg_dir)
+                filename = sc["out"]
+                out_path = (preview_dir / f"preview_{filename}") if args.preview else (out_dir / filename)
+                _generate_one_elevenlabs(
+                    api_key=api_key,
+                    text=text,
+                    speaker=args.speaker or sc.get("speaker", speaker),
+                    voice_id=args.voice_id or sc.get("voice_id") or cfg.get("voice_id"),
+                    model_id=sc.get("elevenlabs_model", eleven_model),
+                    out_path=out_path,
+                    fps=fps,
+                )
+            return
+
+        token = os.getenv("HF_TOKEN") or os.getenv("HF_WRITE_TOKEN")
+        if not token:
+            raise RuntimeError(
+                f"HF_TOKEN not found in environment or {REPO_ROOT / '.env'}. "
+                "Add HF_TOKEN=hf_... to .env first."
+            )
 
         print(f"Connecting to {space} (config={cfg_path.name}, scenes={keys})...")
         client = Client(space, token=token)
@@ -265,7 +437,7 @@ def main() -> None:
                 mode=sc.get("mode", mode),
                 text=text,
                 language=sc.get("language", language),
-                speaker=sc.get("speaker", speaker),
+                speaker=args.speaker or sc.get("qwen_speaker", sc.get("speaker", speaker)),
                 instruct=instruct,
                 model_size=sc.get("model_size", model_size),
                 out_path=out_path,
@@ -275,7 +447,33 @@ def main() -> None:
         return
 
     # Direct single-clip CLI mode
+    engine = args.engine or "elevenlabs"
     text = _load_text_or_file(args.text, args.text_file, Path.cwd())
+
+    if engine == "elevenlabs":
+        api_key = os.getenv("ELEVENLABS_API_KEY") or os.getenv("XI_API_KEY")
+        if not api_key:
+            raise RuntimeError(
+                f"ELEVENLABS_API_KEY not found in environment or {REPO_ROOT / '.env'}. "
+                "Add ELEVENLABS_API_KEY=... to .env first, or pass --engine qwen."
+            )
+        _generate_one_elevenlabs(
+            api_key=api_key,
+            text=text,
+            speaker=args.speaker or DEFAULT_ELEVENLABS_SPEAKER,
+            voice_id=args.voice_id,
+            model_id=args.eleven_model or DEFAULT_ELEVENLABS_MODEL,
+            out_path=_resolve_path(args.out),
+            fps=args.fps,
+        )
+        return
+
+    token = os.getenv("HF_TOKEN") or os.getenv("HF_WRITE_TOKEN")
+    if not token:
+        raise RuntimeError(
+            f"HF_TOKEN not found in environment or {REPO_ROOT / '.env'}. "
+            "Add HF_TOKEN=hf_... to .env first."
+        )
     instruct = _load_text_or_file(args.instruct, args.instruct_file, Path.cwd())
     print(f"Connecting to {args.space} (HF token loaded)...")
     client = Client(args.space, token=token)
@@ -285,7 +483,7 @@ def main() -> None:
         mode=args.mode,
         text=text,
         language=args.language,
-        speaker=args.speaker,
+        speaker=args.speaker or DEFAULT_QWEN_SPEAKER,
         instruct=instruct,
         model_size=args.model_size,
         out_path=_resolve_path(args.out),
