@@ -30,11 +30,21 @@ REPO_ROOT = ROOT.parent.parent
 DEFAULT_OUT = ROOT / "out" / "qwen-sample.wav"
 DEFAULT_SPACE = "Qwen/Qwen3-TTS"
 DEFAULT_ELEVENLABS_MODEL = "eleven_multilingual_v2"
-DEFAULT_ELEVENLABS_SPEAKER = "Adam"
+DEFAULT_ELEVENLABS_SPEAKER = "Roger"
 DEFAULT_QWEN_SPEAKER = "Ryan"
 
 ELEVENLABS_KNOWN_VOICES = {
     "adam": "pNInz6obpgDQGcFmaJgB",
+}
+
+# Friendly aliases for the four English male voices shortlisted for voiceovers.
+# IDs are resolved from the user's account or the public Voice Library at runtime;
+# they are deliberately not hard-coded because library entries can change.
+ELEVENLABS_RECOMMENDED_VOICES = {
+    "aiden": "Aiden",
+    "roger": "Roger",
+    "aries": "Aries",
+    "andrew": "Andrew",
 }
 
 CUSTOM_SPEAKERS = [
@@ -96,7 +106,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--speaker",
         default=None,
-        help="Speaker name or voice ID (ElevenLabs e.g. Adam, Michael, Alex; Qwen e.g. Dylan, Ryan)",
+        help="Speaker name or voice ID (ElevenLabs: Aiden, Roger, Aries, Andrew, Adam; Qwen: Dylan, Ryan)",
     )
     parser.add_argument(
         "--voice-id",
@@ -148,6 +158,21 @@ def _resolve_path(p: str | Path) -> Path:
     return path if path.is_absolute() else REPO_ROOT / path
 
 
+def _add_speaker_to_filename(out_path: Path, speaker: str) -> Path:
+    """Append the speaker name to a WAV filename, preserving its directory."""
+    safe_speaker = "".join(
+        char if char.isalnum() or char in "-_" else "_" for char in speaker.strip()
+    ).strip("_-")
+    if not safe_speaker:
+        return out_path
+
+    suffix = out_path.suffix or ".wav"
+    stem = out_path.stem if out_path.suffix else out_path.name
+    if stem.casefold().endswith(f"_{safe_speaker}".casefold()):
+        return out_path if out_path.suffix else out_path.with_suffix(suffix)
+    return out_path.with_name(f"{stem}_{safe_speaker}{suffix}")
+
+
 def _load_text_or_file(inline: str | None, file_path: str | Path | None, base_dir: Path) -> str:
     if file_path:
         fp = Path(file_path)
@@ -174,6 +199,7 @@ def _generate_one(
     xvector_only: bool = False,
     sampling_kwargs: dict | None = None,
 ) -> None:
+    # out_path = _add_speaker_to_filename(out_path, speaker)
     is_upstream = space.strip().lower() == "qwen/qwen3-tts"
     extra = {} if (is_upstream or not sampling_kwargs) else sampling_kwargs
 
@@ -241,6 +267,7 @@ def _elevenlabs_request(url: str, api_key: str, payload: dict | None = None) -> 
 
 
 def _elevenlabs_resolve_voice(api_key: str, speaker: str, voice_id: str | None = None) -> tuple[str, str]:
+    """Resolve an ElevenLabs voice without silently selecting an unrelated result."""
     if voice_id:
         return voice_id, speaker
 
@@ -248,46 +275,52 @@ def _elevenlabs_resolve_voice(api_key: str, speaker: str, voice_id: str | None =
     if len(raw) >= 18 and raw.isalnum():
         return raw, raw
 
-    # 1. Search user's personal / premade ElevenLabs voices
+    target = raw.casefold()
+    canonical = ELEVENLABS_RECOMMENDED_VOICES.get(target, raw)
+
+    def exact_or_named_variant(items: list[dict]) -> tuple[str, str] | None:
+        named = []
+        for item in items:
+            name = (item.get("name") or "").strip()
+            lowered = name.casefold()
+            if lowered == canonical.casefold():
+                return item["voice_id"], name
+            # Supports library display names such as "Alex - Swedish Deep & Youthful",
+            # but never a loose substring match that could select another voice.
+            if lowered.startswith(canonical.casefold() + " -"):
+                named.append((item["voice_id"], name))
+        return named[0] if len(named) == 1 else None
+
+    # 1. Prefer voices already saved in the user's ElevenLabs account.
     voices_data = json.loads(
         _elevenlabs_request("https://api.elevenlabs.io/v1/voices", api_key).decode("utf-8")
     )
     voices = voices_data.get("voices", [])
-    target = raw.lower()
-    for v in voices:
-        name = (v.get("name") or "").strip()
-        if name.lower() == target:
-            return v["voice_id"], name
-    for v in voices:
-        name = (v.get("name") or "").strip()
-        if name.lower().startswith(target) or target in name.lower():
-            return v["voice_id"], name
+    match = exact_or_named_variant(voices)
+    if match:
+        return match
 
-    # 2. Fallback to ElevenLabs shared Voice Library
-    query = urllib.parse.quote(raw)
+    # 2. Search the public Voice Library. The API supports search + pagination;
+    # require an exact name (or a unique "Name - description" variant).
+    query = urllib.parse.urlencode({"search": canonical, "page_size": 100, "page": 0})
     shared_data = json.loads(
-        _elevenlabs_request(
-            f"https://api.elevenlabs.io/v1/shared-voices?search={query}&page_size=5",
-            api_key,
-        ).decode("utf-8")
+        _elevenlabs_request(f"https://api.elevenlabs.io/v1/shared-voices?{query}", api_key).decode("utf-8")
     )
     shared = shared_data.get("voices", [])
-    for v in shared:
-        name = (v.get("name") or "").strip()
-        if name.lower() == target:
-            return v["voice_id"], name
-    if shared:
-        top = shared[0]
-        return top["voice_id"], (top.get("name") or raw).strip()
+    match = exact_or_named_variant(shared)
+    if match:
+        return match
 
-    # 3. Built-in known ID fallback (e.g. Adam)
+    # 3. Built-in known ID fallback (e.g. Adam).
     if target in ELEVENLABS_KNOWN_VOICES:
         return ELEVENLABS_KNOWN_VOICES[target], raw
 
-    available = ", ".join((v.get("name") or "") for v in voices[:15])
+    account_names = ", ".join((v.get("name") or "") for v in voices[:15]) or "none"
+    library_names = ", ".join((v.get("name") or "") for v in shared[:10]) or "none"
     raise RuntimeError(
-        f"ElevenLabs voice '{speaker}' not found. Available in your account: {available}. "
-        "Add the voice in ElevenLabs or pass --voice-id."
+        f"ElevenLabs voice '{speaker}' was not found by exact name. "
+        f"Account voices: {account_names}. Matching library results: {library_names}. "
+        "Add the voice to your account or pass --voice-id explicitly."
     )
 
 
@@ -302,6 +335,9 @@ def _generate_one_elevenlabs(
     fps: int,
 ) -> None:
     resolved_id, resolved_name = _elevenlabs_resolve_voice(api_key, speaker, voice_id)
+    # Keep filenames concise: use only the voice name, not its library description.
+    filename_speaker = (resolved_name or speaker).split(" - ", 1)[0].strip()
+    # out_path = _add_speaker_to_filename(out_path, filename_speaker)
     print(f"Generating [elevenlabs] voice={resolved_name} ({resolved_id}), model={model_id} -> {out_path}...")
 
     audio_bytes = _elevenlabs_request(

@@ -1,4 +1,5 @@
 export * from "./constants";
+export * from "./ShortThumbnail";
 export * from "./SlowApiFastApiShort";
 export * from "./types";
 export {

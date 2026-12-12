@@ -12,7 +12,7 @@ export const Scene02Solution: React.FC = () => {
       targetLabel="FastAPI Server"
       blockedStatus="429 Too Many Requests"
       retryAfter="Retry-After: 42s"
-      shieldAppearFrame={135}
+      shieldAppearFrame={130}
     />
   );
 };

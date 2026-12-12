@@ -10,12 +10,12 @@ export const Scene04FeaturesKeys: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const isKeyPhase = frame >= 306;
+  const isKeyPhase = frame >= 319;
   const accent = isKeyPhase ? COLORS.sky : COLORS.emerald;
   const accentText = isKeyPhase ? COLORS.skyLight : COLORS.emeraldLight;
 
   const phasePop = spring({
-    frame: isKeyPhase ? Math.max(0, frame - 306) : frame,
+    frame: isKeyPhase ? Math.max(0, frame - 319) : frame,
     fps,
     config: { damping: 14, stiffness: 165 },
   });

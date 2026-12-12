@@ -11,8 +11,8 @@ export const Scene06TradeOffs: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  // Phase A (0..374): Multi-worker in-memory trap vs Redis (reusing WorkerCluster)
-  if (frame < 375) {
+  // Phase A (0..368): Multi-worker in-memory trap vs Redis (reusing WorkerCluster)
+  if (frame < 369) {
     return (
       <WorkerCluster
         title="Multi-Worker Trap"
@@ -24,8 +24,8 @@ export const Scene06TradeOffs: React.FC = () => {
     );
   }
 
-  // Phase B (375..673): Python app-layer overhead on huge DDoS floods
-  const localFrame = frame - 375;
+  // Phase B (369..576): Python app-layer overhead on huge DDoS floods
+  const localFrame = frame - 369;
   const enter = spring({
     frame: localFrame,
     fps,

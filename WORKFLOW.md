@@ -46,9 +46,17 @@ Every real video project in this repository follows a 5-stage reviewable pipelin
 Organize each project's `src/projects/<project>/content/` folder into tracked inputs vs. gitignored outputs:
 - **Inputs (`content/assets/` — tracked in Git):** External images, B-roll `.mp4` clips, and project-specific media imported in TSX (shared cross-project SFX stay in `public/audio/`).
 - **Outputs (`content/out/` — gitignored via `src/projects/*/content/out/`):** `<Project>.mp4` and `thumbnail*.png` (while working `stills/` and `parts/` stay in root `out/`).
-- **Thumbnails (2–3 alternatives):** Build and render final `<Still>` options (`thumbnail.png`, `thumbnail_alt2.png`, ...) into `src/projects/<project>/content/out/` once the video is ready:
-  - **Curiosity & catchy hook:** Lead with a punchy 2–4 word curiosity/tension hook paired with a striking focal visual or custom image (`content/assets/`), suitable for YouTube Test & Compare.
-  - **Spacing & readability:** Keep **generous vertical gaps between every row** (badge, hook headline, focal visual, bottom strip—never cramped), bold phone-readable sizing (`~88–104px` hook, `>= 30–34px` labels) with balanced `600`–`700` weights and crisp contrast.
+- **Thumbnails (2–3 alternatives):** Build and render final `<Still>` options (`thumbnail.png`, `thumbnail_alt2.png`, ...) into `src/projects/<project>/content/out/` once the video is ready.
+- **Thumbnail Design Guidelines:**
+   - **Lead with one strong hook:** Make the main headline the most prominent element. Use short, punchy wording that sparks curiosity or communicates a compelling benefit.
+   - **Keep the composition simple:** Use one dominant visual or focal element. Avoid unnecessary icons, decorations, UI elements, and competing details.
+   - **Create visual curiosity:** Give viewers a reason to pause and wonder what the video reveals. Use contrast, visual storytelling, or an intriguing before-and-after where relevant.
+   - **Communicate value quickly:** Make it clear what viewers will learn, discover, solve, or gain. Prioritize the central idea over excessive explanation.
+   - **Use purposeful contrast and color:** Apply strong contrast to improve readability. Use colors strategically to reinforce meaning, emotion, or the difference between a problem and its solution.
+   - **Prioritize readability at small sizes:** Use bold, large typography and clear shapes. Ensure the thumbnail remains understandable on a mobile screen.
+   - **Maintain clean spacing:** Give important elements enough breathing room. Keep key text and visuals within safe areas, away from platform UI overlays.
+   **Overall goal:** Make the thumbnail feel bold but uncluttered, intriguing but not confusing, and valuable without revealing everything. It should communicate one compelling idea in a split second and make viewers want to know more.
+
 - **Metadata (`content/metadata.md`):**
   - **Titles:** 2–3 high-CTR title options
   - **Description:** Hook, concise summary, chapter timestamps matching final scene timings, and links/resources

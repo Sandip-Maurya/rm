@@ -10,17 +10,17 @@ export const Scene03InstallSetup: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const step1Show = frame >= 85;
-  const step2Show = frame >= 210;
-  const step3Show = frame >= 435;
-  const highlightRequest = frame >= 585;
+  const step1Show = frame >= 70;
+  const step2Show = frame >= 145;
+  const step3Show = frame >= 335;
+  const highlightRequest = frame >= 450;
 
-  const s1 = spring({ frame: Math.max(0, frame - 85), fps, config: { damping: 14, stiffness: 170 } });
-  const s2 = spring({ frame: Math.max(0, frame - 210), fps, config: { damping: 14, stiffness: 170 } });
-  const s3 = spring({ frame: Math.max(0, frame - 435), fps, config: { damping: 14, stiffness: 170 } });
+  const s1 = spring({ frame: Math.max(0, frame - 70), fps, config: { damping: 14, stiffness: 170 } });
+  const s2 = spring({ frame: Math.max(0, frame - 145), fps, config: { damping: 14, stiffness: 170 } });
+  const s3 = spring({ frame: Math.max(0, frame - 335), fps, config: { damping: 14, stiffness: 170 } });
 
   const requestPulse = highlightRequest
-    ? 0.65 + 0.35 * Math.sin((frame - 585) * 0.25)
+    ? 0.65 + 0.35 * Math.sin((frame - 450) * 0.25)
     : 0;
 
   const activeAccent = highlightRequest

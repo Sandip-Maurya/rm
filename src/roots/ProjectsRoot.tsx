@@ -2,6 +2,7 @@ import React from "react";
 import { Composition, Folder, Still } from "remotion";
 import {
   SlowApiFastApiShort,
+  ShortThumbnail as SlowApiShortThumbnail,
   SlowApiPart01Problem,
   SlowApiPart02Solution,
   SlowApiPart03InstallSetup,
@@ -247,6 +248,22 @@ export const ProjectsRoot: React.FC = () => {
             component={SlowApiPart07VerdictCta}
             durationInFrames={SLOWAPI_SCENES.verdictCta}
             fps={SLOWAPI_FPS}
+            width={SLOWAPI_WIDTH}
+            height={SLOWAPI_HEIGHT}
+          />
+
+          <Still
+            id="SlowApiFastApi-Short-Thumbnail"
+            component={SlowApiShortThumbnail}
+            defaultProps={{ variant: "why-slowapi" as const }}
+            width={SLOWAPI_WIDTH}
+            height={SLOWAPI_HEIGHT}
+          />
+
+          <Still
+            id="SlowApiFastApi-Short-Thumbnail-Alt2"
+            component={SlowApiShortThumbnail}
+            defaultProps={{ variant: "429-shield" as const }}
             width={SLOWAPI_WIDTH}
             height={SLOWAPI_HEIGHT}
           />

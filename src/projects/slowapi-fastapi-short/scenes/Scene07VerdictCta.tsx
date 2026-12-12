@@ -13,8 +13,8 @@ export const Scene07VerdictCta: React.FC = () => {
   const edgePop = spring({ frame, fps, config: { damping: 14, stiffness: 165 } });
   const appPop = spring({ frame: Math.max(0, frame - 65), fps, config: { damping: 14, stiffness: 165 } });
   const apiPop = spring({ frame: Math.max(0, frame - 130), fps, config: { damping: 14, stiffness: 165 } });
-  const ctaShow = frame >= 320;
-  const ctaPop = spring({ frame: Math.max(0, frame - 320), fps, config: { damping: 12, stiffness: 185 } });
+  const ctaShow = frame >= 192;
+  const ctaPop = spring({ frame: Math.max(0, frame - 192), fps, config: { damping: 12, stiffness: 185 } });
 
   const centerX = SAFE_ZONE.contentWidth / 2;
 

@@ -1,6 +1,6 @@
 {
   "engine": "elevenlabs",
-  "speaker": "Adam",
+  "speaker": "Roger",
   "elevenlabs_model": "eleven_multilingual_v2",
   "space": "Qwen/Qwen3-TTS",
   "mode": "custom",
@@ -8,7 +8,7 @@
   "model_size": "1.7B",
   "language": "English",
   "fps": 30,
-  "instruct": "Use brisk, natural conversational pacing with clear pronunciation. Emphasize key words, technical terms, numbers, and important phrases through variations in pitch, volume, stress, and pacing. Build excitement in hooks, clarity in explanations, and conviction in takeaways. Avoid flat or monotonous delivery—make key statements stand out noticeably.",
+  "instruct": "Deliver the opening hook with noticeably higher energy and vocal intensity.Use brisk, natural conversational pacing with clear pronunciation. Emphasize key words, technical terms, numbers, and important phrases through variations in pitch, volume, stress, and pacing. Build excitement in hooks, clarity in explanations, and conviction in takeaways. Avoid flat or monotonous delivery—make key statements stand out noticeably.",
   "out_dir": "public/audio/slowapi-fastapi-short",
   "preview_dir": "tools/tts/out",
   "scenes": {

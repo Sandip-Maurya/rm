@@ -10,11 +10,11 @@ export const Scene01Problem: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const isFlood = frame >= 223;
+  const isFlood = frame >= 219;
   const accent = isFlood ? COLORS.coral : COLORS.amber;
   const accentText = isFlood ? COLORS.coralLight : COLORS.amberLight;
 
-  const floodProgress = interpolate(frame, [223, 410], [0, 1], {
+  const floodProgress = interpolate(frame, [219, 410], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
@@ -22,7 +22,7 @@ export const Scene01Problem: React.FC = () => {
   const reqRate = isFlood ? Math.round(60 + floodProgress * 390) : 12;
 
   const dbPop = spring({
-    frame: Math.max(0, frame - 245),
+    frame: Math.max(0, frame - 240),
     fps,
     config: { damping: 14, stiffness: 160 },
   });
