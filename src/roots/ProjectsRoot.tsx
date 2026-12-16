@@ -1,6 +1,23 @@
 import React from "react";
 import { Composition, Folder, Still } from "remotion";
 import {
+  PhysicsLimitsAiShort,
+  ShortThumbnail as PhysicsLimitsShortThumbnail,
+  PhysicsLimitsPart01Hook,
+  PhysicsLimitsPart02WallsOverview,
+  PhysicsLimitsPart03Tunneling,
+  PhysicsLimitsPart04MemoryWall,
+  PhysicsLimitsPart05HeatWall,
+  PhysicsLimitsPart06Landauer,
+  PhysicsLimitsPart07LightBlackHole,
+  PhysicsLimitsPart08BrainTwist,
+  VIDEO_WIDTH as PHYS_WIDTH,
+  VIDEO_HEIGHT as PHYS_HEIGHT,
+  FPS as PHYS_FPS,
+  SCENE_DURATIONS as PHYS_SCENES,
+  TOTAL_DURATION_IN_FRAMES as PHYS_FRAMES,
+} from "../projects/physics-limits-ai-short";
+import {
   SlowApiFastApiShort,
   ShortThumbnail as SlowApiShortThumbnail,
   SlowApiPart01Problem,
@@ -174,6 +191,119 @@ import {
 export const ProjectsRoot: React.FC = () => {
   return (
     <Folder name="Projects">
+      <Folder name="Physics-Limits-AI">
+        <Folder name="Short-9x16">
+          <Composition
+            id="PhysicsLimitsAi-Short"
+            component={PhysicsLimitsAiShort}
+            defaultProps={{
+              enableAudio: true,
+              showSafeZone: false,
+            }}
+            durationInFrames={PHYS_FRAMES}
+            fps={PHYS_FPS}
+            width={PHYS_WIDTH}
+            height={PHYS_HEIGHT}
+          />
+
+          <Composition
+            id="PhysicsLimitsAi-01-Hook"
+            component={PhysicsLimitsPart01Hook}
+            durationInFrames={PHYS_SCENES.hook}
+            fps={PHYS_FPS}
+            width={PHYS_WIDTH}
+            height={PHYS_HEIGHT}
+          />
+
+          <Composition
+            id="PhysicsLimitsAi-02-WallsOverview"
+            component={PhysicsLimitsPart02WallsOverview}
+            durationInFrames={PHYS_SCENES.wallsOverview}
+            fps={PHYS_FPS}
+            width={PHYS_WIDTH}
+            height={PHYS_HEIGHT}
+          />
+
+          <Composition
+            id="PhysicsLimitsAi-03-Tunneling"
+            component={PhysicsLimitsPart03Tunneling}
+            durationInFrames={PHYS_SCENES.tunneling}
+            fps={PHYS_FPS}
+            width={PHYS_WIDTH}
+            height={PHYS_HEIGHT}
+          />
+
+          <Composition
+            id="PhysicsLimitsAi-04-MemoryWall"
+            component={PhysicsLimitsPart04MemoryWall}
+            durationInFrames={PHYS_SCENES.memoryWall}
+            fps={PHYS_FPS}
+            width={PHYS_WIDTH}
+            height={PHYS_HEIGHT}
+          />
+
+          <Composition
+            id="PhysicsLimitsAi-05-HeatWall"
+            component={PhysicsLimitsPart05HeatWall}
+            durationInFrames={PHYS_SCENES.heatWall}
+            fps={PHYS_FPS}
+            width={PHYS_WIDTH}
+            height={PHYS_HEIGHT}
+          />
+
+          <Composition
+            id="PhysicsLimitsAi-06-Landauer"
+            component={PhysicsLimitsPart06Landauer}
+            durationInFrames={PHYS_SCENES.landauer}
+            fps={PHYS_FPS}
+            width={PHYS_WIDTH}
+            height={PHYS_HEIGHT}
+          />
+
+          <Composition
+            id="PhysicsLimitsAi-07-LightBlackHole"
+            component={PhysicsLimitsPart07LightBlackHole}
+            durationInFrames={PHYS_SCENES.lightBlackHole}
+            fps={PHYS_FPS}
+            width={PHYS_WIDTH}
+            height={PHYS_HEIGHT}
+          />
+
+          <Composition
+            id="PhysicsLimitsAi-08-BrainTwist"
+            component={PhysicsLimitsPart08BrainTwist}
+            durationInFrames={PHYS_SCENES.brainTwist}
+            fps={PHYS_FPS}
+            width={PHYS_WIDTH}
+            height={PHYS_HEIGHT}
+          />
+
+          <Still
+            id="PhysicsLimitsAi-Short-Thumbnail"
+            component={PhysicsLimitsShortThumbnail}
+            defaultProps={{ variant: "physics-walls" as const }}
+            width={PHYS_WIDTH}
+            height={PHYS_HEIGHT}
+          />
+
+          <Still
+            id="PhysicsLimitsAi-Short-Thumbnail-Alt2"
+            component={PhysicsLimitsShortThumbnail}
+            defaultProps={{ variant: "20m-suns" as const }}
+            width={PHYS_WIDTH}
+            height={PHYS_HEIGHT}
+          />
+
+          <Still
+            id="PhysicsLimitsAi-Short-Thumbnail-Alt3"
+            component={PhysicsLimitsShortThumbnail}
+            defaultProps={{ variant: "brain-vs-ai" as const }}
+            width={PHYS_WIDTH}
+            height={PHYS_HEIGHT}
+          />
+        </Folder>
+      </Folder>
+
       <Folder name="SlowAPI-FastAPI">
         <Folder name="Short-9x16">
           <Composition
