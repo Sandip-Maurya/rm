@@ -1,0 +1,17 @@
+{
+  "space": "Qwen/Qwen3-TTS",
+  "mode": "custom",
+  "speaker": "Dylan",
+  "model_size": "1.7B",
+  "language": "English",
+  "fps": 30,
+  "instruct": "Open with crisp, curious momentum on 'Start with just ONE spinning rotor—' emphasizing 'ONE' clearly without shouting, then drop into quick playful chaos on 'and instantly spins out of control.' Ground the physics cleanly on 'That's Newton's third law fighting back with torque.'\n\nShift into problem-solver rhythm on 'So add a second rotor spinning backward.' Pause slightly after 'Torque vanishes...' then hit 'WAIT—' with a sharp, amused lift in pitch before dropping onto 'now it flops right onto its side.'\n\nAsk 'The fix?' with crisp intrigue, then build satisfying mechanical confidence across 'Stretch out a carbon X-frame and mount FOUR alternating motors.' Rhythmically balance 'Two clockwise, two counter-clockwise.' Lift briefly on 'Now you have lift—' and snap cleanly into surprise on 'yet one gust flips it upside down.'\n\nKeep steady engineering flow on 'Slide in a lithium battery and speed controllers underneath.' Add a quick knowing pause on 'Still tumbles, though.' then drop slightly warmer and impressed on 'So drop a tiny gyro brain on top.' Lock in crisp control on 'Hundreds of corrections every second lock it into a steady hover.'\n\nDeliver the payoff with rising awe on 'Finally, add G-P-S and a gimbal camera—' landing 'and physics clicks into flight.' warmly and cleanly. Finish bright and inviting with a gentle upward lilt on 'What should we build next?'\n\nMaintain brisk documentary pacing throughout, with short natural pauses only. Vary pitch naturally. Never sound monotonous, sleepy, or excessively theatrical.",
+  "out_dir": "public/audio/drone-evolution-short",
+  "preview_dir": "tools/tts/out",
+  "scenes": {
+    "voiceover": {
+      "out": "voiceover.wav",
+      "text": "Start with just ONE spinning rotor—it lifts off, and instantly spins out of control. That's Newton's third law fighting back with torque. So add a second rotor spinning backward. Torque vanishes... WAIT—now it flops right onto its side. The fix? Stretch out a carbon X-frame and mount FOUR alternating motors. Two clockwise, two counter-clockwise. Now you have lift—yet one gust flips it upside down. Slide in a lithium battery and speed controllers underneath. Still tumbles, though. So drop a tiny gyro brain on top. Hundreds of corrections every second lock it into a steady hover. Finally, add G-P-S and a gimbal camera—and physics clicks into flight. What should we build next?"
+    }
+  }
+}

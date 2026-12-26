@@ -54,6 +54,9 @@ export * from "./practice-53-system-design";
 export * from "./practice-54-rate-gate";
 export * from "./practice-55-worker-cluster";
 export * from "./practice-56-http-inspector";
+export * from "./practice-57-evolution-stage3d";
+export * from "./practice-58-drone-rotor-torque";
+export * from "./practice-59-drone-assembly-3d";
 
 
 

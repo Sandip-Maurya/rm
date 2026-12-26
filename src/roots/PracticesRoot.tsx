@@ -80,6 +80,27 @@ import {
   HTTP_INSPECTOR_HEIGHT,
   HTTP_INSPECTOR_WIDTH,
 } from "../practices/practice-56-http-inspector";
+import {
+  EvolutionStage3DDemo,
+  EVOLUTION3D_FPS,
+  EVOLUTION3D_FRAMES,
+  EVOLUTION3D_HEIGHT,
+  EVOLUTION3D_WIDTH,
+} from "../practices/practice-57-evolution-stage3d";
+import {
+  DroneRotorTorque,
+  ROTOR_TORQUE_FPS,
+  ROTOR_TORQUE_FRAMES,
+  ROTOR_TORQUE_HEIGHT,
+  ROTOR_TORQUE_WIDTH,
+} from "../practices/practice-58-drone-rotor-torque";
+import {
+  DroneAssembly3D,
+  DRONE_ASSEMBLY_FPS,
+  DRONE_ASSEMBLY_FRAMES,
+  DRONE_ASSEMBLY_HEIGHT,
+  DRONE_ASSEMBLY_WIDTH,
+} from "../practices/practice-59-drone-assembly-3d";
 
 export const PracticesRoot: React.FC = () => {
   return (
@@ -903,6 +924,48 @@ export const PracticesRoot: React.FC = () => {
           fps={HTTP_INSPECTOR_FPS}
           width={HTTP_INSPECTOR_WIDTH}
           height={HTTP_INSPECTOR_HEIGHT}
+        />
+      </Folder>
+
+      <Folder name="L-3D-Evolution">
+        <Composition
+          id="Practice57-EvolutionStage3D"
+          component={EvolutionStage3DDemo}
+          defaultProps={{
+            title: "3D Evolution Stage",
+            stageLabel: "Template Kit 01/03",
+            showSafeZone: false,
+          }}
+          durationInFrames={EVOLUTION3D_FRAMES}
+          fps={EVOLUTION3D_FPS}
+          width={EVOLUTION3D_WIDTH}
+          height={EVOLUTION3D_HEIGHT}
+        />
+        <Composition
+          id="Practice58-DroneRotorTorque"
+          component={DroneRotorTorque}
+          defaultProps={{
+            title: "Why Two Rotors Fail",
+            stageLabel: "Template Kit 02/03",
+            showSafeZone: false,
+          }}
+          durationInFrames={ROTOR_TORQUE_FRAMES}
+          fps={ROTOR_TORQUE_FPS}
+          width={ROTOR_TORQUE_WIDTH}
+          height={ROTOR_TORQUE_HEIGHT}
+        />
+        <Composition
+          id="Practice59-DroneAssembly3D"
+          component={DroneAssembly3D}
+          defaultProps={{
+            title: "Quadcopter Build-Up",
+            stageLabel: "Template Kit 03/03",
+            showSafeZone: false,
+          }}
+          durationInFrames={DRONE_ASSEMBLY_FRAMES}
+          fps={DRONE_ASSEMBLY_FPS}
+          width={DRONE_ASSEMBLY_WIDTH}
+          height={DRONE_ASSEMBLY_HEIGHT}
         />
       </Folder>
     </Folder>
