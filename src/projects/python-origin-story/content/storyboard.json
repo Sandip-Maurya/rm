@@ -1,0 +1,497 @@
+{
+  "schemaVersion": 1,
+  "projectId": "python-origin-story",
+  "updatedAt": "2026-12-27T17:35:00.000Z",
+  "gates": {
+    "part1Brief": "draft",
+    "part2Storyboard": "draft",
+    "part3Assets": "draft"
+  },
+  "brief": {
+    "title": "Python Origin Story",
+    "subtitle": "How a 4-Year 'Failure' and a Quiet Christmas Week Built the Language Behind Modern AI",
+    "format": "16:9",
+    "fps": 30,
+    "targetDurationRange": "3:45 – 4:15",
+    "workingTitles": [
+      "How a 4-Year 'Failure' Built Python",
+      "The Real Reason Python Exists (It Wasn't Built to Be Fast)"
+    ],
+    "premise": "Before Python became the backbone of AI, science, and automation, Guido van Rossum spent four years building a language almost nobody used. Trapped between clunky Unix shell scripts and tedious C boilerplate, he reused the best ideas of his failed past—and tore down its walls—during Christmas week 1989.",
+    "emotionalThesis": "Python didn't win because it was fastest for machines; it won because its creator refused to accept that human time should be treated as cheap—and refused to waste four years of 'failed' work.",
+    "relatableLink": "Every builder, developer, and creator knows the quiet ache of pouring years into a project that flops, and the daily frustration of fighting bloated tools just to get simple work done.",
+    "angleBlend": "Angle A (The Failure That Refused to Die) + Angle C (Human-First Empathy) as the main spine, with light Angle B (Quiet Christmas Week 1989) as the warm catalyst.",
+    "mascotSpec": "Pure minimalist matte-beige hand-sculpted polymer clay figurine (matching public/mascot/clay-mascot-seed.jpg and clay-mascot-sheet-v1.jpg): large round head, glossy black bead eyes, tiny sculpted mouth, compact stubby limbs, no permanent accessories. Minimal story props only where needed in historical beats (e.g. tiny round clay glasses and knit sweater at the 1989 desk).",
+    "styleGuide": {
+      "A": "Sleek Dark-Studio 3D Objects & 2.5D Diagrams (#0F172A canvas, cyan #38BDF8 & coral #F43F5E rim lighting, dark glass UI cards, dotted flow paths).",
+      "B": "Pure Minimalist Clay Mascot (#131722 warm charcoal studio, amber #F59E0B & teal #2DD4BF studio rim accents, expressive human connection).",
+      "C": "High-Contrast Editorial Collage (#121417 textured blueprint charcoal, stylized non-photorealistic archival illustrations, yellow #FDE047 highlighter swipes, hand-drawn crimson #F43F5E circles)."
+    },
+    "verifiedFacts": [
+      {
+        "year": "1982",
+        "title": "Joining CWI & the ABC Team",
+        "detail": "After graduating from the University of Amsterdam, Guido van Rossum joins CWI (Centrum Wiskunde & Informatica) in Amsterdam and spends four years implementing the ABC language with Lambert Meertens, Leo Geurts, and Steven Pemberton."
+      },
+      {
+        "year": "1982–1986",
+        "title": "Why ABC Failed Despite Brilliant Ideas",
+        "detail": "ABC pioneered indentation-based blocks, high-level lists/dicts, and the >>> prompt—but failed due to being monolithic and closed inside a custom editor, lacking OS/file-system access, being too heavy for 1980s home computers, and resisting outside extensions."
+      },
+      {
+        "year": "1986–1989",
+        "title": "The Amoeba OS Daily Grind",
+        "detail": "Guido joins the Amoeba distributed OS project (Andrew S. Tanenbaum's VU group and Sape Mullender's CWI group). Writing utilities meant choosing between a weak Unix v7 shell port or tedious C boilerplate."
+      },
+      {
+        "year": "Dec 1989",
+        "title": "Christmas Week Hobby Project",
+        "detail": "With CWI closed for Christmas, Guido works at home in Amsterdam on a Macintosh to build a scripting descendant of ABC for Unix/C programmers. As a fan of Monty Python's Flying Circus, he picks 'Python' as a working title."
+      },
+      {
+        "year": "1990",
+        "title": "3 Months to Working Interpreter",
+        "detail": "Within roughly three months around his day job, Python works well enough to spread internally at CWI—adopted and refined with office-mates Sjoerd Mullender and Jack Jansen."
+      },
+      {
+        "year": "Feb 20, 1991",
+        "title": "Public Launch on alt.sources",
+        "detail": "Guido posts Python v0.9.0 as 21 sequential shar (shell archive) files to Usenet newsgroup alt.sources—shipping indentation, functions, classes with inheritance, try/except, modules, lists/dicts/strings, and C extensibility on day one."
+      }
+    ],
+    "verifiedQuotes": [
+      {
+        "text": "I remembered all my experience and some of my frustration with ABC. I decided to try to design a simple scripting language that possessed some of ABC's better properties, but without its problems. So I started typing.",
+        "source": "Artima Interview, The Making of Python (2003)",
+        "context": "Channeling four years of ABC lessons into Python"
+      },
+      {
+        "text": "ABC was a very monolithic design. There was a language design team, and they were God. They designed every language detail and there was no way to add to it.",
+        "source": "Artima Interview, The Making of Python (2003)",
+        "context": "Why open extensibility became Python's biggest breakthrough"
+      },
+      {
+        "text": "In December 1989, I was looking for a 'hobby' programming project that would keep me occupied during the week around Christmas... I chose Python as a working title for the project, being in a slightly irreverent mood (and a big fan of Monty Python's Flying Circus).",
+        "source": "Foreword for Programming Python (May 1996)",
+        "context": "Christmas week origin and playful naming"
+      },
+      {
+        "text": "Code is read much more often than it is written.",
+        "source": "PEP 8 / Guido van Rossum's core readability principle",
+        "context": "Why Python optimized for human reading time"
+      }
+    ],
+    "acts": [
+      {
+        "id": "ACT1",
+        "title": "Hook & Relatable Link",
+        "timeRange": "0:00 – 0:30",
+        "summary": "Python powers modern AI and science—yet before a single line existed, its creator spent four years building a language nobody wanted.",
+        "emotionStart": "Intrigue",
+        "emotionEnd": "Quiet Recognition",
+        "styleSkin": "A+B"
+      },
+      {
+        "id": "ACT2",
+        "title": "The 4-Year 'Failure' (ABC)",
+        "timeRange": "0:30 – 1:15",
+        "summary": "1982–1986 at CWI Amsterdam. ABC pioneered brilliant human-readable ideas, yet collapsed inside a closed, unextendable 'God-team' cage.",
+        "emotionStart": "Pride",
+        "emotionEnd": "Heartbreak",
+        "styleSkin": "A+C"
+      },
+      {
+        "id": "ACT3",
+        "title": "Trapped Between Two Extremes",
+        "timeRange": "1:15 – 2:00",
+        "summary": "On the Amoeba OS project, machine time was sacred and human time felt cheap: fragile Unix v7 shell scripts on one side, brutal C boilerplate on the other.",
+        "emotionStart": "Rising Friction",
+        "emotionEnd": "Exhaustion",
+        "styleSkin": "A+B"
+      },
+      {
+        "id": "ACT4",
+        "title": "The Quiet Christmas Spark",
+        "timeRange": "2:00 – 2:30",
+        "summary": "Light Angle B catalyst: CWI closes for Christmas 1989. Alone at home with a Mac, Guido pulls ABC's lessons off the shelf and names the spark after Monty Python.",
+        "emotionStart": "Quiet Calm",
+        "emotionEnd": "Playful Spark",
+        "styleSkin": "B+C"
+      },
+      {
+        "id": "ACT5",
+        "title": "The Bridge & 3 Day-One Solutions",
+        "timeRange": "2:30 – 3:35",
+        "summary": "Human readability without the cage, open C extensibility tearing down ABC's walls, and practical batteries plus try/except—shipped as 21 shar files on Feb 20, 1991.",
+        "emotionStart": "Clarity",
+        "emotionEnd": "Admiration",
+        "styleSkin": "A+C"
+      },
+      {
+        "id": "ACT6",
+        "title": "Payoff & Human Lesson",
+        "timeRange": "3:35 – 4:10",
+        "summary": "21 quiet Usenet files reshaped tech by respecting the human at the screen. Your failed projects aren't wasted—they are rough drafts.",
+        "emotionStart": "Warm Resonance",
+        "emotionEnd": "Inspiration",
+        "styleSkin": "B+C"
+      }
+    ],
+    "reviewerNotes": ""
+  },
+  "scenes": [
+    {
+      "id": "S01",
+      "actId": "ACT1",
+      "title": "The 4-Year Ghost Before Python",
+      "emotion": "Intrigue → Quiet Recognition",
+      "styleSkin": "A+B",
+      "spokenScript": "Today, Python quietly powers A-I, science, and half the modern web. Almost everyone knows the language. Almost nobody talks about the failure that came right before it. For four years, its creator poured his energy into a programming language that practically nobody wanted. Have you ever worked that hard on something, watched it fade away, and wondered if all those years were wasted? Keep that feeling in mind—because in Amsterdam, in nineteen eighty-nine, that exact frustration was about to change software forever.",
+      "pauseBufferSec": 3,
+      "layoutAscii": "+---------------------------------------------------------+\n|  [HERO HEADLINE]  BEFORE PYTHON                         |\n|                                                         |\n|   (Sleek 3D AI /      -->     [Clay Mascot looking      |\n|    Python node glow)           down at cracked 'ABC'    |\n|    fades back                  clay block in silence]   |\n|                                                         |\n|        [Bottom pill: AMSTERDAM · 1982–1989]             |\n+---------------------------------------------------------+",
+      "visualBeats": [
+        "Open on sleek dark-studio 3D Python/AI node cluster pulsing with cyan glow (1.5s visual hook).",
+        "Smooth camera pull-back dims the 3D icons as the scene pivots to quiet dark charcoal.",
+        "Cut in pure minimalist clay mascot standing quietly beside a dusty, slightly cracked stone block stamped 'ABC'.",
+        "On 'wondered if all those years were wasted', gentle push-in with warm amber spotlight isolating the mascot."
+      ],
+      "cameraMotion": "Fast confident pull-back on hook → slow intimate push-in toward the clay mascot.",
+      "transitionOut": "Soft ink/paper wipe left into the 1982 editorial dossier.",
+      "annotations": [
+        "Subtle cyan dotted signal line fading into amber stillness",
+        "Bottom date pill: AMSTERDAM · 1982–1989"
+      ],
+      "sfxMood": "Subtle deep pulse + soft airy whoosh → warm quiet room drone.",
+      "assetIds": ["A01"],
+      "status": "draft",
+      "reviewerNotes": ""
+    },
+    {
+      "id": "S02",
+      "actId": "ACT2",
+      "title": "1982 CWI Amsterdam & ABC's Promise",
+      "emotion": "Curiosity → Quiet Pride",
+      "styleSkin": "A+C",
+      "spokenScript": "Go back to nineteen eighty-two. Guido van Rossum joins C-W-I, the Dutch national research institute in Amsterdam. There, alongside Lambert Meertens, Leo Geurts, and Steven Pemberton, he spends four years building a teaching language called A-B-C. And honestly, A-B-C was ahead of its time. It ditched messy curly braces for clean indentation. It gave programmers built-in lists, dictionaries, and that friendly triple-arrow prompt you still recognize today. It was built for humans, not just compilers.",
+      "pauseBufferSec": 2,
+      "layoutAscii": "+---------------------------------------------------------+\n|  [1982 · CWI AMSTERDAM]         [STYLED LAB CUTOUT]     |\n|                                 tilted editorial card   |\n|   Meertens · Geurts ·           with red circle stamp   |\n|   Pemberton · van Rossum                                |\n|                                                         |\n|   [Clean ABC preview strip:  >>>  indentation  lists]   |\n+---------------------------------------------------------+",
+      "visualBeats": [
+        "Dark blueprint paper backdrop reveals a stylized archival illustration cutout of a 1980s Amsterdam research lab.",
+        "Four minimal name tags drop in smoothly with subtle paper-rustle rhythm.",
+        "Yellow highlighter swipe illuminates 'A-B-C' as a clean glass card slides in showing indentation lines and the '>>>' prompt.",
+        "Warm cyan rim glow highlights 'Built for humans' pill."
+      ],
+      "cameraMotion": "2.5D diagonal parallax pan across cutout layers + gentle settle on the >>> prompt card.",
+      "transitionOut": "Slide down as walls snap up around the ABC card.",
+      "annotations": [
+        "Yellow #FDE047 SVG highlighter swipe",
+        "Hand-drawn crimson circle on 1982 map pin (Amsterdam)"
+      ],
+      "sfxMood": "Crisp paper slide + gentle typewriter clicks + warm ambient bed.",
+      "assetIds": ["A02"],
+      "status": "draft",
+      "reviewerNotes": ""
+    },
+    {
+      "id": "S03",
+      "actId": "ACT2",
+      "title": "The Walled Garden (Why ABC Died)",
+      "emotion": "Hope → Heartbreak",
+      "styleSkin": "A+C",
+      "spokenScript": "So why did almost nobody use it? Because A-B-C lived inside a cage. It was locked to its own custom editor, too heavy for cheap home computers, and it could not even talk cleanly to files or the operating system. Worse, nobody outside the team could extend it. Looking back years later, Guido put it bluntly: there was a language design team, and they were God. You took the whole package—or nothing. So after four years, A-B-C quietly faded out.",
+      "pauseBufferSec": 3,
+      "layoutAscii": "+---------------------------------------------------------+\n|  [HERO QUOTE STRIP - YELLOW HIGHLIGHT]                  |\n|  \"there was a language design team, and they were God\"  |\n|                                                         |\n|             +-----------------------------+             |\n|             |  3D SEALED GLASS CAGE       |             |\n|             |  [ ABC ]  (no OS, locked)   |             |\n|             +-----------------------------+             |\n|     [x No OS]     [x Locked Editor]    [x Closed]       |\n+---------------------------------------------------------+",
+      "visualBeats": [
+        "The bright ABC glass card gets slammed inside a heavy dark-studio 3D sealed glass cube with thick metal ribs.",
+        "Three small coral X badges stamp below: 'Locked editor', 'No O-S access', 'Zero extensions'.",
+        "Camera pans up to an editorial paper quote strip; yellow highlighter sweeps across 'they were God' as Guido speaks it.",
+        "Cube lights slowly dim to cold slate grey on 'quietly faded out'."
+      ],
+      "cameraMotion": "Slight downward compression zoom as cage closes, then slow lateral pan over the quote strip.",
+      "transitionOut": "Hard beat cut on soft low thud into Act 3.",
+      "annotations": [
+        "Coral #F43F5E X stamps synced to spoken triad",
+        "Editorial quote citation tag: Artima Interview, 2003"
+      ],
+      "sfxMood": "Heavy muted glass thunk + three soft stamp clicks + fading low tone.",
+      "assetIds": ["A03"],
+      "status": "draft",
+      "reviewerNotes": ""
+    },
+    {
+      "id": "S04",
+      "actId": "ACT3",
+      "title": "Trapped Between Two Extremes (Amoeba OS)",
+      "emotion": "Rising Friction → Exhaustion",
+      "styleSkin": "A+B",
+      "spokenScript": "By nineteen eighty-six, Guido moved on to a distributed operating system called Amoeba. And he ran straight into the brutal reality of late-eighties programming—a world where machine time was treated as sacred, and human time was treated as cheap. To write simple system tools, he had only two painful options. Unix shell scripts—quick to start, but fragile the moment your logic grew. Or C—fast and powerful, yet miserably tedious. Even reading lines from a file meant writing boilerplate I-O by hand. Fast or easy—you could never have both.",
+      "pauseBufferSec": 3,
+      "layoutAscii": "+---------------------------------------------------------+\n|  BEAT 1 (Style B):            BEAT 2 (Style A):         |\n|  [Clay Mascot gripping        [SHELL]  <---GAP--->  [C] |\n|   head in tangled cyan        Fast,                Fast,|\n|   & coral cables]             Fragile              Pain |\n|                                                         |\n|       [Bottom tension bar: HUMAN TIME vs MACHINE TIME]  |\n+---------------------------------------------------------+",
+      "visualBeats": [
+        "Open with pure minimalist clay mascot gripping its head in comical exhaustion beside tangled cyan and coral wires.",
+        "On 'only two painful options', split-cut into the crisp dark-studio 1989 Gap Diagram.",
+        "Left glass pillar: 'Unix v7 Shell' (fast icon, cracking warning line). Right glass pillar: 'C' (powerful bolt icon, towering stack of tedious boilerplate lines).",
+        "A stark empty chasm pulses between them labeled 'NO MIDDLE GROUND'."
+      ],
+      "cameraMotion": "Slight handheld tension shake on mascot beat → wide crisp orthographic hold on the Shell vs. C chasm.",
+      "transitionOut": "Gentle dim & warm amber fade into Christmas week.",
+      "annotations": [
+        "Scale contrast badge: Machine Time = Sacred vs. Human Time = Cheap",
+        "Glowing coral fault line splitting Shell and C pillars"
+      ],
+      "sfxMood": "Subtle rising static hum + muffled click tension → abrupt silence at fade.",
+      "assetIds": ["A04", "A05"],
+      "status": "draft",
+      "reviewerNotes": ""
+    },
+    {
+      "id": "S05",
+      "actId": "ACT4",
+      "title": "Christmas Week 1989 (A Quiet Spark)",
+      "emotion": "Quiet Calm → Playful Spark",
+      "styleSkin": "B+C",
+      "spokenScript": "Then came December nineteen eighty-nine. The research office closed for Christmas week. No meetings. No committee staring over his shoulder. Just Guido at home in Amsterdam with a Macintosh and a free week to stay busy. So he pulled those four years of A-B-C memories off the shelf—the brilliance, and the frustration—and started typing. He needed a working title. Being in an irreverent mood, and a huge fan of Monty Python's Flying Circus, he called it Python. Not after a scary snake—because coding was supposed to feel fun again.",
+      "pauseBufferSec": 2,
+      "layoutAscii": "+---------------------------------------------------------+\n|  [DEC 1989 · AMSTERDAM]                                 |\n|                                                         |\n|   [Clay Mascot in glasses & knit sweater                |\n|    under warm amber desk lamp beside 1989 CRT]          |\n|                                                         |\n|   [Pop-in editorial ticket: WORKING TITLE -> \"PYTHON\"]  |\n+---------------------------------------------------------+",
+      "visualBeats": [
+        "Warm amber desk lamp clicks on inside the dark charcoal frame, illuminating the 1989 clay mascot slumped peacefully beside a miniature CRT.",
+        "Snow-soft dust motes drift gently past the corner calendar stamp 'DEC 1989'.",
+        "Subtle editorial quote strip glides beside the CRT: \"So I started typing.\"",
+        "On 'Monty Python's Flying Circus', a playful vintage-style ticket card flips in with 'Working title: PYTHON' highlighted in warm yellow."
+      ],
+      "cameraMotion": "Slow cozy push-in toward the amber CRT glow, easing upright as the spark lands.",
+      "transitionOut": "Crisp light sweep right from amber warmth into clean cyan engineering clarity.",
+      "annotations": [
+        "Warm corner stamp: DEC 1989 · CHRISTMAS WEEK",
+        "Playful crimson underline under 'fun again'"
+      ],
+      "sfxMood": "Soft lamp click + quiet winter room tone + gentle playful chime on 'Python'.",
+      "assetIds": ["A06"],
+      "status": "draft",
+      "reviewerNotes": ""
+    },
+    {
+      "id": "S06",
+      "actId": "ACT5",
+      "title": "The Bridge: Clarity & Open C Power",
+      "emotion": "Clarity → 'Aha!' Admiration",
+      "styleSkin": "A",
+      "spokenScript": "Within roughly three months, the hobby worked well enough that colleagues Sjoerd Mullender and Jack Jansen were using it right inside C-W-I. Because Guido didn't just copy A-B-C—he fixed its exact mistakes, building a bridge right across the gap. First: human readability without the cage. Clean indentation in any plain-text editor, built on one core belief—code is read much more often than it is written. Second, and his biggest breakthrough: open extensibility. Instead of locking programmers out, Python plugged straight into C libraries and real operating system calls.",
+      "pauseBufferSec": 3,
+      "layoutAscii": "+---------------------------------------------------------+\n|  [HERO 3D BRIDGE]                                       |\n|    [SHELL speed]  ===  ( PYTHON GLASS BRIDGE )  === [C] |\n|                                                         |\n|  [1. HUMAN READABILITY]        [2. OPEN C EXTENSIONS]   |\n|   Clean indentation in         Glass plugin ports       |\n|   plain text (no cage)         snapping into C speed    |\n+---------------------------------------------------------+",
+      "visualBeats": [
+        "Return to the exact Shell vs. C chasm from S04—a sleek glowing glass-and-aluminum 3D bridge snaps smoothly into place connecting both sides.",
+        "Card 1 expands with a clean 1-glance visual contrast: noisy boilerplate lines dimming vs. crisp indented Python lines lighting up.",
+        "Floating quote echo above Card 1: 'Code is read much more often than it is written.'",
+        "Card 2 animates modular C library plugs locking cleanly into Python's open side ports—reversing the sealed cage from S03."
+      ],
+      "cameraMotion": "Smooth hero reveal panning left-to-right across the glass bridge, then crisp focus shifts to Card 1 and Card 2.",
+      "transitionOut": "Lateral slide left into Solution 3 and the 1991 launch.",
+      "annotations": [
+        "Dotted cyan signal packets flowing freely across the bridge",
+        "Small attribution tag: Sjoerd Mullender & Jack Jansen (CWI, 1990)"
+      ],
+      "sfxMood": "Crisp mechanical snap as bridge locks + soft rising harmonic chime + subtle data ticks.",
+      "assetIds": ["A07"],
+      "status": "draft",
+      "reviewerNotes": ""
+    },
+    {
+      "id": "S07",
+      "actId": "ACT5",
+      "title": "Real-World Safety & Feb 20, 1991 Launch",
+      "emotion": "Confidence → Historic Momentum",
+      "styleSkin": "A+C",
+      "spokenScript": "And third: real-world safety from day one. Built-in lists, dictionaries, modules so projects could grow, and structured try-except error handling so scripts didn't crumble silently like fragile shell pipelines. On February twentieth, nineteen ninety-one, Guido packaged Python version zero dot nine into twenty-one text archive files and posted them quietly to a Usenet newsgroup called alt-dot-sources. No keynote stage. No hype campaign. Just a generous tool shared by an engineer who wanted better mornings.",
+      "pauseBufferSec": 2,
+      "layoutAscii": "+---------------------------------------------------------+\n|  [3. DAY-ONE SAFETY]         [FEB 20, 1991 LAUNCH]      |\n|   list · dict · str          Editorial Usenet cutout    |\n|   modules · try / except     alt.sources (21 shar)      |\n|                                                         |\n|   [Animated counter ribbon:  PART 01 / 21 -> 21 / 21]   |\n+---------------------------------------------------------+",
+      "visualBeats": [
+        "Three sleek glass safety tiles snap onto the bridge: 'list / dict / str', 'Modules', and 'try / except'.",
+        "On 'February twentieth, nineteen ninety-one', transition into a dark editorial cutout styled like a classic 1991 Usenet post (`alt.sources`).",
+        "An animated counter ribbon races cleanly from '01/21 shar' to '21/21 shar' with crisp highlighter emphasis on 'v0.9.0'.",
+        "Subtle contrast note: 'No keynote. No hype.'"
+      ],
+      "cameraMotion": "Tight punchy focus on the 3 safety pills → steady archival push-in on the alt.sources post.",
+      "transitionOut": "Ripple wave expands outward from the 21st file into the modern payoff.",
+      "annotations": [
+        "Yellow highlighter across 'alt.sources' and 'v0.9.0'",
+        "Hand-drawn crimson ring on 'FEB 20, 1991'"
+      ],
+      "sfxMood": "Soft digital ticks counting 01→21 + warm modem/keystroke texture + gentle swell.",
+      "assetIds": ["A08"],
+      "status": "draft",
+      "reviewerNotes": ""
+    },
+    {
+      "id": "S08",
+      "actId": "ACT6",
+      "title": "The Payoff: Rough Drafts & Human Respect",
+      "emotion": "Warm Resonance → Inspiration",
+      "styleSkin": "B+C",
+      "spokenScript": "Those twenty-one quiet files eventually rippled across the whole world—powering breakthroughs Guido never predicted back in that quiet Amsterdam room. And the secret was never raw machine speed. It was empathy for the human staring at the screen. So the next time a project you care about stalls, or feels like a dead end—remember A-B-C. Your failed past isn't wasted. Sometimes, it's just the rough draft for the thing that finally changes the game.",
+      "pauseBufferSec": 4,
+      "layoutAscii": "+---------------------------------------------------------+\n|  [RIPPLE TIMELINE: 1991 -> WEB -> DATA -> SCIENCE -> AI]|\n|                                                         |\n|              [Clay Mascot sitting calmly                |\n|               with warm clay mug, gentle smile]         |\n|                                                         |\n|     [Closing line: \"Your 'failures' are rough drafts.\"] |\n+---------------------------------------------------------+",
+      "visualBeats": [
+        "Clean editorial arc traces a glowing amber-and-cyan ripple from '1991 (21 files)' → 'Web' → 'Data' → 'Science' → 'AI'.",
+        "Timeline softens upward as the pure minimalist clay mascot sits calmly in warm teal-and-amber studio light holding a tiny clay mug.",
+        "Closing typography fades in gently beneath: 'Built for the human at the screen.'",
+        "Hold 2.5 seconds of quiet breathing room before gentle fade to dark slate."
+      ],
+      "cameraMotion": "Gentle pullback revealing the calm mascot → peaceful static hold for emotional landing.",
+      "transitionOut": "Slow fade to #0B1120.",
+      "annotations": [
+        "Minimal glowing ripple line connecting 1991 to modern pillars",
+        "Clean end-frame takeaway quote"
+      ],
+      "sfxMood": "Warm minimalist piano/pad chord resolving cleanly → gentle fade out.",
+      "assetIds": ["A09"],
+      "status": "draft",
+      "reviewerNotes": ""
+    }
+  ],
+  "assets": [
+    {
+      "id": "A00",
+      "name": "Master 2×2 Clay Mascot Mood Sheet",
+      "kind": "mascot",
+      "styleSkin": "B",
+      "role": "Global character consistency reference (4 core moods + 1989 sweater/glasses prop variant).",
+      "linkedSceneIds": ["S01", "S04", "S05", "S08"],
+      "prompt": "Master reference already approved — use as visual seed when generating new poses.",
+      "referencePath": "public/mascot/clay-mascot-seed.jpg",
+      "filePath": "public/mascot/clay-mascot-sheet-v1.jpg",
+      "status": "approved",
+      "reviewerNotes": ""
+    },
+    {
+      "id": "A00b",
+      "name": "Master Clay Mascot Seed Reference",
+      "kind": "mascot",
+      "styleSkin": "B",
+      "role": "Original single-pose seed locking matte beige polymer clay texture, bead eyes, and proportions.",
+      "linkedSceneIds": ["S01", "S04", "S05", "S08"],
+      "prompt": "Original seed image locked from style exploration.",
+      "referencePath": null,
+      "filePath": "public/mascot/clay-mascot-seed.jpg",
+      "status": "approved",
+      "reviewerNotes": ""
+    },
+    {
+      "id": "A01",
+      "name": "Hook: Mascot & Cracked 'ABC' Stone",
+      "kind": "mascot",
+      "styleSkin": "B",
+      "role": "Emotional opening anchor showing quiet disappointment over four years of 'failed' work.",
+      "linkedSceneIds": ["S01"],
+      "prompt": "16:9 widescreen dark charcoal studio scene (#131722), soft dramatic amber overhead spotlight. Using the exact pure minimalist matte beige clay figurine from public/mascot/clay-mascot-seed.jpg (no clothes, round head, glossy black bead eyes, tiny sculpted mouth, stubby limbs), standing quietly in right-third of frame looking down thoughtfully at a weathered, slightly cracked slate clay block resting on the floor embossed with subtle letters 'ABC'. Soft floor shadow, clean negative space on the left for Remotion typography.",
+      "referencePath": "public/mascot/clay-mascot-seed.jpg",
+      "filePath": null,
+      "status": "planned",
+      "reviewerNotes": ""
+    },
+    {
+      "id": "A02",
+      "name": "1982 CWI Lab Stylized Editorial Cutout",
+      "kind": "editorial",
+      "styleSkin": "C",
+      "role": "Historical grounding for Amsterdam 1982 (clearly stylized archival illustration to avoid realistic synthetic photo disclosure).",
+      "linkedSceneIds": ["S02"],
+      "prompt": "16:9 widescreen dark-mode editorial collage element on #121417 textured charcoal paper: a clearly stylized, vintage risograph/halftone monochrome illustration (not photorealistic) of a 1980s European computer research institute exterior and desk terminal, cut out with torn cream paper edges, subtle drop shadow, faint Amsterdam canal map fragment peeking underneath. Generous dark negative space on left for clean Remotion typography and SVG yellow highlighter annotations. No garbled text.",
+      "referencePath": null,
+      "filePath": null,
+      "status": "planned",
+      "reviewerNotes": ""
+    },
+    {
+      "id": "A03",
+      "name": "ABC Sealed 3D Glass Cage",
+      "kind": "3d-object",
+      "styleSkin": "A",
+      "role": "Visual metaphor for ABC's monolithic, closed, unextendable design.",
+      "linkedSceneIds": ["S03"],
+      "prompt": "16:9 widescreen sleek dark-studio 3D render (#0F172A background, subtle perspective grid floor). Centerpiece: a clean translucent frosted-glass cube heavily sealed by thick matte dark anodized-steel clamping bars and a closed padlock seam, trapping a softly glowing amber-and-cyan block labeled 'ABC' inside. Crisp cyan (#38BDF8) and coral (#F43F5E) rim lighting, Apple Keynote product-render polish, generous clean space above and below for Remotion quote strip and X badges.",
+      "referencePath": null,
+      "filePath": null,
+      "status": "planned",
+      "reviewerNotes": ""
+    },
+    {
+      "id": "A04",
+      "name": "Mascot Frustrated in Tangled Cables",
+      "kind": "mascot",
+      "styleSkin": "B",
+      "role": "Relatable visual of late-80s developer exhaustion fighting clunky tools.",
+      "linkedSceneIds": ["S04"],
+      "prompt": "16:9 widescreen moody dark charcoal studio (#131722). Using the exact pure minimalist matte beige clay figurine from public/mascot/clay-mascot-seed.jpg (no clothes, round head, glossy black bead eyes, tiny sculpted mouth), hands gripping its head in comical exhaustion and frustration while standing beside a tangled glowing knot of cyan (#38BDF8) and coral (#F43F5E) cables and mismatched clay blocks. Soft studio rim lighting, crisp floor reflections, open dark space for overlay text.",
+      "referencePath": "public/mascot/clay-mascot-seed.jpg",
+      "filePath": null,
+      "status": "planned",
+      "reviewerNotes": ""
+    },
+    {
+      "id": "A05",
+      "name": "1989 Tooling Gap Pillars Plate",
+      "kind": "3d-object",
+      "styleSkin": "A",
+      "role": "Left/right architectural pillars visually representing Unix v7 Shell vs. C chasm.",
+      "linkedSceneIds": ["S04"],
+      "prompt": "16:9 widescreen sleek dark-studio 3D render (#0F172A background, faint studio grid). Two separated matte dark-slate monolith pillars with a wide empty glowing chasm between them: left pillar thin and slightly cracked with soft amber glow (fragile scripting), right pillar massive, dense, and bristling with intricate heavy metallic gears (powerful yet tedious boilerplate). Clean empty dark void between pillars where Remotion will animate labels and the later Python bridge. No text inside render.",
+      "referencePath": null,
+      "filePath": null,
+      "status": "planned",
+      "reviewerNotes": ""
+    },
+    {
+      "id": "A06",
+      "name": "1989 Christmas Week Desk Scene",
+      "kind": "mascot",
+      "styleSkin": "B",
+      "role": "Warm heart of the origin story (Angle B catalyst)—quiet Amsterdam holiday spark.",
+      "linkedSceneIds": ["S05"],
+      "prompt": "16:9 widescreen cozy moody dark charcoal studio (#131722). Using the exact clay figurine from public/mascot/clay-mascot-sheet-v1.jpg top-left panel: matte beige polymer clay character wearing tiny round dark clay glasses and a cozy knit sweater, seated at a tiny dark wooden desk beside a miniature beige 1989 Macintosh-style CRT computer bathed in warm golden-amber desk lamp glow. Gentle quiet expression, faint cool moonlight blue window rim on opposite edge for winter Christmas contrast. Clean negative space on right for Remotion quote & Monty Python ticket.",
+      "referencePath": "public/mascot/clay-mascot-sheet-v1.jpg",
+      "filePath": null,
+      "status": "planned",
+      "reviewerNotes": ""
+    },
+    {
+      "id": "A07",
+      "name": "3D Glass Bridge (Python Solution)",
+      "kind": "3d-object",
+      "styleSkin": "A",
+      "role": "Hero visual payoff for the technical gap—uniting Shell speed, ABC clarity, and open C ports.",
+      "linkedSceneIds": ["S06"],
+      "prompt": "16:9 widescreen sleek dark-studio 3D render (#0F172A background, faint perspective grid). Matching the two separated dark pillars from A05, now connected across the middle chasm by a luminous frosted-glass and brushed-aluminum modular bridge deck glowing with crisp cyan (#38BDF8) fiber channels and clean plug-in side extension ports. Subtle warm amber core pulse inside the bridge, Apple Keynote hardware aesthetic, high contrast, no text inside image.",
+      "referencePath": null,
+      "filePath": null,
+      "status": "planned",
+      "reviewerNotes": ""
+    },
+    {
+      "id": "A08",
+      "name": "1991 alt.sources Editorial Cutout",
+      "kind": "editorial",
+      "styleSkin": "C",
+      "role": "Stylized visual anchor for the humble Feb 20, 1991 public debut on Usenet.",
+      "linkedSceneIds": ["S07"],
+      "prompt": "16:9 widescreen dark-mode editorial collage asset on #121417 textured charcoal blueprint background: a tilted stack of clean vintage cream paper fanfold/terminal sheets with subtle torn edges, crisp monochrome halftone texture, warm paperclip detail, and soft shadow, framed slightly right of center with open dark space around it for Remotion to animate yellow highlighter swipes, 'alt.sources', and the 01/21 shar counter. Minimal abstract printed lines only, no garbled AI words.",
+      "referencePath": null,
+      "filePath": null,
+      "status": "planned",
+      "reviewerNotes": ""
+    },
+    {
+      "id": "A09",
+      "name": "Payoff: Calm Mascot With Warm Mug",
+      "kind": "mascot",
+      "styleSkin": "B",
+      "role": "Emotional bookend mirroring S01—relief, pride, and human warmth.",
+      "linkedSceneIds": ["S08"],
+      "prompt": "16:9 widescreen dark charcoal studio (#131722) with soft warm amber key light and gentle teal rim light. Using the exact pure minimalist matte beige clay figurine from public/mascot/clay-mascot-seed.jpg (no clothes, round head, glossy black bead eyes, gentle content smile), sitting peacefully slightly below center holding a tiny handmade clay mug. Spacious clean dark upper half for Remotion timeline ripple and closing quote. Subtle floor shadow.",
+      "referencePath": "public/mascot/clay-mascot-seed.jpg",
+      "filePath": null,
+      "status": "planned",
+      "reviewerNotes": ""
+    }
+  ]
+}
