@@ -21,7 +21,8 @@ const TABS: Array<{ id: StudioTab; label: string }> = [
   { id: "brief", label: "Brief" },
   { id: "storyboard", label: "Storyboard" },
   { id: "assets", label: "Assets" },
-  { id: "phase2", label: "Phase 2" },
+  { id: "voiceover", label: "Voiceover" },
+  { id: "phase2", label: "More" },
 ];
 
 export function HeaderBar({

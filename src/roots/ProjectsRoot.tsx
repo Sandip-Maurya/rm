@@ -1,6 +1,23 @@
 import React from "react";
 import { Composition, Folder, Still } from "remotion";
 import {
+  PythonOriginStory,
+  Thumbnail as PythonOriginThumbnail,
+  PythonOriginPart01Hook,
+  PythonOriginPart02CwiAbc,
+  PythonOriginPart03WalledGarden,
+  PythonOriginPart04AmoebaGap,
+  PythonOriginPart05Christmas1989,
+  PythonOriginPart06BridgeClarityC,
+  PythonOriginPart07SafetyLaunch1991,
+  PythonOriginPart08Payoff,
+  VIDEO_WIDTH as PYORIGIN_WIDTH,
+  VIDEO_HEIGHT as PYORIGIN_HEIGHT,
+  FPS as PYORIGIN_FPS,
+  SCENE_DURATIONS as PYORIGIN_SCENES,
+  TOTAL_DURATION_IN_FRAMES as PYORIGIN_FRAMES,
+} from "../projects/python-origin-story";
+import {
   PhysicsLimitsAiShort,
   ShortThumbnail as PhysicsLimitsShortThumbnail,
   PhysicsLimitsPart01Hook,
@@ -191,6 +208,115 @@ import {
 export const ProjectsRoot: React.FC = () => {
   return (
     <Folder name="Projects">
+      <Folder name="Python-Origin-Story">
+        <Folder name="Full-16x9">
+          <Composition
+            id="PythonOriginStory-Full"
+            component={PythonOriginStory}
+            defaultProps={{
+              enableAudio: true,
+            }}
+            durationInFrames={PYORIGIN_FRAMES}
+            fps={PYORIGIN_FPS}
+            width={PYORIGIN_WIDTH}
+            height={PYORIGIN_HEIGHT}
+          />
+          <Composition
+            id="PythonOriginStory-01-Hook"
+            component={PythonOriginPart01Hook}
+            defaultProps={{ enableAudio: true }}
+            durationInFrames={PYORIGIN_SCENES.hook}
+            fps={PYORIGIN_FPS}
+            width={PYORIGIN_WIDTH}
+            height={PYORIGIN_HEIGHT}
+          />
+          <Composition
+            id="PythonOriginStory-02-CwiAbc"
+            component={PythonOriginPart02CwiAbc}
+            defaultProps={{ enableAudio: true }}
+            durationInFrames={PYORIGIN_SCENES.cwiAbc}
+            fps={PYORIGIN_FPS}
+            width={PYORIGIN_WIDTH}
+            height={PYORIGIN_HEIGHT}
+          />
+          <Composition
+            id="PythonOriginStory-03-WalledGarden"
+            component={PythonOriginPart03WalledGarden}
+            defaultProps={{ enableAudio: true }}
+            durationInFrames={PYORIGIN_SCENES.walledGarden}
+            fps={PYORIGIN_FPS}
+            width={PYORIGIN_WIDTH}
+            height={PYORIGIN_HEIGHT}
+          />
+          <Composition
+            id="PythonOriginStory-04-AmoebaGap"
+            component={PythonOriginPart04AmoebaGap}
+            defaultProps={{ enableAudio: true }}
+            durationInFrames={PYORIGIN_SCENES.amoebaGap}
+            fps={PYORIGIN_FPS}
+            width={PYORIGIN_WIDTH}
+            height={PYORIGIN_HEIGHT}
+          />
+          <Composition
+            id="PythonOriginStory-05-Christmas1989"
+            component={PythonOriginPart05Christmas1989}
+            defaultProps={{ enableAudio: true }}
+            durationInFrames={PYORIGIN_SCENES.christmas1989}
+            fps={PYORIGIN_FPS}
+            width={PYORIGIN_WIDTH}
+            height={PYORIGIN_HEIGHT}
+          />
+          <Composition
+            id="PythonOriginStory-06-BridgeClarityC"
+            component={PythonOriginPart06BridgeClarityC}
+            defaultProps={{ enableAudio: true }}
+            durationInFrames={PYORIGIN_SCENES.bridgeClarityC}
+            fps={PYORIGIN_FPS}
+            width={PYORIGIN_WIDTH}
+            height={PYORIGIN_HEIGHT}
+          />
+          <Composition
+            id="PythonOriginStory-07-SafetyLaunch1991"
+            component={PythonOriginPart07SafetyLaunch1991}
+            defaultProps={{ enableAudio: true }}
+            durationInFrames={PYORIGIN_SCENES.safetyLaunch1991}
+            fps={PYORIGIN_FPS}
+            width={PYORIGIN_WIDTH}
+            height={PYORIGIN_HEIGHT}
+          />
+          <Composition
+            id="PythonOriginStory-08-Payoff"
+            component={PythonOriginPart08Payoff}
+            defaultProps={{ enableAudio: true }}
+            durationInFrames={PYORIGIN_SCENES.payoffLesson}
+            fps={PYORIGIN_FPS}
+            width={PYORIGIN_WIDTH}
+            height={PYORIGIN_HEIGHT}
+          />
+          <Still
+            id="PythonOriginStory-Thumbnail"
+            component={PythonOriginThumbnail}
+            defaultProps={{ variant: "four-year-failure" as const }}
+            width={1280}
+            height={720}
+          />
+          <Still
+            id="PythonOriginStory-Thumbnail-Alt2"
+            component={PythonOriginThumbnail}
+            defaultProps={{ variant: "christmas-1989" as const }}
+            width={1280}
+            height={720}
+          />
+          <Still
+            id="PythonOriginStory-Thumbnail-Alt3"
+            component={PythonOriginThumbnail}
+            defaultProps={{ variant: "three-lines" as const }}
+            width={1280}
+            height={720}
+          />
+        </Folder>
+      </Folder>
+
       <Folder name="Physics-Limits-AI">
         <Folder name="Short-9x16">
           <Composition

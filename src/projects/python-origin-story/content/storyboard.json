@@ -1,11 +1,12 @@
 {
   "schemaVersion": 1,
   "projectId": "python-origin-story",
-  "updatedAt": "2026-12-27T17:35:00.000Z",
+  "updatedAt": "2026-12-30T06:59:28.391Z",
   "gates": {
-    "part1Brief": "draft",
-    "part2Storyboard": "draft",
-    "part3Assets": "draft"
+    "part1Brief": "approved",
+    "part2Storyboard": "approved",
+    "part3Assets": "approved",
+    "stage2Voiceover": "approved"
   },
   "brief": {
     "title": "Python Origin Story",
@@ -162,8 +163,10 @@
         "Bottom date pill: AMSTERDAM · 1982–1989"
       ],
       "sfxMood": "Subtle deep pulse + soft airy whoosh → warm quiet room drone.",
-      "assetIds": ["A01"],
-      "status": "draft",
+      "assetIds": [
+        "A01"
+      ],
+      "status": "approved",
       "reviewerNotes": ""
     },
     {
@@ -188,8 +191,11 @@
         "Hand-drawn crimson circle on 1982 map pin (Amsterdam)"
       ],
       "sfxMood": "Crisp paper slide + gentle typewriter clicks + warm ambient bed.",
-      "assetIds": ["A02"],
-      "status": "draft",
+      "assetIds": [
+        "A02",
+        "A02b"
+      ],
+      "status": "approved",
       "reviewerNotes": ""
     },
     {
@@ -214,8 +220,10 @@
         "Editorial quote citation tag: Artima Interview, 2003"
       ],
       "sfxMood": "Heavy muted glass thunk + three soft stamp clicks + fading low tone.",
-      "assetIds": ["A03"],
-      "status": "draft",
+      "assetIds": [
+        "A03"
+      ],
+      "status": "approved",
       "reviewerNotes": ""
     },
     {
@@ -240,8 +248,11 @@
         "Glowing coral fault line splitting Shell and C pillars"
       ],
       "sfxMood": "Subtle rising static hum + muffled click tension → abrupt silence at fade.",
-      "assetIds": ["A04", "A05"],
-      "status": "draft",
+      "assetIds": [
+        "A04",
+        "A05"
+      ],
+      "status": "approved",
       "reviewerNotes": ""
     },
     {
@@ -266,8 +277,10 @@
         "Playful crimson underline under 'fun again'"
       ],
       "sfxMood": "Soft lamp click + quiet winter room tone + gentle playful chime on 'Python'.",
-      "assetIds": ["A06"],
-      "status": "draft",
+      "assetIds": [
+        "A06"
+      ],
+      "status": "approved",
       "reviewerNotes": ""
     },
     {
@@ -292,8 +305,10 @@
         "Small attribution tag: Sjoerd Mullender & Jack Jansen (CWI, 1990)"
       ],
       "sfxMood": "Crisp mechanical snap as bridge locks + soft rising harmonic chime + subtle data ticks.",
-      "assetIds": ["A07"],
-      "status": "draft",
+      "assetIds": [
+        "A07"
+      ],
+      "status": "approved",
       "reviewerNotes": ""
     },
     {
@@ -318,8 +333,11 @@
         "Hand-drawn crimson ring on 'FEB 20, 1991'"
       ],
       "sfxMood": "Soft digital ticks counting 01→21 + warm modem/keystroke texture + gentle swell.",
-      "assetIds": ["A08"],
-      "status": "draft",
+      "assetIds": [
+        "A08",
+        "A02b"
+      ],
+      "status": "approved",
       "reviewerNotes": ""
     },
     {
@@ -344,8 +362,10 @@
         "Clean end-frame takeaway quote"
       ],
       "sfxMood": "Warm minimalist piano/pad chord resolving cleanly → gentle fade out.",
-      "assetIds": ["A09"],
-      "status": "draft",
+      "assetIds": [
+        "A09"
+      ],
+      "status": "approved",
       "reviewerNotes": ""
     }
   ],
@@ -356,7 +376,12 @@
       "kind": "mascot",
       "styleSkin": "B",
       "role": "Global character consistency reference (4 core moods + 1989 sweater/glasses prop variant).",
-      "linkedSceneIds": ["S01", "S04", "S05", "S08"],
+      "linkedSceneIds": [
+        "S01",
+        "S04",
+        "S05",
+        "S08"
+      ],
       "prompt": "Master reference already approved — use as visual seed when generating new poses.",
       "referencePath": "public/mascot/clay-mascot-seed.jpg",
       "filePath": "public/mascot/clay-mascot-sheet-v1.jpg",
@@ -369,7 +394,12 @@
       "kind": "mascot",
       "styleSkin": "B",
       "role": "Original single-pose seed locking matte beige polymer clay texture, bead eyes, and proportions.",
-      "linkedSceneIds": ["S01", "S04", "S05", "S08"],
+      "linkedSceneIds": [
+        "S01",
+        "S04",
+        "S05",
+        "S08"
+      ],
       "prompt": "Original seed image locked from style exploration.",
       "referencePath": null,
       "filePath": "public/mascot/clay-mascot-seed.jpg",
@@ -382,24 +412,76 @@
       "kind": "mascot",
       "styleSkin": "B",
       "role": "Emotional opening anchor showing quiet disappointment over four years of 'failed' work.",
-      "linkedSceneIds": ["S01"],
+      "linkedSceneIds": [
+        "S01"
+      ],
       "prompt": "16:9 widescreen dark charcoal studio scene (#131722), soft dramatic amber overhead spotlight. Using the exact pure minimalist matte beige clay figurine from public/mascot/clay-mascot-seed.jpg (no clothes, round head, glossy black bead eyes, tiny sculpted mouth, stubby limbs), standing quietly in right-third of frame looking down thoughtfully at a weathered, slightly cracked slate clay block resting on the floor embossed with subtle letters 'ABC'. Soft floor shadow, clean negative space on the left for Remotion typography.",
       "referencePath": "public/mascot/clay-mascot-seed.jpg",
-      "filePath": null,
-      "status": "planned",
+      "filePath": "src/projects/python-origin-story/content/assets/a01-mascot-cracked-abc.jpg",
+      "status": "approved",
       "reviewerNotes": ""
     },
     {
       "id": "A02",
-      "name": "1982 CWI Lab Stylized Editorial Cutout",
+      "name": "CWI Amsterdam Entrance (Real Photo)",
       "kind": "editorial",
       "styleSkin": "C",
-      "role": "Historical grounding for Amsterdam 1982 (clearly stylized archival illustration to avoid realistic synthetic photo disclosure).",
-      "linkedSceneIds": ["S02"],
-      "prompt": "16:9 widescreen dark-mode editorial collage element on #121417 textured charcoal paper: a clearly stylized, vintage risograph/halftone monochrome illustration (not photorealistic) of a 1980s European computer research institute exterior and desk terminal, cut out with torn cream paper edges, subtle drop shadow, faint Amsterdam canal map fragment peeking underneath. Generous dark negative space on left for clean Remotion typography and SVG yellow highlighter annotations. No garbled text.",
+      "role": "Real photograph of Centrum Wiskunde & Informatica (CWI) in Amsterdam for S02 editorial dossier. Credit: Robvanroo, CC BY-SA 4.0 (Wikimedia Commons).",
+      "linkedSceneIds": [
+        "S02"
+      ],
+      "prompt": "Source: https://commons.wikimedia.org/wiki/File:Entree_CWI.jpg — License: CC BY-SA 4.0 — Credit: Robvanroo (Wikimedia Commons). Style in Remotion as a monochrome/muted torn-paper editorial cutout on dark blueprint grid.",
       "referencePath": null,
-      "filePath": null,
-      "status": "planned",
+      "filePath": "src/projects/python-origin-story/content/assets/a02-cwi-amsterdam-real.jpg",
+      "status": "approved",
+      "reviewerNotes": ""
+    },
+    {
+      "id": "A02b",
+      "name": "Guido van Rossum Portrait (Real Photo)",
+      "kind": "editorial",
+      "styleSkin": "C",
+      "role": "Authentic smiling portrait of Guido van Rossum (OSCON 2006) for S02 intro and optional S07 echo. Credit: Doc Searls, CC BY-SA 2.0 (Wikimedia Commons).",
+      "linkedSceneIds": [
+        "S02",
+        "S07"
+      ],
+      "prompt": "Source: https://commons.wikimedia.org/wiki/File:Guido_van_Rossum_OSCON_2006.jpg — License: CC BY-SA 2.0 — Credit: Doc Searls (Wikimedia Commons). Crop head-and-shoulders cleanly in Remotion with warm monochrome/editorial polaroid framing.",
+      "referencePath": null,
+      "filePath": "src/projects/python-origin-story/content/assets/a02b-guido-van-rossum-real.jpg",
+      "status": "approved",
+      "reviewerNotes": ""
+    },
+    {
+      "id": "A02c",
+      "name": "Guido van Rossum Portrait (2014)",
+      "kind": "editorial",
+      "styleSkin": "C",
+      "role": "Thoughtful studio portrait used in S03 quote banner and S04a Amoeba OS scene. Credit: Daniel Stroud (retouched by Deedub1983 & HarJIT), CC BY-SA 4.0 (Wikimedia Commons).",
+      "linkedSceneIds": [
+        "S03",
+        "S04"
+      ],
+      "prompt": "Source: https://commons.wikimedia.org/wiki/File:Guido-portrait-2014-drc.jpg — License: CC BY-SA 4.0 — Credit: Daniel Stroud / Deedub1983 / HarJIT.",
+      "referencePath": null,
+      "filePath": "src/projects/python-origin-story/content/assets/guido-portrait-2014.jpg",
+      "status": "approved",
+      "reviewerNotes": ""
+    },
+    {
+      "id": "A02d",
+      "name": "Guido van Rossum Portrait (PyCon US 2024)",
+      "kind": "editorial",
+      "styleSkin": "C",
+      "role": "Crisp Python-shirt portrait used for S06a PEP 8 avatar and S07b 1991 launch cutout. Credit: Kushal Das, CC BY-SA 4.0 (Wikimedia Commons).",
+      "linkedSceneIds": [
+        "S06",
+        "S07"
+      ],
+      "prompt": "Source: https://commons.wikimedia.org/wiki/File:Guido_van_Rossum_in_PyConUS24.jpg — License: CC BY-SA 4.0 — Credit: Kushal Das.",
+      "referencePath": null,
+      "filePath": "src/projects/python-origin-story/content/assets/guido-pycon-2024.jpg",
+      "status": "approved",
       "reviewerNotes": ""
     },
     {
@@ -408,11 +490,13 @@
       "kind": "3d-object",
       "styleSkin": "A",
       "role": "Visual metaphor for ABC's monolithic, closed, unextendable design.",
-      "linkedSceneIds": ["S03"],
+      "linkedSceneIds": [
+        "S03"
+      ],
       "prompt": "16:9 widescreen sleek dark-studio 3D render (#0F172A background, subtle perspective grid floor). Centerpiece: a clean translucent frosted-glass cube heavily sealed by thick matte dark anodized-steel clamping bars and a closed padlock seam, trapping a softly glowing amber-and-cyan block labeled 'ABC' inside. Crisp cyan (#38BDF8) and coral (#F43F5E) rim lighting, Apple Keynote product-render polish, generous clean space above and below for Remotion quote strip and X badges.",
       "referencePath": null,
-      "filePath": null,
-      "status": "planned",
+      "filePath": "src/projects/python-origin-story/content/assets/a03-abc-glass-cage.jpg",
+      "status": "approved",
       "reviewerNotes": ""
     },
     {
@@ -421,24 +505,28 @@
       "kind": "mascot",
       "styleSkin": "B",
       "role": "Relatable visual of late-80s developer exhaustion fighting clunky tools.",
-      "linkedSceneIds": ["S04"],
+      "linkedSceneIds": [
+        "S04"
+      ],
       "prompt": "16:9 widescreen moody dark charcoal studio (#131722). Using the exact pure minimalist matte beige clay figurine from public/mascot/clay-mascot-seed.jpg (no clothes, round head, glossy black bead eyes, tiny sculpted mouth), hands gripping its head in comical exhaustion and frustration while standing beside a tangled glowing knot of cyan (#38BDF8) and coral (#F43F5E) cables and mismatched clay blocks. Soft studio rim lighting, crisp floor reflections, open dark space for overlay text.",
       "referencePath": "public/mascot/clay-mascot-seed.jpg",
-      "filePath": null,
-      "status": "planned",
+      "filePath": "src/projects/python-origin-story/content/assets/a04-mascot-tangled-cables.jpg",
+      "status": "approved",
       "reviewerNotes": ""
     },
     {
       "id": "A05",
-      "name": "1989 Tooling Gap Pillars Plate",
+      "name": "1989 Gap: Shell vs. C Terminal Slabs",
       "kind": "3d-object",
       "styleSkin": "A",
-      "role": "Left/right architectural pillars visually representing Unix v7 Shell vs. C chasm.",
-      "linkedSceneIds": ["S04"],
-      "prompt": "16:9 widescreen sleek dark-studio 3D render (#0F172A background, faint studio grid). Two separated matte dark-slate monolith pillars with a wide empty glowing chasm between them: left pillar thin and slightly cracked with soft amber glow (fragile scripting), right pillar massive, dense, and bristling with intricate heavy metallic gears (powerful yet tedious boilerplate). Clean empty dark void between pillars where Remotion will animate labels and the later Python bridge. No text inside render.",
+      "role": "Developer-relatable visual contrast for S04: compact cracked Unix Shell glass panel (fast/fragile) vs. towering riveted C boilerplate slab (powerful/tedious).",
+      "linkedSceneIds": [
+        "S04"
+      ],
+      "prompt": "16:9 dark-studio 3D render (#0F172A, subtle perspective grid floor). Left: compact thin cracked dark-glass terminal panel with amber/coral command bars and fracture sparks. Right: towering riveted dark-metal terminal slab packed with dense cyan/coral abstract code bars. Zero text.",
       "referencePath": null,
-      "filePath": null,
-      "status": "planned",
+      "filePath": "src/projects/python-origin-story/content/assets/a05-1989-shell-vs-c-terminals.jpg",
+      "status": "approved",
       "reviewerNotes": ""
     },
     {
@@ -447,24 +535,28 @@
       "kind": "mascot",
       "styleSkin": "B",
       "role": "Warm heart of the origin story (Angle B catalyst)—quiet Amsterdam holiday spark.",
-      "linkedSceneIds": ["S05"],
+      "linkedSceneIds": [
+        "S05"
+      ],
       "prompt": "16:9 widescreen cozy moody dark charcoal studio (#131722). Using the exact clay figurine from public/mascot/clay-mascot-sheet-v1.jpg top-left panel: matte beige polymer clay character wearing tiny round dark clay glasses and a cozy knit sweater, seated at a tiny dark wooden desk beside a miniature beige 1989 Macintosh-style CRT computer bathed in warm golden-amber desk lamp glow. Gentle quiet expression, faint cool moonlight blue window rim on opposite edge for winter Christmas contrast. Clean negative space on right for Remotion quote & Monty Python ticket.",
       "referencePath": "public/mascot/clay-mascot-sheet-v1.jpg",
-      "filePath": null,
-      "status": "planned",
+      "filePath": "src/projects/python-origin-story/content/assets/a06-1989-christmas-desk.jpg",
+      "status": "approved",
       "reviewerNotes": ""
     },
     {
       "id": "A07",
-      "name": "3D Glass Bridge (Python Solution)",
+      "name": "Python 2-Layer Stack (Clarity + C Core)",
       "kind": "3d-object",
       "styleSkin": "A",
-      "role": "Hero visual payoff for the technical gap—uniting Shell speed, ABC clarity, and open C ports.",
-      "linkedSceneIds": ["S06"],
-      "prompt": "16:9 widescreen sleek dark-studio 3D render (#0F172A background, faint perspective grid). Matching the two separated dark pillars from A05, now connected across the middle chasm by a luminous frosted-glass and brushed-aluminum modular bridge deck glowing with crisp cyan (#38BDF8) fiber channels and clean plug-in side extension ports. Subtle warm amber core pulse inside the bridge, Apple Keynote hardware aesthetic, high contrast, no text inside image.",
+      "role": "Real Python architecture metaphor for S06: spacious frosted-glass indented code layer connected via glowing cyan/amber pins to a modular anodized-aluminum C engine core.",
+      "linkedSceneIds": [
+        "S06"
+      ],
+      "prompt": "16:9 dark-studio 3D cutaway render (#0F172A, subtle perspective grid floor). Top layer: translucent frosted-glass plate with clean indented luminous white-cyan syntax bars. Vertical cyan/amber connector pins dropping into a solid dark anodized-aluminum C core with open side expansion ports. Zero text.",
       "referencePath": null,
-      "filePath": null,
-      "status": "planned",
+      "filePath": "src/projects/python-origin-story/content/assets/a07-python-two-layer-stack.jpg",
+      "status": "approved",
       "reviewerNotes": ""
     },
     {
@@ -473,11 +565,13 @@
       "kind": "editorial",
       "styleSkin": "C",
       "role": "Stylized visual anchor for the humble Feb 20, 1991 public debut on Usenet.",
-      "linkedSceneIds": ["S07"],
+      "linkedSceneIds": [
+        "S07"
+      ],
       "prompt": "16:9 widescreen dark-mode editorial collage asset on #121417 textured charcoal blueprint background: a tilted stack of clean vintage cream paper fanfold/terminal sheets with subtle torn edges, crisp monochrome halftone texture, warm paperclip detail, and soft shadow, framed slightly right of center with open dark space around it for Remotion to animate yellow highlighter swipes, 'alt.sources', and the 01/21 shar counter. Minimal abstract printed lines only, no garbled AI words.",
       "referencePath": null,
-      "filePath": null,
-      "status": "planned",
+      "filePath": "src/projects/python-origin-story/content/assets/a08-1991-usenet-cutout.jpg",
+      "status": "approved",
       "reviewerNotes": ""
     },
     {
@@ -486,11 +580,13 @@
       "kind": "mascot",
       "styleSkin": "B",
       "role": "Emotional bookend mirroring S01—relief, pride, and human warmth.",
-      "linkedSceneIds": ["S08"],
+      "linkedSceneIds": [
+        "S08"
+      ],
       "prompt": "16:9 widescreen dark charcoal studio (#131722) with soft warm amber key light and gentle teal rim light. Using the exact pure minimalist matte beige clay figurine from public/mascot/clay-mascot-seed.jpg (no clothes, round head, glossy black bead eyes, gentle content smile), sitting peacefully slightly below center holding a tiny handmade clay mug. Spacious clean dark upper half for Remotion timeline ripple and closing quote. Subtle floor shadow.",
       "referencePath": "public/mascot/clay-mascot-seed.jpg",
-      "filePath": null,
-      "status": "planned",
+      "filePath": "src/projects/python-origin-story/content/assets/a09-mascot-warm-mug.jpg",
+      "status": "approved",
       "reviewerNotes": ""
     }
   ]

@@ -1,0 +1,70 @@
+{
+  "engine": "qwen",
+  "backend": "colab-cli",
+  "space": "Qwen/Qwen3-TTS",
+  "mode": "clone",
+  "speaker": "Aiden",
+  "model_size": "1.7B",
+  "language": "English",
+  "fps": 30,
+  "seed": 42,
+  "ref_audio": "tools/tts/voices/ref_evolution.wav",
+  "ref_text_file": "tools/tts/voices/ref_evolution.txt",
+  "x_vector_only": false,
+  "max_chunk_words": 45,
+  "chunk_gap_sec": 0.32,
+  "speed": 0.90,
+  "polish": true,
+  "sampling": {
+    "temperature": 0.8,
+    "top_p": 0.9,
+    "top_k": 50,
+    "repetition_penalty": 1.05,
+    "subtalker_temperature": 0.8
+  },
+  "instruct": "Thoughtful, warm, grounded mini-documentary narrator speaking naturally to a curious YouTube audience. Clear conversational diction, authentic human emotion, steady unhurried storytelling rhythm with short natural pauses only. Never robotic, sleepy, salesy, or overly theatrical.",
+  "out_dir": "public/audio/python-origin-story",
+  "preview_dir": "tools/tts/out",
+  "scenes": {
+    "1": {
+      "out": "scene01_hook.wav",
+      "instruct": "Warm, thoughtful mini-documentary narrator. Open with calm confidence on 'Today, Python quietly powers A-I', then drop into quiet intrigue on 'Almost nobody talks about the failure'. Pause gently before the personal question 'wondered if all those years were wasted?' with genuine empathy. Finish with rising quiet promise on 'change software forever'.\n\nKeep pacing conversational and steady with crisp diction. Never sound sleepy, rushed, or overly theatrical.",
+      "text": "Today, Python quietly powers A-I, science, and half the modern web. Almost everyone knows the language. Almost nobody talks about the failure that came right before it. For four years, its creator poured his energy into a programming language that practically nobody wanted. Have you ever worked that hard on something, watched it fade away, and wondered if all those years were wasted? Keep that feeling in mind—because in Amsterdam, in nineteen eighty-nine, that exact frustration was about to change software forever."
+    },
+    "2": {
+      "out": "scene02_cwi_abc.wav",
+      "instruct": "Same warm mini-documentary narrator shifting smoothly into historical storytelling mode. Crisp grounded opening on 'Go back to nineteen eighty-two.' Speak the researchers' names clearly and respectfully. Brighten naturally with quiet admiration on 'ahead of its time' and land 'It was built for humans, not just compilers.' with steady warmth.\n\nKeep pacing crisp and clear with short natural pauses. Never sound monotonous or rushed.",
+      "text": "Go back to nineteen eighty-two. Guido van Rossum joins C-W-I, the Dutch national research institute in Amsterdam. There, alongside Lambert Meertens, Leo Geurts, and Steven Pemberton, he spends four years building a teaching language called A-B-C. And honestly, A-B-C was ahead of its time. It ditched messy curly braces for clean indentation. It gave programmers built-in lists, dictionaries, and that friendly triple-arrow prompt you still recognize today. It was built for humans, not just compilers."
+    },
+    "3": {
+      "out": "scene03_walled_garden.wav",
+      "instruct": "Same warm mini-documentary narrator turning gently probing and empathetic. Open with real curiosity on 'So why did almost nobody use it?' Lower tone slightly and let tension build on 'lived inside a cage'. Give knowing, measured weight to the quote 'they were God'. Soften into honest disappointment on 'quietly faded out'.\n\nKeep natural conversational flow without melodrama or dragging pauses.",
+      "text": "So why did almost nobody use it? Because A-B-C lived inside a cage. It was locked to its own custom editor, too heavy for cheap home computers, and it could not even talk cleanly to files or the operating system. Worse, nobody outside the team could extend it. Looking back years later, Guido put it bluntly: there was a language design team, and they were God. You took the whole package—or nothing. So after four years, A-B-C quietly faded out."
+    },
+    "4": {
+      "out": "scene04_amoeba_gap.wav",
+      "instruct": "Same warm mini-documentary narrator conveying relatable daily exhaustion and rising engineering friction. Emphasize the stark contrast on 'machine time was treated as sacred' versus 'human time was treated as cheap'. Sound crisply exasperated on 'only two painful options' and land 'Fast or easy—you could never have both.' cleanly with tired honesty.\n\nMaintain crisp, engaging pacing. Never sound harsh, shouting, or flat.",
+      "text": "By nineteen eighty-six, Guido moved on to a distributed operating system called Amoeba. And he ran straight into the brutal reality of late-eighties programming—a world where machine time was treated as sacred, and human time was treated as cheap. To write simple system tools, he had only two painful options. Unix shell scripts—quick to start, but fragile the moment your logic grew. Or C—fast and powerful, yet miserably tedious. Even reading lines from a file meant writing boilerplate I-O by hand. Fast or easy—you could never have both."
+    },
+    "5": {
+      "out": "scene05_christmas_1989.wav",
+      "instruct": "Same warm mini-documentary narrator softening into quiet, cozy winter stillness on 'Then came December nineteen eighty-nine.' Give gentle breathing beats on 'No meetings. No committee'. Bring subtle warmth and momentum to 'So he pulled those four years'. Add a light, genuine smile in the voice for Monty Python and finish playfully yet grounded on 'feel fun again'.\n\nKeep intimacy warm and clear, never sleepy or goofy.",
+      "text": "Then came December nineteen eighty-nine. The research office closed for Christmas week. No meetings. No committee staring over his shoulder. Just Guido at home in Amsterdam with a Macintosh and a free week to stay busy. So he pulled those four years of A-B-C memories off the shelf—the brilliance, and the frustration—and started typing. He needed a working title. Being in an irreverent mood, and a huge fan of Monty Python's Flying Circus, he called it Python. Not after a scary snake—because coding was supposed to feel fun again."
+    },
+    "6": {
+      "out": "scene06_bridge_clarity_c.wav",
+      "instruct": "Same warm mini-documentary narrator lifting into crisp, clear 'aha' momentum. Speak clearly and warmly on 'building a bridge right across the gap'. Give thoughtful authority to 'code is read much more often than it is written'. Build confident energy on 'open extensibility' and land 'real operating system calls' cleanly.\n\nMaintain crisp, energetic explainer pacing without rushing.",
+      "text": "Within roughly three months, the hobby worked well enough that colleagues Sjoerd Mullender and Jack Jansen were using it right inside C-W-I. Because Guido didn't just copy A-B-C—he fixed its exact mistakes, building a bridge right across the gap. First: human readability without the cage. Clean indentation in any plain-text editor, built on one core belief—code is read much more often than it is written. Second, and his biggest breakthrough: open extensibility. Instead of locking programmers out, Python plugged straight into C libraries and real operating system calls."
+    },
+    "7": {
+      "out": "scene07_safety_launch_1991.wav",
+      "instruct": "Same warm mini-documentary narrator carrying confident, grounded historic momentum. Stay crisp on 'real-world safety from day one' and clear on 'February twentieth, nineteen ninety-one'. Drop briefly into understated respect for 'No keynote stage. No hype campaign.' Close warmly and humanly on 'wanted better mornings'.\n\nKeep natural cadence and clear articulation of numbers and filenames.",
+      "text": "And third: real-world safety from day one. Built-in lists, dictionaries, modules so projects could grow, and structured try-except error handling so scripts didn't crumble silently like fragile shell pipelines. On February twentieth, nineteen ninety-one, Guido packaged Python version zero dot nine into twenty-one text archive files and posted them quietly to a Usenet newsgroup called alt-dot-sources. No keynote stage. No hype campaign. Just a generous tool shared by an engineer who wanted better mornings."
+    },
+    "8": {
+      "out": "scene08_payoff_lesson.wav",
+      "instruct": "Same warm mini-documentary narrator delivering a heartfelt, inspiring close. Begin reflectively on 'Those twenty-one quiet files', deepen with genuine sincerity on 'empathy for the human staring at the screen'. Give a gentle, memorable pause before 'remember A-B-C'. Land 'rough draft for the thing that finally changes the game.' with quiet conviction and warmth.\n\nUnhurried yet focused close; never cheesy or melodramatic.",
+      "text": "Those twenty-one quiet files eventually rippled across the whole world—powering breakthroughs Guido never predicted back in that quiet Amsterdam room. And the secret was never raw machine speed. It was empathy for the human staring at the screen. So the next time a project you care about stalls, or feels like a dead end—remember A-B-C. Your failed past isn't wasted. Sometimes, it's just the rough draft for the thing that finally changes the game."
+    }
+  }
+}

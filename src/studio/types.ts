@@ -6,7 +6,12 @@ export type StyleSkin = "A" | "B" | "C" | "A+B" | "A+C" | "B+C" | "A+B+C";
 
 export type VideoFormat = "16:9" | "9:16";
 
-export type StudioTab = "brief" | "storyboard" | "assets" | "phase2";
+export type StudioTab =
+  | "brief"
+  | "storyboard"
+  | "assets"
+  | "voiceover"
+  | "phase2";
 
 export interface StoryboardFact {
   year: string;
@@ -86,6 +91,69 @@ export interface StoryboardGates {
   part1Brief: ReviewStatus;
   part2Storyboard: ReviewStatus;
   part3Assets: ReviewStatus;
+  stage2Voiceover?: ReviewStatus;
+}
+
+export interface VoiceoverReviewEntry {
+  status: ReviewStatus;
+  notes: string;
+}
+
+export interface VoiceoverAudioFile {
+  exists: boolean;
+  path: string;
+  sizeBytes: number;
+  durationSec: number;
+  frames: number;
+  sampleRate: number;
+  channels: number;
+}
+
+export interface VoiceoverConfigScene {
+  out: string;
+  text: string;
+  instruct?: string;
+  [key: string]: unknown;
+}
+
+export interface VoiceoverConfig {
+  engine?: string;
+  backend?: string;
+  mode?: string;
+  speaker?: string;
+  model_size?: string;
+  language?: string;
+  fps?: number;
+  seed?: number;
+  speed?: number;
+  chunk_gap_sec?: number;
+  max_chunk_words?: number;
+  ref_audio?: string;
+  ref_text_file?: string;
+  out_dir?: string;
+  preview_dir?: string;
+  polish?: boolean;
+  scenes: Record<string, VoiceoverConfigScene>;
+  [key: string]: unknown;
+}
+
+export interface VoiceoverSceneItem {
+  key: string;
+  out: string;
+  text: string;
+  instruct?: string;
+  live: VoiceoverAudioFile | null;
+  preview: VoiceoverAudioFile | null;
+}
+
+export interface VoiceoverResponse {
+  projectId: string;
+  config: VoiceoverConfig;
+  referenceAudio: VoiceoverAudioFile | null;
+  totalDurationSec: number;
+  totalFrames: number;
+  readyCount: number;
+  scenes: VoiceoverSceneItem[];
 }
 
 export interface StoryboardDoc {
@@ -96,6 +164,7 @@ export interface StoryboardDoc {
   brief: StoryboardBrief;
   scenes: StoryboardScene[];
   assets: StoryboardAsset[];
+  voiceoverReviews?: Record<string, VoiceoverReviewEntry>;
 }
 
 export interface ProjectSummary {
@@ -145,7 +214,7 @@ export function buildAgentFeedbackPrompt(doc: StoryboardDoc): string {
   const lines: string[] = [
     `Please review and address my feedback in \`src/projects/${doc.projectId}/content/storyboard.json\`.`,
     "",
-    `Gate statuses: Part 1 Brief = ${doc.gates.part1Brief}, Part 2 Storyboard = ${doc.gates.part2Storyboard}, Part 3 Assets = ${doc.gates.part3Assets}.`,
+    `Gate statuses: Part 1 Brief = ${doc.gates.part1Brief}, Part 2 Storyboard = ${doc.gates.part2Storyboard}, Part 3 Assets = ${doc.gates.part3Assets}, Stage 2 Voiceover = ${doc.gates.stage2Voiceover ?? "draft"}.`,
   ];
 
   const briefNotes = doc.brief.reviewerNotes.trim();
@@ -175,10 +244,24 @@ export function buildAgentFeedbackPrompt(doc: StoryboardDoc): string {
     }
   }
 
+  const flaggedVoice = Object.entries(doc.voiceoverReviews ?? {}).filter(
+    ([, entry]) =>
+      entry.status === "needs-revision" || entry.notes.trim().length > 0
+  );
+  if (flaggedVoice.length > 0) {
+    lines.push("", "Voiceover feedback:");
+    for (const [key, entry] of flaggedVoice) {
+      const note =
+        entry.notes.trim() || "Marked needs-revision (no note entered).";
+      lines.push(`- Voice Scene ${key} [${entry.status}]: ${note}`);
+    }
+  }
+
   if (
     !briefNotes &&
     flaggedScenes.length === 0 &&
-    flaggedAssets.length === 0
+    flaggedAssets.length === 0 &&
+    flaggedVoice.length === 0
   ) {
     lines.push(
       "",

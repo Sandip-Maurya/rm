@@ -6,6 +6,7 @@ import { BriefTab } from "./studio/components/BriefTab";
 import { HeaderBar } from "./studio/components/HeaderBar";
 import { Phase2Placeholder } from "./studio/components/Phase2Placeholder";
 import { StoryboardTab } from "./studio/components/StoryboardTab";
+import { VoiceoverTab } from "./studio/components/VoiceoverTab";
 import type {
   ProjectSummary,
   ReviewStatus,
@@ -13,6 +14,8 @@ import type {
   StoryboardDoc,
   StoryboardScene,
   StudioTab,
+  VoiceoverResponse,
+  VoiceoverReviewEntry,
 } from "./studio/types";
 import { buildAgentFeedbackPrompt } from "./studio/types";
 
@@ -25,10 +28,12 @@ export function App() {
   const [projects, setProjects] = useState<ProjectSummary[]>([]);
   const [selectedProjectId, setSelectedProjectId] = useState<string>("");
   const [doc, setDoc] = useState<StoryboardDoc | null>(null);
+  const [voiceover, setVoiceover] = useState<VoiceoverResponse | null>(null);
   const [activeTab, setActiveTab] = useState<StudioTab>("brief");
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [isSaving, setIsSaving] = useState<boolean>(false);
   const [isDirty, setIsDirty] = useState<boolean>(false);
+  const [voiceDirty, setVoiceDirty] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
   const [toast, setToast] = useState<ToastState | null>(null);
   const [lightbox, setLightbox] = useState<{ src: string; title: string } | null>(
@@ -45,32 +50,57 @@ export function App() {
     return () => window.clearTimeout(timer);
   }, [toast]);
 
-  const fetchStoryboard = useCallback(async (projectId: string) => {
-    setIsLoading(true);
-    setError(null);
+  const fetchVoiceover = useCallback(async (projectId: string) => {
     try {
       const response = await fetch(
-        `/api/storyboard/${encodeURIComponent(projectId)}`,
+        `/api/voiceover/${encodeURIComponent(projectId)}`,
         { cache: "no-store" }
       );
-      if (response.status === 404) {
-        setDoc(null);
-        setIsDirty(false);
+      if (!response.ok) {
+        setVoiceover(null);
+        setVoiceDirty(false);
         return;
       }
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status} loading storyboard`);
-      }
-      const data = (await response.json()) as StoryboardDoc;
-      setDoc(data);
-      setIsDirty(false);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to load storyboard.");
-      setDoc(null);
-    } finally {
-      setIsLoading(false);
+      const data = (await response.json()) as VoiceoverResponse;
+      setVoiceover(data);
+      setVoiceDirty(false);
+    } catch {
+      setVoiceover(null);
+      setVoiceDirty(false);
     }
   }, []);
+
+  const fetchStoryboard = useCallback(
+    async (projectId: string) => {
+      setIsLoading(true);
+      setError(null);
+      try {
+        const [sbRes] = await Promise.all([
+          fetch(`/api/storyboard/${encodeURIComponent(projectId)}`, {
+            cache: "no-store",
+          }),
+          fetchVoiceover(projectId),
+        ]);
+        if (sbRes.status === 404) {
+          setDoc(null);
+          setIsDirty(false);
+          return;
+        }
+        if (!sbRes.ok) {
+          throw new Error(`HTTP ${sbRes.status} loading storyboard`);
+        }
+        const data = (await sbRes.json()) as StoryboardDoc;
+        setDoc(data);
+        setIsDirty(false);
+      } catch (err) {
+        setError(err instanceof Error ? err.message : "Failed to load storyboard.");
+        setDoc(null);
+      } finally {
+        setIsLoading(false);
+      }
+    },
+    [fetchVoiceover]
+  );
 
   const fetchProjects = useCallback(
     async (preferredId?: string) => {
@@ -96,6 +126,7 @@ export function App() {
           await fetchStoryboard(targetId);
         } else {
           setDoc(null);
+          setVoiceover(null);
           setIsLoading(false);
         }
       } catch (err) {
@@ -110,9 +141,11 @@ export function App() {
     void fetchProjects();
   }, [fetchProjects]);
 
+  const anyDirty = isDirty || voiceDirty;
+
   const handleSelectProject = async (nextId: string) => {
     if (nextId === selectedProjectId) return;
-    if (isDirty) {
+    if (anyDirty) {
       const ok = window.confirm(
         "You have unsaved changes. Switch project and discard them?"
       );
@@ -123,7 +156,7 @@ export function App() {
   };
 
   const handleRefresh = async () => {
-    if (isDirty) {
+    if (anyDirty) {
       const ok = window.confirm(
         "Reload from disk and discard unsaved local changes?"
       );
@@ -134,44 +167,70 @@ export function App() {
   };
 
   const handleSave = async () => {
-    if (!doc || !selectedProjectId) return;
+    if (!selectedProjectId || !anyDirty) return;
     setIsSaving(true);
     try {
-      const response = await fetch(
-        `/api/storyboard/${encodeURIComponent(selectedProjectId)}`,
-        {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(doc),
+      const savedLabels: string[] = [];
+
+      if (isDirty && doc) {
+        const response = await fetch(
+          `/api/storyboard/${encodeURIComponent(selectedProjectId)}`,
+          {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(doc),
+          }
+        );
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status} saving storyboard`);
         }
-      );
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status} saving storyboard`);
+        const saved = (await response.json()) as StoryboardDoc;
+        setDoc(saved);
+        setIsDirty(false);
+        setProjects((prev) =>
+          prev.map((p) =>
+            p.id === saved.projectId
+              ? {
+                  ...p,
+                  hasStoryboard: true,
+                  sceneCount: saved.scenes.length,
+                  approvedScenes: saved.scenes.filter(
+                    (s) => s.status === "approved"
+                  ).length,
+                  revisionScenes: saved.scenes.filter(
+                    (s) => s.status === "needs-revision"
+                  ).length,
+                  assetCount: saved.assets.length,
+                  approvedAssets: saved.assets.filter(
+                    (a) => a.status === "approved"
+                  ).length,
+                  updatedAt: saved.updatedAt,
+                }
+              : p
+          )
+        );
+        savedLabels.push("storyboard.json");
       }
-      const saved = (await response.json()) as StoryboardDoc;
-      setDoc(saved);
-      setIsDirty(false);
-      setProjects((prev) =>
-        prev.map((p) =>
-          p.id === saved.projectId
-            ? {
-                ...p,
-                hasStoryboard: true,
-                sceneCount: saved.scenes.length,
-                approvedScenes: saved.scenes.filter((s) => s.status === "approved")
-                  .length,
-                revisionScenes: saved.scenes.filter(
-                  (s) => s.status === "needs-revision"
-                ).length,
-                assetCount: saved.assets.length,
-                approvedAssets: saved.assets.filter((a) => a.status === "approved")
-                  .length,
-                updatedAt: saved.updatedAt,
-              }
-            : p
-        )
-      );
-      showToast("Saved to storyboard.json");
+
+      if (voiceDirty && voiceover) {
+        const response = await fetch(
+          `/api/voiceover/${encodeURIComponent(selectedProjectId)}`,
+          {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(voiceover.config),
+          }
+        );
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status} saving voice.json`);
+        }
+        const savedVoice = (await response.json()) as VoiceoverResponse;
+        setVoiceover(savedVoice);
+        setVoiceDirty(false);
+        savedLabels.push("voice.json");
+      }
+
+      showToast(`Saved ${savedLabels.join(" & ")}`);
     } catch (err) {
       showToast(
         err instanceof Error ? err.message : "Failed to save changes",
@@ -244,6 +303,49 @@ export function App() {
     setIsDirty(true);
   };
 
+  const handleUpdateVoiceReview = (
+    key: string,
+    patch: Partial<VoiceoverReviewEntry>
+  ) => {
+    setDoc((prev) => {
+      if (!prev) return prev;
+      const current = prev.voiceoverReviews?.[key] ?? {
+        status: "draft" as ReviewStatus,
+        notes: "",
+      };
+      return {
+        ...prev,
+        voiceoverReviews: {
+          ...(prev.voiceoverReviews ?? {}),
+          [key]: { ...current, ...patch },
+        },
+      };
+    });
+    setIsDirty(true);
+  };
+
+  const handleUpdateVoiceText = (key: string, text: string) => {
+    setVoiceover((prev) => {
+      if (!prev) return prev;
+      const existing = prev.config.scenes[key];
+      if (!existing) return prev;
+      return {
+        ...prev,
+        config: {
+          ...prev.config,
+          scenes: {
+            ...prev.config.scenes,
+            [key]: { ...existing, text },
+          },
+        },
+        scenes: prev.scenes.map((sc) =>
+          sc.key === key ? { ...sc, text } : sc
+        ),
+      };
+    });
+    setVoiceDirty(true);
+  };
+
   const activeSummary =
     projects.find((project) => project.id === selectedProjectId) ?? null;
 
@@ -256,7 +358,7 @@ export function App() {
         activeTab={activeTab}
         onSelectTab={setActiveTab}
         doc={doc}
-        isDirty={isDirty}
+        isDirty={anyDirty}
         isSaving={isSaving}
         isLoading={isLoading}
         onRefresh={() => void handleRefresh()}
@@ -274,6 +376,18 @@ export function App() {
 
         {activeTab === "phase2" ? (
           <Phase2Placeholder summary={activeSummary} />
+        ) : activeTab === "voiceover" ? (
+          <VoiceoverTab
+            projectId={selectedProjectId}
+            voiceover={voiceover}
+            storyboardScenes={doc?.scenes ?? []}
+            gateStatus={doc?.gates.stage2Voiceover ?? "draft"}
+            reviews={doc?.voiceoverReviews ?? {}}
+            onChangeGate={(next) => handleChangeGate("stage2Voiceover", next)}
+            onUpdateReview={handleUpdateVoiceReview}
+            onUpdateVoiceText={handleUpdateVoiceText}
+            onNotify={(message) => showToast(message)}
+          />
         ) : isLoading && !doc ? (
           <div className="mx-auto max-w-4xl py-16 text-center text-sm text-slate-500">
             Loading storyboard…

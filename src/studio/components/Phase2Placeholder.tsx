@@ -1,4 +1,4 @@
-import { CheckCircle2, Clock, Film, Mic, ScanEye } from "lucide-react";
+import { CheckCircle2, Clock, Film, ScanEye } from "lucide-react";
 import type { ProjectSummary } from "../types";
 
 export function Phase2Placeholder({
@@ -7,17 +7,6 @@ export function Phase2Placeholder({
   summary: ProjectSummary | null;
 }) {
   const stages = [
-    {
-      id: "voiceover",
-      stage: "Stage 2",
-      title: "Voiceover & Timing Lab",
-      description:
-        "Inspect voice.json narration & instruct cues, play voiceover.wav inline, and review measured pause timestamps.",
-      path: "content/voice.json · public/audio/<project>/voiceover.wav",
-      detected: Boolean(summary?.hasVoiceJson),
-      statusLabel: summary?.hasVoiceJson ? "voice.json found" : "Waiting",
-      icon: Mic,
-    },
     {
       id: "stills",
       stage: "Stage 3",
@@ -47,13 +36,13 @@ export function Phase2Placeholder({
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <div>
-        <p className="text-xs font-medium text-slate-400">UPCOMING PIPELINE</p>
+        <p className="text-xs font-medium text-slate-400">UPCOMING STAGES</p>
         <h1 className="mt-1 text-2xl font-semibold tracking-tight text-slate-50">
-          Phase 2 Stages
+          More Pipeline Tabs
         </h1>
         <p className="mt-1.5 text-sm text-slate-400">
-          These three stages plug into the same Studio once Brief, Storyboard, and
-          Hero Assets are locked.
+          Brief, Storyboard, Assets, and Voiceover are live. Stills QA and
+          Publish Kit plug into this same Studio shell next.
         </p>
       </div>
 
