@@ -22,26 +22,14 @@ import {
   THEME,
 } from "../constants";
 
-const TEAM = [
-  "Lambert Meertens",
-  "Leo Geurts",
-  "Steven Pemberton",
-  "Guido van Rossum",
-];
-
 const ABC_FEATURES = [
-  { Icon: Braces, label: "Clean Indentation", note: "No curly-brace clutter" },
-  { Icon: ListTree, label: "Lists & Dicts", note: "High-level from day one" },
-  { Icon: Terminal, label: ">>> Prompt", note: "Friendly interactive shell" },
+  { Icon: Braces, label: "Clean Indentation" },
+  { Icon: ListTree, label: "Lists & Dicts" },
+  { Icon: Terminal, label: ">>> Interactive Shell" },
 ];
 
 export const Scene02CwiAbc: React.FC = () => {
   const frame = useCurrentFrame();
-
-  const teamOpacity = interpolate(frame, [95, 118], [0, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
 
   const abcHeadlineOpacity = interpolate(frame, [336, 360], [0, 1], {
     extrapolateLeft: "clamp",
@@ -59,10 +47,10 @@ export const Scene02CwiAbc: React.FC = () => {
       <div
         style={{
           position: "absolute",
-          right: SAFE_16X9.right + 10,
-          top: 96,
-          width: 700,
-          height: 820,
+          right: SAFE_16X9.right - 10,
+          top: 88,
+          width: 680,
+          height: 840,
           zIndex: 2,
         }}
       >
@@ -70,7 +58,7 @@ export const Scene02CwiAbc: React.FC = () => {
           src={cwiReal}
           caption="CWI · Amsterdam"
           width={620}
-          height={345}
+          height={340}
           rotateDeg={2.4}
           enterFrame={22}
           pinColor={THEME.coral}
@@ -89,7 +77,7 @@ export const Scene02CwiAbc: React.FC = () => {
           <EditorialCutout
             src={guidoReal}
             caption="Guido van Rossum"
-            width={340}
+            width={370}
             height={340}
             rotateDeg={-3.5}
             enterFrame={66}
@@ -98,13 +86,13 @@ export const Scene02CwiAbc: React.FC = () => {
             pinColor={THEME.yellowSolid}
           />
           <HandCircle
-            width={225}
-            height={225}
+            width={230}
+            height={230}
             startFrame={105}
             duration={24}
             color={THEME.coral}
             strokeWidth={4.5}
-            style={{ top: 20, left: 56, zIndex: 5 }}
+            style={{ top: 20, left: 70, zIndex: 5 }}
           />
         </div>
       </div>
@@ -115,7 +103,7 @@ export const Scene02CwiAbc: React.FC = () => {
           padding: `${SAFE_16X9.top}px ${SAFE_16X9.right}px ${SAFE_16X9.bottom}px ${SAFE_16X9.left}px`,
           zIndex: 2,
           justifyContent: "space-between",
-          maxWidth: 1020,
+          maxWidth: 1040,
         }}
       >
         <div>
@@ -124,16 +112,17 @@ export const Scene02CwiAbc: React.FC = () => {
             textColor={THEME.amberText}
             enterFrame={8}
             mono
+            style={{ fontSize: 28 }}
           >
             1982 · CWI AMSTERDAM
           </PillBadge>
 
           <h1
             style={{
-              margin: "24px 0 0",
-              fontSize: 70,
+              margin: "28px 0 0",
+              fontSize: 88,
               fontWeight: 700,
-              lineHeight: 1.06,
+              lineHeight: 1.04,
               letterSpacing: "-0.025em",
               color: THEME.text,
             }}
@@ -145,64 +134,28 @@ export const Scene02CwiAbc: React.FC = () => {
             Language
           </h1>
 
-          {/* 4 Researchers Strip */}
-          <div
-            style={{
-              marginTop: 22,
-              display: "flex",
-              flexWrap: "wrap",
-              gap: 12,
-              opacity: teamOpacity,
-            }}
-          >
-            {TEAM.map((name) => {
-              const isGuido = name === "Guido van Rossum";
-              return (
-                <span
-                  key={name}
-                  style={{
-                    fontFamily: FONT_SANS,
-                    fontSize: 22,
-                    fontWeight: 600,
-                    padding: "8px 16px",
-                    borderRadius: 10,
-                    backgroundColor: isGuido
-                      ? "rgba(253, 224, 71, 0.14)"
-                      : "rgba(30, 41, 59, 0.78)",
-                    border: `1px solid ${
-                      isGuido ? "rgba(253, 224, 71, 0.55)" : "rgba(148,163,184,0.22)"
-                    }`,
-                    color: isGuido ? THEME.amberText : THEME.textMuted,
-                  }}
-                >
-                  {name}
-                </span>
-              );
-            })}
-          </div>
-
           {/* Subheadline arriving at "ahead of its time" */}
           <p
             style={{
-              margin: "30px 0 0",
-              fontSize: 30,
+              margin: "28px 0 0",
+              fontSize: 38,
               fontWeight: 600,
               color: THEME.cyanText,
               letterSpacing: "-0.01em",
               opacity: abcHeadlineOpacity,
             }}
           >
-            4 years of work — genuinely ahead of its time.
+            4 years of work — ahead of its time.
           </p>
 
           {/* Feature Cards */}
           <div
             style={{
-              marginTop: 28,
+              marginTop: 40,
               display: "flex",
               flexDirection: "column",
-              gap: 16,
-              maxWidth: 700,
+              gap: 22,
+              maxWidth: 740,
             }}
           >
             {ABC_FEATURES.map((feat, idx) => {
@@ -216,46 +169,35 @@ export const Scene02CwiAbc: React.FC = () => {
                   style={{
                     display: "flex",
                     alignItems: "center",
-                    gap: 20,
-                    padding: "18px 24px",
+                    gap: 22,
+                    padding: "20px 28px",
                   }}
                 >
                   <div
                     style={{
-                      width: 52,
-                      height: 52,
-                      borderRadius: 14,
+                      width: 64,
+                      height: 64,
+                      borderRadius: 16,
                       backgroundColor: "rgba(56, 189, 248, 0.14)",
-                      border: `1px solid ${THEME.cyan}55`,
+                      border: `1.5px solid ${THEME.cyan}55`,
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
                       flexShrink: 0,
                     }}
                   >
-                    <Icon size={26} color={THEME.cyanText} strokeWidth={2} />
+                    <Icon size={34} color={THEME.cyanText} strokeWidth={2.1} />
                   </div>
-                  <div>
-                    <div
-                      style={{
-                        fontFamily: feat.label.startsWith(">>>") ? FONT_MONO : FONT_SANS,
-                        fontSize: 28,
-                        fontWeight: 600,
-                        color: THEME.text,
-                        letterSpacing: "-0.01em",
-                      }}
-                    >
-                      {feat.label}
-                    </div>
-                    <div
-                      style={{
-                        marginTop: 2,
-                        fontSize: 21,
-                        color: THEME.textDim,
-                      }}
-                    >
-                      {feat.note}
-                    </div>
+                  <div
+                    style={{
+                      fontFamily: feat.label.startsWith(">>>") ? FONT_MONO : FONT_SANS,
+                      fontSize: 38,
+                      fontWeight: 600,
+                      color: THEME.text,
+                      letterSpacing: "-0.01em",
+                    }}
+                  >
+                    {feat.label}
                   </div>
                 </GlassCard>
               );
@@ -269,7 +211,7 @@ export const Scene02CwiAbc: React.FC = () => {
             accentColor={THEME.emerald}
             textColor={THEME.emeraldText}
             enterFrame={842}
-            style={{ fontSize: 26, padding: "14px 28px" }}
+            style={{ fontSize: 34, padding: "16px 32px" }}
           >
             Built for humans — not just compilers.
           </PillBadge>

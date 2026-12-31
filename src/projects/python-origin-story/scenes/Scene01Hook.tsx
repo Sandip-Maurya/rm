@@ -102,8 +102,8 @@ export const Scene01Hook: React.FC = () => {
             <div
               style={{
                 position: "relative",
-                width: 680,
-                height: 440,
+                width: 1380,
+                height: 800,
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -111,25 +111,25 @@ export const Scene01Hook: React.FC = () => {
             >
               {/* Connecting lines */}
               <svg
-                width={680}
-                height={440}
-                viewBox="0 0 680 440"
+                width={1380}
+                height={800}
+                viewBox="0 0 1380 800"
                 style={{ position: "absolute", inset: 0 }}
               >
                 {DOMAIN_NODES.map((node) => {
                   const rad = (node.angle * Math.PI) / 180;
-                  const x = 340 + Math.cos(rad) * 245;
-                  const y = 220 + Math.sin(rad) * 145;
+                  const x = 690 + Math.cos(rad) * 520;
+                  const y = 400 + Math.sin(rad) * 290;
                   return (
                     <line
                       key={node.label}
-                      x1={340}
-                      y1={220}
+                      x1={690}
+                      y1={400}
                       x2={x}
                       y2={y}
-                      stroke={`${node.color}66`}
-                      strokeWidth={2.5}
-                      strokeDasharray="8 8"
+                      stroke={`${node.color}77`}
+                      strokeWidth={3.5}
+                      strokeDasharray="10 10"
                       strokeDashoffset={-frame * 1.4}
                     />
                   );
@@ -141,10 +141,10 @@ export const Scene01Hook: React.FC = () => {
                 style={{
                   textAlign: "center",
                   scale: `${interpolate(heroTitleSpring, [0, 1], [0.9, 1])}`,
-                  padding: "28px 54px",
-                  borderRadius: 24,
+                  padding: "36px 76px",
+                  borderRadius: 28,
                   backgroundColor: "rgba(15, 23, 42, 0.92)",
-                  border: `1.5px solid ${THEME.cyan}66`,
+                  border: `2px solid ${THEME.cyan}77`,
                   boxShadow: "0 24px 64px rgba(0,0,0,0.55)",
                   zIndex: 2,
                 }}
@@ -152,7 +152,7 @@ export const Scene01Hook: React.FC = () => {
                 <div
                   style={{
                     fontFamily: FONT_MONO,
-                    fontSize: 20,
+                    fontSize: 30,
                     fontWeight: 600,
                     letterSpacing: "0.14em",
                     color: THEME.cyanText,
@@ -163,8 +163,8 @@ export const Scene01Hook: React.FC = () => {
                 </div>
                 <div
                   style={{
-                    marginTop: 6,
-                    fontSize: 78,
+                    marginTop: 8,
+                    fontSize: 104,
                     fontWeight: 700,
                     letterSpacing: "-0.03em",
                     color: THEME.text,
@@ -178,8 +178,8 @@ export const Scene01Hook: React.FC = () => {
               {/* Orbiting domain badges */}
               {DOMAIN_NODES.map((node, i) => {
                 const rad = (node.angle * Math.PI) / 180;
-                const x = 340 + Math.cos(rad) * 245;
-                const y = 220 + Math.sin(rad) * 145;
+                const x = 690 + Math.cos(rad) * 520;
+                const y = 400 + Math.sin(rad) * 290;
                 const nodeProg = spring({
                   frame: frame - (12 + i * 7),
                   fps,
@@ -198,18 +198,18 @@ export const Scene01Hook: React.FC = () => {
                       opacity: nodeProg,
                       display: "inline-flex",
                       alignItems: "center",
-                      gap: 10,
-                      padding: "12px 22px",
+                      gap: 14,
+                      padding: "18px 34px",
                       borderRadius: 999,
                       backgroundColor: "rgba(15, 23, 42, 0.94)",
-                      border: `1.5px solid ${node.color}66`,
+                      border: `2px solid ${node.color}77`,
                       boxShadow: "0 14px 30px rgba(0,0,0,0.45)",
-                      fontSize: 24,
+                      fontSize: 38,
                       fontWeight: 600,
                       color: THEME.text,
                     }}
                   >
-                    <Icon size={24} color={node.color} strokeWidth={2.1} />
+                    <Icon size={34} color={node.color} strokeWidth={2.2} />
                     <span>{node.label}</span>
                   </div>
                 );
@@ -242,11 +242,11 @@ export const Scene01Hook: React.FC = () => {
             translate: `0px ${beat2TitleY}px`,
           }}
         >
-          <div style={{ maxWidth: 820 }}>
+          <div style={{ maxWidth: 960 }}>
             <div
               style={{
                 fontFamily: FONT_MONO,
-                fontSize: 22,
+                fontSize: 30,
                 fontWeight: 600,
                 letterSpacing: "0.1em",
                 color: THEME.amberText,
@@ -257,10 +257,10 @@ export const Scene01Hook: React.FC = () => {
             </div>
             <h1
               style={{
-                margin: "18px 0 0",
-                fontSize: 78,
+                margin: "20px 0 0",
+                fontSize: 96,
                 fontWeight: 700,
-                lineHeight: 1.06,
+                lineHeight: 1.04,
                 letterSpacing: "-0.025em",
                 color: THEME.text,
               }}
@@ -270,14 +270,14 @@ export const Scene01Hook: React.FC = () => {
             </h1>
             <p
               style={{
-                margin: "24px 0 0",
-                fontSize: 34,
+                margin: "26px 0 0",
+                fontSize: 44,
                 fontWeight: 500,
-                lineHeight: 1.38,
+                lineHeight: 1.32,
                 color: THEME.textMuted,
               }}
             >
-              A language almost nobody wanted—right before Python changed everything.
+              A language almost nobody used — right before Python changed everything.
             </p>
           </div>
         </AbsoluteFill>
@@ -294,23 +294,23 @@ export const Scene01Hook: React.FC = () => {
             translate: `0px ${beat3Y}px`,
           }}
         >
-          <div style={{ maxWidth: 800 }}>
+          <div style={{ maxWidth: 940 }}>
             <div
               style={{
-                width: 64,
-                height: 4,
+                width: 76,
+                height: 5,
                 borderRadius: 4,
                 backgroundColor: THEME.amber,
-                marginBottom: 24,
+                marginBottom: 28,
               }}
             />
             <h2
               style={{
                 margin: 0,
-                fontSize: 60,
+                fontSize: 82,
                 fontWeight: 700,
-                lineHeight: 1.18,
-                letterSpacing: "-0.02em",
+                lineHeight: 1.12,
+                letterSpacing: "-0.025em",
                 color: THEME.text,
               }}
             >
@@ -318,10 +318,10 @@ export const Scene01Hook: React.FC = () => {
             </h2>
             <p
               style={{
-                margin: "22px 0 0",
-                fontSize: 36,
+                margin: "28px 0 0",
+                fontSize: 46,
                 fontWeight: 500,
-                lineHeight: 1.35,
+                lineHeight: 1.32,
                 color: THEME.amberText,
               }}
             >
@@ -342,21 +342,22 @@ export const Scene01Hook: React.FC = () => {
             translate: `0px ${beat4Y}px`,
           }}
         >
-          <div style={{ maxWidth: 820 }}>
+          <div style={{ maxWidth: 940 }}>
             <PillBadge
               accentColor={THEME.amber}
               textColor={THEME.amberText}
               enterFrame={706}
               mono
+              style={{ fontSize: 30 }}
             >
               AMSTERDAM · 1989
             </PillBadge>
             <h2
               style={{
-                margin: "28px 0 0",
-                fontSize: 68,
+                margin: "30px 0 0",
+                fontSize: 86,
                 fontWeight: 700,
-                lineHeight: 1.1,
+                lineHeight: 1.08,
                 letterSpacing: "-0.025em",
                 color: THEME.text,
               }}

@@ -76,20 +76,21 @@ export const Scene05Christmas1989: React.FC = () => {
           position: "absolute",
           top: SAFE_16X9.top,
           bottom: SAFE_16X9.bottom,
-          right: SAFE_16X9.right - 12,
-          width: 720,
+          right: SAFE_16X9.right - 24,
+          width: 780,
           display: "flex",
           flexDirection: "column",
           justifyContent: "center",
           zIndex: 2,
         }}
       >
-        <div style={{ marginBottom: 28 }}>
+        <div style={{ marginBottom: 30 }}>
           <PillBadge
             accentColor={THEME.amber}
             textColor={THEME.amberText}
             enterFrame={10}
             mono
+            style={{ fontSize: 28 }}
           >
             DEC 1989 · CHRISTMAS WEEK
           </PillBadge>
@@ -97,13 +98,13 @@ export const Scene05Christmas1989: React.FC = () => {
 
         {/* Beat 1: Quiet Freedom */}
         {linesOpacity > 0.01 && (
-          <div style={{ opacity: linesOpacity, display: "flex", flexDirection: "column", gap: 18 }}>
+          <div style={{ opacity: linesOpacity, display: "flex", flexDirection: "column", gap: 20 }}>
             <h1
               style={{
                 margin: 0,
-                fontSize: 66,
+                fontSize: 88,
                 fontWeight: 700,
-                lineHeight: 1.08,
+                lineHeight: 1.05,
                 letterSpacing: "-0.025em",
                 color: THEME.text,
               }}
@@ -115,12 +116,12 @@ export const Scene05Christmas1989: React.FC = () => {
             <p
               style={{
                 margin: "8px 0 0",
-                fontSize: 32,
+                fontSize: 42,
                 fontWeight: 500,
                 color: THEME.amberText,
               }}
             >
-              Just a home Macintosh &amp; one quiet week.
+              Just a home Mac &amp; one quiet week.
             </p>
           </div>
         )}
@@ -131,17 +132,17 @@ export const Scene05Christmas1989: React.FC = () => {
             style={{
               margin: 0,
               opacity: quoteOpacity,
-              borderLeft: `4px solid ${THEME.amber}`,
-              paddingLeft: 28,
+              borderLeft: `5px solid ${THEME.amber}`,
+              paddingLeft: 30,
             }}
           >
             <p
               style={{
                 margin: 0,
-                fontSize: 38,
+                fontSize: 46,
                 fontWeight: 600,
                 fontStyle: "italic",
-                lineHeight: 1.38,
+                lineHeight: 1.32,
                 color: THEME.text,
               }}
             >
@@ -153,20 +154,20 @@ export const Scene05Christmas1989: React.FC = () => {
             </p>
             <footer
               style={{
-                marginTop: 18,
+                marginTop: 22,
                 fontFamily: FONT_MONO,
-                fontSize: 20,
+                fontSize: 28,
                 color: THEME.amberText,
               }}
             >
-              — Guido van Rossum · Artima Interview (2003)
+              — Guido van Rossum (2003)
             </footer>
           </blockquote>
         )}
 
         {/* Beat 3: Playful Monty Python Ticket */}
         {ticketOpacity > 0.01 && (
-          <div style={{ display: "flex", flexDirection: "column", gap: 34 }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: 38 }}>
             <div
               style={{
                 opacity: ticketOpacity,
@@ -174,46 +175,34 @@ export const Scene05Christmas1989: React.FC = () => {
                 scale: `${ticketScale}`,
                 backgroundColor: "#EFEADF",
                 color: "#0F172A",
-                borderRadius: 16,
-                padding: "26px 36px",
+                borderRadius: 18,
+                padding: "30px 40px",
                 border: "3px dashed #B45309",
                 boxShadow: "0 28px 60px rgba(0,0,0,0.55)",
-                maxWidth: 620,
-                marginLeft: 56,
+                maxWidth: 680,
+                marginLeft: 28,
               }}
             >
               <div
                 style={{
                   display: "flex",
                   alignItems: "center",
-                  gap: 10,
+                  gap: 12,
                   fontFamily: FONT_MONO,
-                  fontSize: 20,
+                  fontSize: 28,
                   fontWeight: 700,
                   color: "#92400E",
-                  letterSpacing: "0.08em",
+                  letterSpacing: "0.03em",
                   textTransform: "uppercase",
                 }}
               >
-                <Ticket size={24} color="#92400E" />
+                <Ticket size={30} color="#92400E" />
                 Monty Python’s Flying Circus
               </div>
               <div
                 style={{
-                  marginTop: 12,
-                  fontSize: 22,
-                  fontWeight: 600,
-                  color: "#475569",
-                  textTransform: "uppercase",
-                  letterSpacing: "0.06em",
-                }}
-              >
-                Working Title
-              </div>
-              <div
-                style={{
-                  marginTop: 2,
-                  fontSize: 74,
+                  marginTop: 14,
+                  fontSize: 96,
                   fontWeight: 700,
                   color: "#0F172A",
                   letterSpacing: "-0.03em",
@@ -228,10 +217,10 @@ export const Scene05Christmas1989: React.FC = () => {
               <p
                 style={{
                   margin: 0,
-                  fontSize: 38,
+                  fontSize: 46,
                   fontWeight: 600,
                   color: THEME.text,
-                  letterSpacing: "-0.01em",
+                  letterSpacing: "-0.015em",
                 }}
               >
                 Coding was supposed to feel{" "}

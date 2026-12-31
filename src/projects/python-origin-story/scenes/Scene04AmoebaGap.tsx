@@ -31,24 +31,22 @@ const SHELL_LINES = [
 const C_BOILERPLATE_LINES = [
   "#include <stdio.h>",
   "#include <stdlib.h>",
-  "#include <string.h>",
   "",
-  "int read_lines(const char *path) {",
-  "  FILE *fp = fopen(path, \"r\");",
-  "  if (!fp) { perror(\"open\"); return -1; }",
+  "int read_lines(const char *p) {",
+  '  FILE *fp = fopen(p, "r");',
+  "  if (!fp) return -1;",
   "  size_t cap = 128, len = 0;",
   "  char *buf = malloc(cap);",
-  "  if (!buf) { fclose(fp); return -1; }",
+  "  if (!buf) return -1;",
   "  char tmp[128];",
-  "  while (fgets(tmp, sizeof(tmp), fp)) {",
+  "  while (fgets(tmp, 128, fp)) {",
   "    size_t n = strlen(tmp);",
   "    if (len + n + 1 > cap) {",
   "      cap *= 2;",
-  "      char *next = realloc(buf, cap);",
-  "      if (!next) { free(buf); return -1; }",
-  "      buf = next;",
+  "      buf = realloc(buf, cap);",
+  "      if (!buf) return -1;",
   "    }",
-  "    memcpy(buf + len, tmp, n + 1);",
+  "    memcpy(buf+len, tmp, n+1);",
   "    len += n;",
   "  }",
   "  process(buf);",
@@ -90,7 +88,7 @@ export const Scene04AmoebaGap: React.FC = () => {
   });
 
   // Gentle auto-scroll inside C terminal to dramatize wall of boilerplate
-  const cScrollY = interpolate(frame, [735, 1015], [0, -185], {
+  const cScrollY = interpolate(frame, [735, 1015], [0, -290], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.bezier(0.25, 0.1, 0.25, 1),
@@ -119,7 +117,7 @@ export const Scene04AmoebaGap: React.FC = () => {
           {/* Left Column: Story & Scale Contrast */}
           <div
             style={{
-              width: 820,
+              width: 880,
               display: "flex",
               flexDirection: "column",
               justifyContent: "space-between",
@@ -134,15 +132,16 @@ export const Scene04AmoebaGap: React.FC = () => {
                 textColor={THEME.amberText}
                 enterFrame={8}
                 mono
+                style={{ fontSize: 30 }}
               >
                 1986 · AMOEBA OS
               </PillBadge>
               <h1
                 style={{
-                  margin: "24px 0 0",
-                  fontSize: 66,
+                  margin: "26px 0 0",
+                  fontSize: 82,
                   fontWeight: 700,
-                  lineHeight: 1.08,
+                  lineHeight: 1.06,
                   letterSpacing: "-0.025em",
                   color: THEME.text,
                 }}
@@ -151,35 +150,38 @@ export const Scene04AmoebaGap: React.FC = () => {
               </h1>
               <p
                 style={{
-                  margin: "20px 0 0",
-                  fontSize: 28,
-                  lineHeight: 1.42,
+                  margin: "22px 0 0",
+                  fontSize: 38,
+                  lineHeight: 1.36,
                   color: THEME.textMuted,
-                  maxWidth: 740,
+                  maxWidth: 820,
                 }}
               >
-                Building system tools for the Amoeba distributed OS meant
-                fighting tedious plumbing every single day.
+                Building Amoeba OS tools meant fighting tedious plumbing every day.
               </p>
             </div>
 
-            <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-              <GlassCard accentColor={THEME.cyan} enterFrame={192}>
+            <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
+              <GlassCard
+                accentColor={THEME.cyan}
+                enterFrame={192}
+                style={{ padding: "22px 30px" }}
+              >
                 <div
                   style={{
                     fontFamily: FONT_MONO,
-                    fontSize: 19,
+                    fontSize: 28,
                     fontWeight: 600,
                     color: THEME.cyanText,
-                    letterSpacing: "0.08em",
+                    letterSpacing: "0.06em",
                   }}
                 >
                   MACHINE TIME
                 </div>
                 <div
                   style={{
-                    marginTop: 4,
-                    fontSize: 40,
+                    marginTop: 6,
+                    fontSize: 52,
                     fontWeight: 700,
                     color: THEME.text,
                   }}
@@ -191,23 +193,26 @@ export const Scene04AmoebaGap: React.FC = () => {
               <GlassCard
                 accentColor={THEME.coral}
                 enterFrame={265}
-                style={{ backgroundColor: "rgba(38, 14, 24, 0.88)" }}
+                style={{
+                  padding: "22px 30px",
+                  backgroundColor: "rgba(38, 14, 24, 0.88)",
+                }}
               >
                 <div
                   style={{
                     fontFamily: FONT_MONO,
-                    fontSize: 19,
+                    fontSize: 28,
                     fontWeight: 600,
                     color: THEME.coralText,
-                    letterSpacing: "0.08em",
+                    letterSpacing: "0.06em",
                   }}
                 >
                   HUMAN TIME
                 </div>
                 <div
                   style={{
-                    marginTop: 4,
-                    fontSize: 40,
+                    marginTop: 6,
+                    fontSize: 52,
                     fontWeight: 700,
                     color: THEME.text,
                   }}
@@ -218,57 +223,27 @@ export const Scene04AmoebaGap: React.FC = () => {
             </div>
           </div>
 
-          {/* Right Column: Prominent Real Guido Portrait + Amoeba Context Card */}
+          {/* Right Column: Prominent Real Guido Portrait */}
           <div
             style={{
-              width: 720,
+              width: 700,
               display: "flex",
               flexDirection: "column",
               alignItems: "center",
-              gap: 32,
+              justifyContent: "center",
             }}
           >
             <EditorialCutout
               src={guidoPortrait2014}
-              caption="Guido van Rossum · CWI Amsterdam"
-              width={620}
-              height={430}
+              caption="Guido van Rossum · CWI"
+              width={660}
+              height={540}
               rotateDeg={2.2}
               enterFrame={22}
               objectPosition="45% 24%"
               filter="contrast(1.08) saturate(0.55) sepia(0.14)"
               pinColor={THEME.amber}
             />
-
-            <GlassCard
-              accentColor={THEME.amber}
-              enterFrame={96}
-              style={{ width: 620, padding: "18px 26px" }}
-            >
-              <div
-                style={{
-                  fontFamily: FONT_MONO,
-                  fontSize: 18,
-                  fontWeight: 600,
-                  color: THEME.amberText,
-                  letterSpacing: "0.06em",
-                }}
-              >
-                AMOEBA DISTRIBUTED OS · VU &amp; CWI
-              </div>
-              <div
-                style={{
-                  marginTop: 6,
-                  fontSize: 24,
-                  fontWeight: 500,
-                  color: THEME.textMuted,
-                  lineHeight: 1.38,
-                }}
-              >
-                Andrew Tanenbaum &amp; Sape Mullender groups — where Guido hit the
-                Shell vs. C wall.
-              </div>
-            </GlassCard>
           </div>
         </AbsoluteFill>
       )}
@@ -288,7 +263,7 @@ export const Scene04AmoebaGap: React.FC = () => {
 
           <AbsoluteFill
             style={{
-              padding: `${SAFE_16X9.top - 10}px ${SAFE_16X9.right}px ${SAFE_16X9.bottom - 10}px ${SAFE_16X9.left}px`,
+              padding: "52px 64px",
               zIndex: 2,
               justifyContent: "space-between",
             }}
@@ -298,9 +273,9 @@ export const Scene04AmoebaGap: React.FC = () => {
               <div
                 style={{
                   fontFamily: FONT_MONO,
-                  fontSize: 20,
+                  fontSize: 30,
                   fontWeight: 600,
-                  letterSpacing: "0.12em",
+                  letterSpacing: "0.1em",
                   color: THEME.coralText,
                   textTransform: "uppercase",
                 }}
@@ -309,8 +284,8 @@ export const Scene04AmoebaGap: React.FC = () => {
               </div>
               <h2
                 style={{
-                  margin: "10px 0 0",
-                  fontSize: 58,
+                  margin: "8px 0 0",
+                  fontSize: 74,
                   fontWeight: 700,
                   letterSpacing: "-0.025em",
                   color: THEME.text,
@@ -324,11 +299,11 @@ export const Scene04AmoebaGap: React.FC = () => {
             <div
               style={{
                 display: "grid",
-                gridTemplateColumns: "1fr 1.12fr",
-                gap: 44,
+                gridTemplateColumns: "1fr 1.08fr",
+                gap: 36,
                 alignItems: "stretch",
-                marginTop: 22,
-                marginBottom: 22,
+                marginTop: 18,
+                marginBottom: 18,
               }}
             >
               {/* Left: Unix v7 Shell Terminal */}
@@ -349,35 +324,35 @@ export const Scene04AmoebaGap: React.FC = () => {
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "space-between",
-                    padding: "16px 24px",
+                    padding: "16px 26px",
                     backgroundColor: "rgba(38, 28, 10, 0.72)",
                     borderBottom: `1px solid ${THEME.amber}44`,
                   }}
                 >
                   <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-                    <Terminal size={22} color={THEME.amberText} />
+                    <Terminal size={28} color={THEME.amberText} />
                     <span
                       style={{
                         fontFamily: FONT_MONO,
-                        fontSize: 22,
+                        fontSize: 28,
                         fontWeight: 700,
                         color: THEME.amberText,
                       }}
                     >
-                      sh · Unix v7 Shell
+                      sh · Unix v7
                     </span>
                   </div>
-                  <div style={{ display: "flex", gap: 8 }}>
-                    <span style={{ width: 12, height: 12, borderRadius: 99, backgroundColor: "#F43F5E99" }} />
-                    <span style={{ width: 12, height: 12, borderRadius: 99, backgroundColor: "#F59E0B99" }} />
-                    <span style={{ width: 12, height: 12, borderRadius: 99, backgroundColor: "#64748B99" }} />
+                  <div style={{ display: "flex", gap: 10 }}>
+                    <span style={{ width: 14, height: 14, borderRadius: 99, backgroundColor: "#F43F5E99" }} />
+                    <span style={{ width: 14, height: 14, borderRadius: 99, backgroundColor: "#F59E0B99" }} />
+                    <span style={{ width: 14, height: 14, borderRadius: 99, backgroundColor: "#64748B99" }} />
                   </div>
                 </div>
 
                 {/* Shell Script Content */}
                 <div
                   style={{
-                    padding: "30px 30px",
+                    padding: "28px 28px",
                     flex: 1,
                     display: "flex",
                     flexDirection: "column",
@@ -389,8 +364,8 @@ export const Scene04AmoebaGap: React.FC = () => {
                     style={{
                       margin: 0,
                       fontFamily: FONT_MONO,
-                      fontSize: 27,
-                      lineHeight: 1.65,
+                      fontSize: 36,
+                      lineHeight: 1.55,
                       color: THEME.amberText,
                     }}
                   >
@@ -401,16 +376,17 @@ export const Scene04AmoebaGap: React.FC = () => {
                   <div
                     style={{
                       opacity: shellErrOpacity,
-                      padding: "16px 20px",
+                      padding: "16px 22px",
                       borderRadius: 12,
                       backgroundColor: "rgba(244, 63, 94, 0.16)",
                       border: `1.5px solid ${THEME.coral}77`,
                       fontFamily: FONT_MONO,
-                      fontSize: 22,
+                      fontSize: 30,
+                      fontWeight: 600,
                       color: THEME.coralText,
                     }}
                   >
-                    sh: line 4: syntax error · fragile at scale
+                    sh: syntax error · fragile
                   </div>
                 </div>
 
@@ -425,10 +401,10 @@ export const Scene04AmoebaGap: React.FC = () => {
                     backgroundColor: "rgba(38, 28, 10, 0.48)",
                   }}
                 >
-                  <AlertTriangle size={26} color={THEME.amberText} />
-                  <span style={{ fontSize: 24, fontWeight: 600, color: THEME.text }}>
-                    Quick to start ·{" "}
-                    <span style={{ color: THEME.amberText }}>Breaks as logic grows</span>
+                  <AlertTriangle size={30} color={THEME.amberText} />
+                  <span style={{ fontSize: 32, fontWeight: 600, color: THEME.text }}>
+                    Quick start ·{" "}
+                    <span style={{ color: THEME.amberText }}>Breaks at scale</span>
                   </span>
                 </div>
               </GlassCard>
@@ -451,32 +427,37 @@ export const Scene04AmoebaGap: React.FC = () => {
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "space-between",
-                    padding: "16px 24px",
+                    padding: "16px 26px",
                     backgroundColor: "rgba(38, 14, 24, 0.78)",
                     borderBottom: `1px solid ${THEME.coral}44`,
                   }}
                 >
                   <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-                    <Wrench size={22} color={THEME.coralText} />
+                    <Wrench size={28} color={THEME.coralText} />
                     <span
                       style={{
                         fontFamily: FONT_MONO,
-                        fontSize: 22,
+                        fontSize: 28,
                         fontWeight: 700,
                         color: THEME.coralText,
                       }}
                     >
-                      read_lines.c · C
+                      read_lines.c
                     </span>
                   </div>
                   <span
                     style={{
                       fontFamily: FONT_MONO,
-                      fontSize: 18,
-                      color: THEME.textDim,
+                      fontSize: 28,
+                      fontWeight: 700,
+                      color: THEME.coralText,
+                      padding: "4px 16px",
+                      borderRadius: 999,
+                      backgroundColor: "rgba(244, 63, 94, 0.18)",
+                      border: `1.5px solid ${THEME.coral}77`,
                     }}
                   >
-                    28 lines just to read a file
+                    28 LINES
                   </span>
                 </div>
 
@@ -484,9 +465,9 @@ export const Scene04AmoebaGap: React.FC = () => {
                 <div
                   style={{
                     position: "relative",
-                    height: 440,
+                    height: 460,
                     overflow: "hidden",
-                    padding: "20px 26px",
+                    padding: "20px 24px",
                   }}
                 >
                   <div style={{ translate: `0px ${cScrollY}px` }}>
@@ -495,17 +476,18 @@ export const Scene04AmoebaGap: React.FC = () => {
                         key={`${i}-${line}`}
                         style={{
                           display: "flex",
-                          gap: 18,
+                          gap: 16,
                           fontFamily: FONT_MONO,
-                          fontSize: 21,
-                          lineHeight: 1.52,
+                          fontSize: 30,
+                          lineHeight: 1.48,
                         }}
                       >
                         <span
                           style={{
-                            width: 30,
+                            width: 40,
                             textAlign: "right",
                             color: "#475569",
+                            fontSize: 28,
                             userSelect: "none",
                             flexShrink: 0,
                           }}
@@ -525,7 +507,7 @@ export const Scene04AmoebaGap: React.FC = () => {
                       left: 0,
                       right: 0,
                       bottom: 0,
-                      height: 70,
+                      height: 80,
                       background:
                         "linear-gradient(180deg, transparent 0%, rgba(11,16,27,0.98) 100%)",
                       pointerEvents: "none",
@@ -544,10 +526,10 @@ export const Scene04AmoebaGap: React.FC = () => {
                     backgroundColor: "rgba(38, 14, 24, 0.54)",
                   }}
                 >
-                  <Wrench size={26} color={THEME.coralText} />
-                  <span style={{ fontSize: 24, fontWeight: 600, color: THEME.text }}>
-                    Fast &amp; powerful ·{" "}
-                    <span style={{ color: THEME.coralText }}>Brutal manual I/O</span>
+                  <Wrench size={30} color={THEME.coralText} />
+                  <span style={{ fontSize: 32, fontWeight: 600, color: THEME.text }}>
+                    Fast ·{" "}
+                    <span style={{ color: THEME.coralText }}>Brutal boilerplate</span>
                   </span>
                 </div>
               </GlassCard>
@@ -559,7 +541,7 @@ export const Scene04AmoebaGap: React.FC = () => {
                 accentColor={THEME.coral}
                 textColor={THEME.text}
                 enterFrame={968}
-                style={{ fontSize: 26, padding: "12px 30px" }}
+                style={{ fontSize: 34, padding: "14px 34px" }}
               >
                 Fast or easy —{" "}
                 <span style={{ color: THEME.coralText }}>never both.</span>

@@ -18,11 +18,11 @@ import {
 } from "../constants";
 
 const RIPPLE_NODES = [
-  { label: "1991 · 21 files", x: 180, color: THEME.amber },
-  { label: "Web", x: 560, color: THEME.cyan },
-  { label: "Data", x: 920, color: THEME.teal },
-  { label: "Science", x: 1300, color: THEME.emerald },
-  { label: "AI", x: 1680, color: THEME.cyan },
+  { label: "1991", x: 220, color: THEME.amber },
+  { label: "Web", x: 590, color: THEME.cyan },
+  { label: "Data", x: 960, color: THEME.teal },
+  { label: "Science", x: 1330, color: THEME.emerald },
+  { label: "AI", x: 1700, color: THEME.cyan },
 ];
 
 export const Scene08PayoffLesson: React.FC = () => {
@@ -98,14 +98,14 @@ export const Scene08PayoffLesson: React.FC = () => {
           style={{ position: "absolute", top: 20, left: 0 }}
         >
           <line
-            x1={180}
+            x1={220}
             y1={84}
-            x2={180 + (1680 - 180) * rippleProgress}
+            x2={220 + (1700 - 220) * rippleProgress}
             y2={84}
             stroke={THEME.cyan}
-            strokeWidth={4}
+            strokeWidth={5}
             strokeLinecap="round"
-            opacity={0.75}
+            opacity={0.78}
           />
           {RIPPLE_NODES.map((node, i) => {
             const appear = spring({
@@ -118,10 +118,10 @@ export const Scene08PayoffLesson: React.FC = () => {
                 <circle
                   cx={node.x}
                   cy={84}
-                  r={18}
+                  r={22}
                   fill={`${node.color}28`}
                 />
-                <circle cx={node.x} cy={84} r={9} fill={node.color} />
+                <circle cx={node.x} cy={84} r={11} fill={node.color} />
               </g>
             );
           })}
@@ -139,11 +139,11 @@ export const Scene08PayoffLesson: React.FC = () => {
               style={{
                 position: "absolute",
                 left: node.x,
-                top: 138,
+                top: 136,
                 translate: "-50% 0px",
                 opacity: appear,
                 fontFamily: i === 0 ? FONT_MONO : FONT_SANS,
-                fontSize: 26,
+                fontSize: 40,
                 fontWeight: 600,
                 color: i === 0 ? THEME.amberText : THEME.text,
                 whiteSpace: "nowrap",
@@ -172,9 +172,9 @@ export const Scene08PayoffLesson: React.FC = () => {
           <div
             style={{
               fontFamily: FONT_MONO,
-              fontSize: 21,
+              fontSize: 30,
               fontWeight: 600,
-              letterSpacing: "0.12em",
+              letterSpacing: "0.1em",
               color: THEME.cyanText,
               textTransform: "uppercase",
             }}
@@ -183,10 +183,10 @@ export const Scene08PayoffLesson: React.FC = () => {
           </div>
           <h1
             style={{
-              margin: "18px 0 0",
-              fontSize: 70,
+              margin: "20px 0 0",
+              fontSize: 86,
               fontWeight: 700,
-              lineHeight: 1.12,
+              lineHeight: 1.08,
               letterSpacing: "-0.025em",
               color: THEME.text,
             }}
@@ -216,16 +216,16 @@ export const Scene08PayoffLesson: React.FC = () => {
             textColor={THEME.amberText}
             enterFrame={486}
             mono
-            style={{ fontSize: 20, padding: "8px 22px" }}
+            style={{ fontSize: 30, padding: "10px 26px" }}
           >
             REMEMBER ABC
           </PillBadge>
           <h2
             style={{
               margin: "24px 0 0",
-              fontSize: 64,
+              fontSize: 84,
               fontWeight: 700,
-              lineHeight: 1.16,
+              lineHeight: 1.1,
               letterSpacing: "-0.025em",
               color: THEME.text,
             }}
@@ -234,11 +234,11 @@ export const Scene08PayoffLesson: React.FC = () => {
           </h2>
           <p
             style={{
-              margin: "18px auto 0",
-              maxWidth: 1080,
-              fontSize: 34,
+              margin: "22px auto 0",
+              maxWidth: 1440,
+              fontSize: 44,
               fontWeight: 500,
-              lineHeight: 1.38,
+              lineHeight: 1.32,
               color: THEME.amberText,
             }}
           >

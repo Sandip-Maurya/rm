@@ -21,15 +21,10 @@ import {
 
 const C_PREVIEW = [
   "#include <stdio.h>",
-  "#include <stdlib.h>",
-  "size_t cap = 128, len = 0;",
   "char *buf = malloc(cap);",
-  "while (fgets(tmp, 128, fp)) {",
-  "  if (len + n + 1 > cap) {",
-  "    buf = realloc(buf, cap *= 2);",
-  "    if (!buf) return -1;",
-  "  }",
-  "  memcpy(buf + len, tmp, n + 1);",
+  "while (fgets(...)) {",
+  "  buf = realloc(buf, ...);",
+  "  memcpy(buf + len, ...);",
   "}",
   "free(buf); fclose(fp);",
 ];
@@ -37,20 +32,20 @@ const C_PREVIEW = [
 const C_MODULES = [
   {
     title: "Amoeba OS",
-    sub: "1990 System Calls",
+    sub: "1990 Syscalls",
     Icon: Cpu,
     color: THEME.cyan,
     textColor: THEME.cyanText,
-    x: 270,
+    x: 265,
     at: 810,
   },
   {
-    title: "File & Net I/O",
+    title: "File & Net",
     sub: "Native C Speed",
     Icon: HardDrive,
     color: THEME.teal,
     textColor: THEME.emeraldText,
-    x: 730,
+    x: 728,
     at: 842,
   },
   {
@@ -59,16 +54,16 @@ const C_MODULES = [
     Icon: Globe,
     color: THEME.emerald,
     textColor: THEME.emeraldText,
-    x: 1190,
+    x: 1192,
     at: 874,
   },
   {
-    title: "NumPy · PyTorch",
-    sub: "Modern Echo (AI)",
+    title: "NumPy · AI",
+    sub: "Modern AI",
     Icon: Sparkles,
     color: THEME.amber,
     textColor: THEME.amberText,
-    x: 1650,
+    x: 1655,
     at: 912,
   },
 ];
@@ -106,7 +101,7 @@ export const Scene06BridgeClarityC: React.FC = () => {
       {beat1Opacity > 0.01 && (
         <AbsoluteFill
           style={{
-            padding: `${SAFE_16X9.top}px ${SAFE_16X9.right}px ${SAFE_16X9.bottom}px ${SAFE_16X9.left}px`,
+            padding: `${SAFE_16X9.top - 12}px 64px ${SAFE_16X9.bottom - 12}px`,
             zIndex: 2,
             opacity: beat1Opacity,
             justifyContent: "space-between",
@@ -114,29 +109,21 @@ export const Scene06BridgeClarityC: React.FC = () => {
         >
           {/* Header */}
           <div style={{ textAlign: "center" }}>
-            <div style={{ display: "flex", justifyContent: "center", gap: 14 }}>
+            <div style={{ display: "flex", justifyContent: "center" }}>
               <PillBadge
                 accentColor={THEME.cyan}
                 textColor={THEME.cyanText}
                 enterFrame={6}
                 mono
-                style={{ fontSize: 19, padding: "7px 18px" }}
+                style={{ fontSize: 30, padding: "10px 26px" }}
               >
                 01 · READABILITY
-              </PillBadge>
-              <PillBadge
-                accentColor={THEME.teal}
-                textColor={THEME.textMuted}
-                enterFrame={98}
-                style={{ fontSize: 19, padding: "7px 18px" }}
-              >
-                3 months later · Sjoerd Mullender &amp; Jack Jansen
               </PillBadge>
             </div>
             <h1
               style={{
                 margin: "18px 0 0",
-                fontSize: 60,
+                fontSize: 78,
                 fontWeight: 700,
                 letterSpacing: "-0.025em",
                 color: THEME.text,
@@ -150,19 +137,23 @@ export const Scene06BridgeClarityC: React.FC = () => {
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "0.9fr 1.15fr",
-              gap: 44,
-              alignItems: "center",
+              gridTemplateColumns: "0.68fr 1.32fr",
+              gap: 36,
+              alignItems: "stretch",
             }}
           >
-            {/* Left: Dimmed C Boilerplate */}
+            {/* Left: Dimmed C Boilerplate Foil + Big Callout Stamp */}
             <GlassCard
               accentColor={THEME.coral}
               enterFrame={290}
               style={{
-                opacity: 0.56,
-                backgroundColor: "rgba(15, 23, 42, 0.72)",
-                padding: "26px 30px",
+                position: "relative",
+                overflow: "hidden",
+                backgroundColor: "rgba(15, 23, 42, 0.80)",
+                padding: "26px 28px",
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "space-between",
               }}
             >
               <div
@@ -171,39 +162,78 @@ export const Scene06BridgeClarityC: React.FC = () => {
                   justifyContent: "space-between",
                   alignItems: "center",
                   marginBottom: 16,
+                  opacity: 0.75,
                 }}
               >
                 <span
                   style={{
                     fontFamily: FONT_MONO,
-                    fontSize: 21,
+                    fontSize: 28,
                     fontWeight: 600,
                     color: THEME.coralText,
                   }}
                 >
                   read_lines.c
                 </span>
-                <span
-                  style={{
-                    fontFamily: FONT_MONO,
-                    fontSize: 17,
-                    color: THEME.textDim,
-                  }}
-                >
-                  28 lines · manual memory
-                </span>
               </div>
               <pre
                 style={{
                   margin: 0,
                   fontFamily: FONT_MONO,
-                  fontSize: 19,
-                  lineHeight: 1.56,
+                  fontSize: 28,
+                  lineHeight: 1.62,
                   color: "#94A3B8",
+                  opacity: 0.35,
+                  whiteSpace: "pre",
+                  overflow: "hidden",
                 }}
               >
                 {C_PREVIEW.join("\n")}
               </pre>
+
+              {/* Centered dark-coral stamp */}
+              <div
+                style={{
+                  position: "absolute",
+                  inset: 0,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  pointerEvents: "none",
+                }}
+              >
+                <div
+                  style={{
+                    padding: "22px 32px",
+                    borderRadius: 18,
+                    backgroundColor: "rgba(38, 14, 24, 0.94)",
+                    border: `2px solid ${THEME.coral}`,
+                    boxShadow: "0 20px 44px rgba(0,0,0,0.6)",
+                    textAlign: "center",
+                  }}
+                >
+                  <div
+                    style={{
+                      fontSize: 40,
+                      fontWeight: 700,
+                      color: THEME.coralText,
+                      letterSpacing: "-0.015em",
+                    }}
+                  >
+                    28 LINES OF C
+                  </div>
+                  <div
+                    style={{
+                      marginTop: 6,
+                      fontSize: 28,
+                      fontWeight: 600,
+                      color: THEME.textMuted,
+                    }}
+                  >
+                    Manual memory
+                  </div>
+                </div>
+              </div>
             </GlassCard>
 
             {/* Right: Crisp 3-Line Python Highlight */}
@@ -211,10 +241,13 @@ export const Scene06BridgeClarityC: React.FC = () => {
               accentColor={THEME.cyan}
               enterFrame={348}
               style={{
-                padding: "36px 42px",
+                padding: "36px 44px",
                 backgroundColor: "rgba(11, 22, 38, 0.96)",
                 border: `2px solid ${THEME.cyan}99`,
                 boxShadow: "0 28px 64px rgba(56, 189, 248, 0.14)",
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "space-between",
               }}
             >
               <div
@@ -222,13 +255,13 @@ export const Scene06BridgeClarityC: React.FC = () => {
                   display: "flex",
                   justifyContent: "space-between",
                   alignItems: "center",
-                  marginBottom: 24,
+                  marginBottom: 22,
                 }}
               >
                 <span
                   style={{
                     fontFamily: FONT_MONO,
-                    fontSize: 24,
+                    fontSize: 32,
                     fontWeight: 700,
                     color: THEME.cyanText,
                   }}
@@ -238,16 +271,16 @@ export const Scene06BridgeClarityC: React.FC = () => {
                 <span
                   style={{
                     fontFamily: FONT_MONO,
-                    fontSize: 18,
+                    fontSize: 28,
                     fontWeight: 600,
                     color: THEME.emeraldText,
-                    padding: "5px 14px",
+                    padding: "6px 20px",
                     borderRadius: 999,
                     backgroundColor: "rgba(16, 185, 129, 0.14)",
-                    border: `1px solid ${THEME.emerald}66`,
+                    border: `1.5px solid ${THEME.emerald}66`,
                   }}
                 >
-                  3 lines · plain text
+                  3 LINES
                 </span>
               </div>
 
@@ -255,9 +288,9 @@ export const Scene06BridgeClarityC: React.FC = () => {
                 style={{
                   margin: 0,
                   fontFamily: FONT_MONO,
-                  fontSize: 33,
+                  fontSize: 46,
                   fontWeight: 600,
-                  lineHeight: 1.72,
+                  lineHeight: 1.62,
                   color: THEME.text,
                 }}
               >
@@ -272,14 +305,15 @@ export const Scene06BridgeClarityC: React.FC = () => {
 
               <div
                 style={{
-                  marginTop: 26,
-                  paddingTop: 18,
+                  marginTop: 28,
+                  paddingTop: 20,
                   borderTop: "1px solid rgba(148,163,184,0.18)",
-                  fontSize: 23,
+                  fontSize: 32,
+                  fontWeight: 500,
                   color: THEME.textMuted,
                 }}
               >
-                Clean indentation · Any editor ·{" "}
+                Clean syntax · Any editor ·{" "}
                 <span style={{ color: THEME.emeraldText, fontWeight: 600 }}>
                   Zero cage.
                 </span>
@@ -293,8 +327,8 @@ export const Scene06BridgeClarityC: React.FC = () => {
               style={{
                 display: "inline-flex",
                 alignItems: "center",
-                gap: 20,
-                padding: "12px 32px 12px 14px",
+                gap: 22,
+                padding: "12px 36px 12px 14px",
                 borderRadius: 999,
                 backgroundColor: "rgba(15, 23, 42, 0.94)",
                 border: `1.5px solid ${THEME.cyan}66`,
@@ -303,11 +337,11 @@ export const Scene06BridgeClarityC: React.FC = () => {
             >
               <div
                 style={{
-                  width: 62,
-                  height: 62,
+                  width: 74,
+                  height: 74,
                   borderRadius: 999,
                   overflow: "hidden",
-                  border: `2px solid ${THEME.cyan}`,
+                  border: `2.5px solid ${THEME.cyan}`,
                   flexShrink: 0,
                 }}
               >
@@ -321,13 +355,13 @@ export const Scene06BridgeClarityC: React.FC = () => {
                   }}
                 />
               </div>
-              <span style={{ fontSize: 27, fontWeight: 600, color: THEME.text }}>
+              <span style={{ fontSize: 36, fontWeight: 600, color: THEME.text }}>
                 “Code is read much more often than it is written.”{" "}
                 <span
                   style={{
                     color: THEME.cyanText,
                     fontFamily: FONT_MONO,
-                    fontSize: 20,
+                    fontSize: 28,
                   }}
                 >
                   · PEP 8
@@ -345,7 +379,7 @@ export const Scene06BridgeClarityC: React.FC = () => {
           <div
             style={{
               position: "absolute",
-              top: SAFE_16X9.top,
+              top: SAFE_16X9.top - 10,
               left: SAFE_16X9.left,
               right: SAFE_16X9.right,
               textAlign: "center",
@@ -357,13 +391,14 @@ export const Scene06BridgeClarityC: React.FC = () => {
               textColor={THEME.amberText}
               enterFrame={772}
               mono
+              style={{ fontSize: 30 }}
             >
               02 · #1 BREAKTHROUGH
             </PillBadge>
             <h1
               style={{
                 margin: "18px 0 0",
-                fontSize: 62,
+                fontSize: 80,
                 fontWeight: 700,
                 letterSpacing: "-0.025em",
                 color: THEME.text,
@@ -377,9 +412,9 @@ export const Scene06BridgeClarityC: React.FC = () => {
           <div
             style={{
               position: "absolute",
-              top: 295,
-              left: 240,
-              right: 240,
+              top: 268,
+              left: 140,
+              right: 140,
               zIndex: 2,
             }}
           >
@@ -387,7 +422,7 @@ export const Scene06BridgeClarityC: React.FC = () => {
               accentColor={THEME.cyan}
               enterFrame={784}
               style={{
-                padding: "32px 48px",
+                padding: "28px 40px",
                 textAlign: "center",
                 backgroundColor: "rgba(11, 24, 42, 0.95)",
                 border: `2px solid ${THEME.cyan}88`,
@@ -396,9 +431,9 @@ export const Scene06BridgeClarityC: React.FC = () => {
               <div
                 style={{
                   fontFamily: FONT_MONO,
-                  fontSize: 20,
+                  fontSize: 28,
                   fontWeight: 600,
-                  letterSpacing: "0.1em",
+                  letterSpacing: "0.08em",
                   color: THEME.cyanText,
                   textTransform: "uppercase",
                 }}
@@ -408,7 +443,7 @@ export const Scene06BridgeClarityC: React.FC = () => {
               <div
                 style={{
                   marginTop: 8,
-                  fontSize: 40,
+                  fontSize: 52,
                   fontWeight: 700,
                   color: THEME.text,
                   letterSpacing: "-0.02em",
@@ -440,17 +475,17 @@ export const Scene06BridgeClarityC: React.FC = () => {
                 <g key={mod.title} opacity={lineOp}>
                   <line
                     x1={mod.x}
-                    y1={452}
+                    y1={426}
                     x2={mod.x}
-                    y2={610}
+                    y2={576}
                     stroke={mod.color}
-                    strokeWidth={3.5}
+                    strokeWidth={4}
                     strokeDasharray="10 10"
                     strokeDashoffset={dashOffset}
                     strokeLinecap="round"
                   />
-                  <circle cx={mod.x} cy={452} r={6} fill={mod.color} />
-                  <circle cx={mod.x} cy={610} r={8} fill={mod.color} />
+                  <circle cx={mod.x} cy={426} r={7} fill={mod.color} />
+                  <circle cx={mod.x} cy={576} r={9} fill={mod.color} />
                 </g>
               );
             })}
@@ -464,9 +499,9 @@ export const Scene06BridgeClarityC: React.FC = () => {
                 key={mod.title}
                 style={{
                   position: "absolute",
-                  top: 616,
-                  left: mod.x - 195,
-                  width: 390,
+                  top: 582,
+                  left: mod.x - 212,
+                  width: 424,
                   zIndex: 2,
                 }}
               >
@@ -474,12 +509,12 @@ export const Scene06BridgeClarityC: React.FC = () => {
                   accentColor={mod.color}
                   enterFrame={mod.at}
                   style={{
-                    padding: "28px 26px",
+                    padding: "30px 24px",
                     textAlign: "center",
                     display: "flex",
                     flexDirection: "column",
                     alignItems: "center",
-                    gap: 12,
+                    gap: 14,
                     backgroundColor:
                       mod.color === THEME.amber
                         ? "rgba(38, 28, 10, 0.90)"
@@ -488,9 +523,9 @@ export const Scene06BridgeClarityC: React.FC = () => {
                 >
                   <div
                     style={{
-                      width: 60,
-                      height: 60,
-                      borderRadius: 16,
+                      width: 68,
+                      height: 68,
+                      borderRadius: 18,
                       backgroundColor: `${mod.color}22`,
                       border: `1.5px solid ${mod.color}66`,
                       display: "flex",
@@ -498,14 +533,15 @@ export const Scene06BridgeClarityC: React.FC = () => {
                       justifyContent: "center",
                     }}
                   >
-                    <Icon size={30} color={mod.textColor} strokeWidth={2} />
+                    <Icon size={36} color={mod.textColor} strokeWidth={2.1} />
                   </div>
                   <div
                     style={{
-                      fontSize: 30,
+                      fontSize: 38,
                       fontWeight: 700,
                       color: THEME.text,
                       letterSpacing: "-0.015em",
+                      whiteSpace: "nowrap",
                     }}
                   >
                     {mod.title}
@@ -513,9 +549,10 @@ export const Scene06BridgeClarityC: React.FC = () => {
                   <div
                     style={{
                       fontFamily: FONT_MONO,
-                      fontSize: 20,
+                      fontSize: 28,
                       fontWeight: 600,
                       color: mod.textColor,
+                      whiteSpace: "nowrap",
                     }}
                   >
                     {mod.sub}
@@ -541,9 +578,9 @@ export const Scene06BridgeClarityC: React.FC = () => {
               accentColor={THEME.emerald}
               textColor={THEME.emeraldText}
               enterFrame={965}
-              style={{ fontSize: 26, padding: "14px 32px" }}
+              style={{ fontSize: 34, padding: "16px 36px" }}
             >
-              Human clarity on top · Native C speed plugged in underneath
+              Human clarity on top · Native C underneath
             </PillBadge>
           </div>
         </AbsoluteFill>

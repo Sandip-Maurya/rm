@@ -22,9 +22,9 @@ import {
 } from "../constants";
 
 const FLAWS = [
-  { Icon: Lock, title: "Locked Editor", sub: "No plain-text freedom", at: 162 },
-  { Icon: XCircle, title: "No OS / File Access", sub: "Closed sandbox", at: 248 },
-  { Icon: PlugZap, title: "Zero Extensions", sub: "Impossible to grow", at: 342 },
+  { Icon: Lock, title: "Locked Editor", at: 162 },
+  { Icon: XCircle, title: "No OS Access", at: 248 },
+  { Icon: PlugZap, title: "Zero Extensions", at: 342 },
 ];
 
 export const Scene03WalledGarden: React.FC = () => {
@@ -78,7 +78,7 @@ export const Scene03WalledGarden: React.FC = () => {
           <div
             style={{
               fontFamily: FONT_MONO,
-              fontSize: 20,
+              fontSize: 30,
               fontWeight: 600,
               letterSpacing: "0.12em",
               color: THEME.coralText,
@@ -90,7 +90,7 @@ export const Scene03WalledGarden: React.FC = () => {
           <h1
             style={{
               margin: "14px 0 0",
-              fontSize: 64,
+              fontSize: 82,
               fontWeight: 700,
               letterSpacing: "-0.025em",
               color: THEME.text,
@@ -106,9 +106,9 @@ export const Scene03WalledGarden: React.FC = () => {
         <div
           style={{
             position: "absolute",
-            top: SAFE_16X9.top - 6,
-            left: SAFE_16X9.left + 90,
-            right: SAFE_16X9.right + 90,
+            top: SAFE_16X9.top - 10,
+            left: SAFE_16X9.left + 30,
+            right: SAFE_16X9.right + 30,
             zIndex: 2,
             opacity: qOpacity,
           }}
@@ -116,20 +116,20 @@ export const Scene03WalledGarden: React.FC = () => {
           <div
             style={{
               backgroundColor: "rgba(18, 20, 23, 0.92)",
-              border: "1px solid rgba(253, 224, 71, 0.36)",
-              borderRadius: 20,
-              padding: "20px 36px",
+              border: "1.5px solid rgba(253, 224, 71, 0.42)",
+              borderRadius: 22,
+              padding: "22px 38px",
               display: "flex",
               alignItems: "center",
-              gap: 30,
+              gap: 32,
               boxShadow: "0 24px 50px rgba(0,0,0,0.52)",
             }}
           >
             {/* Circular Real Portrait of Guido */}
             <div
               style={{
-                width: 118,
-                height: 118,
+                width: 132,
+                height: 132,
                 borderRadius: 999,
                 overflow: "hidden",
                 flexShrink: 0,
@@ -154,11 +154,11 @@ export const Scene03WalledGarden: React.FC = () => {
               <p
                 style={{
                   margin: 0,
-                  fontSize: 36,
+                  fontSize: 46,
                   fontWeight: 600,
-                  lineHeight: 1.32,
+                  lineHeight: 1.28,
                   color: THEME.text,
-                  letterSpacing: "-0.01em",
+                  letterSpacing: "-0.015em",
                 }}
               >
                 “There was a language design team, and{" "}
@@ -169,14 +169,14 @@ export const Scene03WalledGarden: React.FC = () => {
               </p>
               <div
                 style={{
-                  marginTop: 10,
+                  marginTop: 12,
                   fontFamily: FONT_MONO,
-                  fontSize: 19,
+                  fontSize: 28,
                   color: THEME.amberText,
-                  letterSpacing: "0.04em",
+                  letterSpacing: "0.02em",
                 }}
               >
-                — Guido van Rossum · Artima Interview (2003)
+                — Guido van Rossum (2003)
               </div>
             </div>
           </div>
@@ -199,10 +199,10 @@ export const Scene03WalledGarden: React.FC = () => {
           <h2
             style={{
               margin: 0,
-              fontSize: 56,
+              fontSize: 74,
               fontWeight: 700,
               color: THEME.textMuted,
-              letterSpacing: "-0.02em",
+              letterSpacing: "-0.025em",
             }}
           >
             After 4 years, ABC quietly faded out.
@@ -233,32 +233,23 @@ export const Scene03WalledGarden: React.FC = () => {
               style={{
                 display: "flex",
                 alignItems: "center",
-                gap: 18,
-                padding: "20px 26px",
-                backgroundColor: "rgba(38, 14, 24, 0.88)",
+                justifyContent: "center",
+                gap: 20,
+                padding: "24px 28px",
+                backgroundColor: "rgba(38, 14, 24, 0.90)",
               }}
             >
-              <Icon size={36} color={THEME.coralText} strokeWidth={2.1} />
-              <div>
-                <div
-                  style={{
-                    fontSize: 28,
-                    fontWeight: 600,
-                    color: THEME.text,
-                    letterSpacing: "-0.01em",
-                  }}
-                >
-                  {flaw.title}
-                </div>
-                <div
-                  style={{
-                    marginTop: 2,
-                    fontSize: 21,
-                    color: THEME.coralText,
-                  }}
-                >
-                  {flaw.sub}
-                </div>
+              <Icon size={42} color={THEME.coralText} strokeWidth={2.2} />
+              <div
+                style={{
+                  fontSize: 38,
+                  fontWeight: 600,
+                  color: THEME.text,
+                  letterSpacing: "-0.01em",
+                  whiteSpace: "nowrap",
+                }}
+              >
+                {flaw.title}
               </div>
             </GlassCard>
           );

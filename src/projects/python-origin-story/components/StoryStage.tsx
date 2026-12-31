@@ -197,7 +197,7 @@ export const EditorialCutout: React.FC<EditorialCutoutProps> = ({
     <div
       style={{
         width,
-        padding: "14px 14px 18px",
+        padding: "14px 14px 20px",
         backgroundColor: "#EFEADF",
         borderRadius: 6,
         boxShadow: "0 28px 64px rgba(0, 0, 0, 0.58), 0 4px 16px rgba(0, 0, 0, 0.35)",
@@ -247,12 +247,12 @@ export const EditorialCutout: React.FC<EditorialCutoutProps> = ({
       {caption && (
         <div
           style={{
-            marginTop: 12,
+            marginTop: 14,
             fontFamily: FONT_MONO,
-            fontSize: 18,
+            fontSize: 28,
             fontWeight: 600,
             color: "#1E293B",
-            letterSpacing: "0.02em",
+            letterSpacing: "0.01em",
             textAlign: "center",
           }}
         >
@@ -448,16 +448,16 @@ export const PillBadge: React.FC<PillBadgeProps> = ({
       style={{
         display: "inline-flex",
         alignItems: "center",
-        gap: 10,
-        padding: "10px 22px",
+        gap: 12,
+        padding: "12px 26px",
         borderRadius: 999,
         backgroundColor: "rgba(15, 23, 42, 0.90)",
         border: `1.5px solid ${accentColor}66`,
         color: textColor,
         fontFamily: mono ? FONT_MONO : FONT_SANS,
-        fontSize: 22,
+        fontSize: 28,
         fontWeight: 600,
-        letterSpacing: mono ? "0.06em" : "0.01em",
+        letterSpacing: mono ? "0.05em" : "0.01em",
         boxShadow: "0 10px 28px rgba(0,0,0,0.38)",
         opacity,
         translate: `0px ${ty}px`,

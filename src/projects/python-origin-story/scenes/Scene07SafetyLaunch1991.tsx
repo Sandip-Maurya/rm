@@ -29,7 +29,7 @@ const SAFETY_PILLARS = [
     Icon: Database,
     title: "Built-In Types",
     mono: "list · dict · str",
-    desc: "Clean everyday structures out of the box.",
+    desc: "Clean everyday structures.",
     color: THEME.cyan,
     textColor: THEME.cyanText,
     at: 70,
@@ -38,7 +38,7 @@ const SAFETY_PILLARS = [
     Icon: Boxes,
     title: "Modules",
     mono: "import ...",
-    desc: "Organize code beyond fragile one-off scripts.",
+    desc: "Reusable modular code.",
     color: THEME.teal,
     textColor: THEME.emeraldText,
     at: 138,
@@ -47,7 +47,7 @@ const SAFETY_PILLARS = [
     Icon: ShieldCheck,
     title: "Safe Errors",
     mono: "try / except",
-    desc: "No silent shell-pipeline collapses.",
+    desc: "No silent crashes.",
     color: THEME.emerald,
     textColor: THEME.emeraldText,
     at: 204,
@@ -94,7 +94,7 @@ export const Scene07SafetyLaunch1991: React.FC = () => {
           />
           <AbsoluteFill
             style={{
-              padding: `${SAFE_16X9.top}px ${SAFE_16X9.right}px ${SAFE_16X9.bottom}px ${SAFE_16X9.left}px`,
+              padding: `${SAFE_16X9.top}px 64px ${SAFE_16X9.bottom}px`,
               justifyContent: "center",
               alignItems: "center",
               zIndex: 2,
@@ -106,13 +106,14 @@ export const Scene07SafetyLaunch1991: React.FC = () => {
                 textColor={THEME.emeraldText}
                 enterFrame={6}
                 mono
+                style={{ fontSize: 30 }}
               >
                 03 · DAY-ONE SAFETY
               </PillBadge>
               <h1
                 style={{
                   margin: "22px 0 0",
-                  fontSize: 64,
+                  fontSize: 82,
                   fontWeight: 700,
                   letterSpacing: "-0.025em",
                   color: THEME.text,
@@ -127,7 +128,7 @@ export const Scene07SafetyLaunch1991: React.FC = () => {
                 width: "100%",
                 display: "grid",
                 gridTemplateColumns: "repeat(3, 1fr)",
-                gap: 36,
+                gap: 32,
               }}
             >
               {SAFETY_PILLARS.map((item) => {
@@ -141,13 +142,13 @@ export const Scene07SafetyLaunch1991: React.FC = () => {
                       padding: "36px 32px",
                       display: "flex",
                       flexDirection: "column",
-                      gap: 16,
+                      gap: 18,
                     }}
                   >
                     <div
                       style={{
-                        width: 68,
-                        height: 68,
+                        width: 74,
+                        height: 74,
                         borderRadius: 18,
                         backgroundColor: `${item.color}1E`,
                         border: `1.5px solid ${item.color}66`,
@@ -156,11 +157,11 @@ export const Scene07SafetyLaunch1991: React.FC = () => {
                         justifyContent: "center",
                       }}
                     >
-                      <Icon size={36} color={item.textColor} strokeWidth={2} />
+                      <Icon size={40} color={item.textColor} strokeWidth={2.1} />
                     </div>
                     <div
                       style={{
-                        fontSize: 34,
+                        fontSize: 44,
                         fontWeight: 700,
                         color: THEME.text,
                         letterSpacing: "-0.015em",
@@ -171,7 +172,7 @@ export const Scene07SafetyLaunch1991: React.FC = () => {
                     <div
                       style={{
                         fontFamily: FONT_MONO,
-                        fontSize: 23,
+                        fontSize: 32,
                         fontWeight: 600,
                         color: item.textColor,
                       }}
@@ -181,9 +182,9 @@ export const Scene07SafetyLaunch1991: React.FC = () => {
                     <p
                       style={{
                         margin: 0,
-                        fontSize: 23,
+                        fontSize: 30,
                         color: THEME.textMuted,
-                        lineHeight: 1.4,
+                        lineHeight: 1.32,
                       }}
                     >
                       {item.desc}
@@ -212,16 +213,16 @@ export const Scene07SafetyLaunch1991: React.FC = () => {
           <div
             style={{
               position: "absolute",
-              bottom: SAFE_16X9.bottom + 24,
-              right: SAFE_16X9.right - 20,
+              bottom: SAFE_16X9.bottom + 18,
+              right: SAFE_16X9.right - 24,
               zIndex: 3,
             }}
           >
             <EditorialCutout
               src={guidoPycon2024}
-              caption="Guido van Rossum · Creator"
-              width={320}
-              height={350}
+              caption="Guido van Rossum"
+              width={380}
+              height={370}
               rotateDeg={3.2}
               enterFrame={438}
               objectPosition="50% 18%"
@@ -236,17 +237,17 @@ export const Scene07SafetyLaunch1991: React.FC = () => {
               padding: `${SAFE_16X9.top}px ${SAFE_16X9.right}px ${SAFE_16X9.bottom}px ${SAFE_16X9.left}px`,
               justifyContent: "center",
               zIndex: 3,
-              maxWidth: 940,
+              maxWidth: 1120,
             }}
           >
             <div style={{ position: "relative", width: "fit-content" }}>
               <span
                 style={{
                   fontFamily: FONT_MONO,
-                  fontSize: 26,
+                  fontSize: 36,
                   fontWeight: 700,
                   color: THEME.amberText,
-                  letterSpacing: "0.08em",
+                  letterSpacing: "0.06em",
                   padding: "6px 14px",
                   display: "inline-block",
                 }}
@@ -254,22 +255,22 @@ export const Scene07SafetyLaunch1991: React.FC = () => {
                 FEB 20, 1991
               </span>
               <HandCircle
-                width={296}
-                height={80}
+                width={364}
+                height={96}
                 startFrame={446}
                 duration={22}
                 color={THEME.coral}
-                strokeWidth={4}
-                style={{ top: -14, left: -24 }}
+                strokeWidth={4.5}
+                style={{ top: -18, left: -28 }}
               />
             </div>
 
             <h2
               style={{
-                margin: "30px 0 0",
-                fontSize: 66,
+                margin: "34px 0 0",
+                fontSize: 84,
                 fontWeight: 700,
-                lineHeight: 1.12,
+                lineHeight: 1.1,
                 letterSpacing: "-0.025em",
                 color: THEME.text,
               }}
@@ -280,22 +281,22 @@ export const Scene07SafetyLaunch1991: React.FC = () => {
               <br />
               posted to{" "}
               <HighlighterBar startFrame={566} duration={24}>
-                <span style={{ fontFamily: FONT_MONO, fontSize: 56 }}>
+                <span style={{ fontFamily: FONT_MONO, fontSize: 72 }}>
                   alt.sources
                 </span>
               </HighlighterBar>
             </h2>
 
             {/* 01/21 shar archive counter */}
-            <div style={{ marginTop: 40, display: "flex", alignItems: "center", gap: 24 }}>
+            <div style={{ marginTop: 42, display: "flex", alignItems: "center", gap: 28 }}>
               <div
                 style={{
-                  padding: "18px 30px",
-                  borderRadius: 16,
+                  padding: "18px 34px",
+                  borderRadius: 18,
                   backgroundColor: "rgba(15, 23, 42, 0.92)",
-                  border: `1.5px solid ${THEME.amber}66`,
+                  border: `2px solid ${THEME.amber}77`,
                   fontFamily: FONT_MONO,
-                  fontSize: 46,
+                  fontSize: 60,
                   fontWeight: 700,
                   color: THEME.amberText,
                   letterSpacing: "0.04em",
@@ -304,24 +305,19 @@ export const Scene07SafetyLaunch1991: React.FC = () => {
               >
                 {String(archiveCount).padStart(2, "0")} / 21
               </div>
-              <div>
-                <div style={{ fontSize: 28, fontWeight: 600, color: THEME.text }}>
-                  shar archive parts
-                </div>
-                <div style={{ fontSize: 22, color: THEME.textDim, marginTop: 2 }}>
-                  Usenet public release
-                </div>
+              <div style={{ fontSize: 38, fontWeight: 600, color: THEME.text }}>
+                shar archive parts
               </div>
             </div>
 
             {/* Quiet close */}
             <p
               style={{
-                margin: "46px 0 0",
-                fontSize: 32,
+                margin: "48px 0 0",
+                fontSize: 42,
                 fontWeight: 500,
                 color: THEME.textMuted,
-                lineHeight: 1.35,
+                lineHeight: 1.32,
                 opacity: closingOpacity,
               }}
             >
