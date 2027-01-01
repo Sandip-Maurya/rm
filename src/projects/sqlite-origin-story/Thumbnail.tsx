@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { AbsoluteFill, Img } from "remotion";
 import quietDesk from "./content/assets/a04-2000-quiet-desk.jpg";
 import dataConstellation from "./content/assets/a01a-data-constellation.jpg";
-import richardPortrait from "./content/assets/richard-hipp-2009-real.jpg";
+import richardCloseup from "./content/assets/richard-hipp-2009-closeup.jpg";
 import { SqliteBrandMark } from "./components/SqliteBrandMark";
 import { FONT_MONO, FONT_SANS, THEME } from "./constants";
 
@@ -33,37 +33,35 @@ const LostPaycheckThumbnail: React.FC = () => {
         }}
       />
 
-      {/* Right portrait of D. Richard Hipp blended seamlessly */}
+      {/* Right close-up portrait of D. Richard Hipp blended seamlessly */}
       <div
         style={{
           position: "absolute",
           top: 0,
           bottom: 0,
-          left: 560,
-          right: 0,
+          left: 540,
+          right: -40,
           overflow: "hidden",
           WebkitMaskImage:
-            "linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.45) 22%, black 48%, black 100%)",
+            "linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.45) 18%, black 38%, black 100%)",
           maskImage:
-            "linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.45) 22%, black 48%, black 100%)",
+            "linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.45) 18%, black 38%, black 100%)",
         }}
       >
         <Img
-          src={richardPortrait}
+          src={richardCloseup}
           style={{
             width: "100%",
             height: "100%",
             objectFit: "cover",
-            objectPosition: "42% 18%",
-            scale: "1.75",
-            transformOrigin: "42% 20%",
-            filter: "contrast(1.08) saturate(0.92) brightness(0.90)",
+            objectPosition: "50% 18%",
+            filter: "contrast(1.06) saturate(0.95) brightness(0.94)",
           }}
         />
         <AbsoluteFill
           style={{
             background:
-              "linear-gradient(180deg, rgba(9, 13, 22, 0.30) 0%, transparent 24%, transparent 72%, rgba(9, 13, 22, 0.78) 100%)",
+              "linear-gradient(180deg, rgba(9, 13, 22, 0.24) 0%, transparent 20%, transparent 74%, rgba(9, 13, 22, 0.72) 100%)",
           }}
         />
       </div>
