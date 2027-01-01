@@ -1,6 +1,22 @@
 import React from "react";
 import { Composition, Folder, Still } from "remotion";
 import {
+  SqliteOriginStory,
+  SqliteOriginPart01Hook,
+  SqliteOriginPart02WarshipBlame,
+  SqliteOriginPart03SimpleIdea,
+  SqliteOriginPart04ShutdownRejection,
+  SqliteOriginPart05Blessing,
+  SqliteOriginPart06QuietRipple,
+  SqliteOriginPart07YearNobodySaw,
+  SqliteOriginPart08NoRegrets2050,
+  VIDEO_WIDTH as SQLITE_WIDTH,
+  VIDEO_HEIGHT as SQLITE_HEIGHT,
+  FPS as SQLITE_FPS,
+  SCENE_DURATIONS as SQLITE_SCENES,
+  TOTAL_DURATION_IN_FRAMES as SQLITE_FRAMES,
+} from "../projects/sqlite-origin-story";
+import {
   PythonOriginStory,
   Thumbnail as PythonOriginThumbnail,
   PythonOriginPart01Hook,
@@ -208,6 +224,94 @@ import {
 export const ProjectsRoot: React.FC = () => {
   return (
     <Folder name="Projects">
+      <Folder name="Sqlite-Origin-Story">
+        <Folder name="Full-16x9">
+          <Composition
+            id="SqliteOriginStory-Full"
+            component={SqliteOriginStory}
+            defaultProps={{
+              enableAudio: true,
+            }}
+            durationInFrames={SQLITE_FRAMES}
+            fps={SQLITE_FPS}
+            width={SQLITE_WIDTH}
+            height={SQLITE_HEIGHT}
+          />
+          <Composition
+            id="SqliteOriginStory-01-Hook"
+            component={SqliteOriginPart01Hook}
+            defaultProps={{ enableAudio: true }}
+            durationInFrames={SQLITE_SCENES.hook}
+            fps={SQLITE_FPS}
+            width={SQLITE_WIDTH}
+            height={SQLITE_HEIGHT}
+          />
+          <Composition
+            id="SqliteOriginStory-02-WarshipBlame"
+            component={SqliteOriginPart02WarshipBlame}
+            defaultProps={{ enableAudio: true }}
+            durationInFrames={SQLITE_SCENES.warshipBlame}
+            fps={SQLITE_FPS}
+            width={SQLITE_WIDTH}
+            height={SQLITE_HEIGHT}
+          />
+          <Composition
+            id="SqliteOriginStory-03-SimpleIdea"
+            component={SqliteOriginPart03SimpleIdea}
+            defaultProps={{ enableAudio: true }}
+            durationInFrames={SQLITE_SCENES.simpleIdea}
+            fps={SQLITE_FPS}
+            width={SQLITE_WIDTH}
+            height={SQLITE_HEIGHT}
+          />
+          <Composition
+            id="SqliteOriginStory-04-ShutdownRejection"
+            component={SqliteOriginPart04ShutdownRejection}
+            defaultProps={{ enableAudio: true }}
+            durationInFrames={SQLITE_SCENES.shutdownRejection}
+            fps={SQLITE_FPS}
+            width={SQLITE_WIDTH}
+            height={SQLITE_HEIGHT}
+          />
+          <Composition
+            id="SqliteOriginStory-05-Blessing"
+            component={SqliteOriginPart05Blessing}
+            defaultProps={{ enableAudio: true }}
+            durationInFrames={SQLITE_SCENES.blessing}
+            fps={SQLITE_FPS}
+            width={SQLITE_WIDTH}
+            height={SQLITE_HEIGHT}
+          />
+          <Composition
+            id="SqliteOriginStory-06-QuietRipple"
+            component={SqliteOriginPart06QuietRipple}
+            defaultProps={{ enableAudio: true }}
+            durationInFrames={SQLITE_SCENES.quietRipple}
+            fps={SQLITE_FPS}
+            width={SQLITE_WIDTH}
+            height={SQLITE_HEIGHT}
+          />
+          <Composition
+            id="SqliteOriginStory-07-YearNobodySaw"
+            component={SqliteOriginPart07YearNobodySaw}
+            defaultProps={{ enableAudio: true }}
+            durationInFrames={SQLITE_SCENES.yearNobodySaw}
+            fps={SQLITE_FPS}
+            width={SQLITE_WIDTH}
+            height={SQLITE_HEIGHT}
+          />
+          <Composition
+            id="SqliteOriginStory-08-NoRegrets2050"
+            component={SqliteOriginPart08NoRegrets2050}
+            defaultProps={{ enableAudio: true }}
+            durationInFrames={SQLITE_SCENES.noRegrets2050}
+            fps={SQLITE_FPS}
+            width={SQLITE_WIDTH}
+            height={SQLITE_HEIGHT}
+          />
+        </Folder>
+      </Folder>
+
       <Folder name="Python-Origin-Story">
         <Folder name="Full-16x9">
           <Composition
