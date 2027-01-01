@@ -1,0 +1,586 @@
+{
+  "schemaVersion": 1,
+  "projectId": "sqlite-origin-story",
+  "updatedAt": "2027-01-01T11:38:00.000Z",
+  "gates": {
+    "part1Brief": "approved",
+    "part2Storyboard": "approved",
+    "part3Assets": "draft",
+    "stage2Voiceover": "approved"
+  },
+  "brief": {
+    "title": "SQLite Origin Story",
+    "subtitle": "He Lost His Paycheck in 2000 — Then Built the Database Inside 1 Trillion Devices",
+    "format": "16:9",
+    "fps": 30,
+    "targetDurationRange": "3:50 – 4:15",
+    "workingTitles": [
+      "He Lost His Paycheck. Then He Built the Database Inside Every Phone.",
+      "Nobody Wanted His Database. Today It Runs Inside 1 Trillion Devices.",
+      "Why One Engineer Gave Away a Billion-Dollar Tool With a Blessing"
+    ],
+    "premise": "Over one trillion SQLite databases silently power our phones, browsers, cars, and airplanes. Yet in 2000, SQLite began because one engineer got blamed for a broken warship database server, lost his paycheck during a contract freeze, built a simple single-file engine his own client refused to use—and gave it to the world with a blessing.",
+    "emotionalThesis": "You do not need permission from experts, venture capital, or a big team to build something that lasts. Sometimes, the quiet work you do when nobody is paying you—and the care you put into details nobody sees—becomes the ground the whole world stands on.",
+    "relatableLink": "Every viewer knows the sting of being blamed for someone else's mistake, the fear of sudden lost income, the quiet hurt of poured-out effort getting rejected, and the exhaustion of doing unglamorous work nobody applauds.",
+    "angleBlend": "Emotional Human Story first (simple words, short breathing sentences) + anchored key milestone years (2000, 2001, 2005, 2007–2009, 2010→2050). Real hero photos give D. Richard Hipp full credit; clay mascot represents only the viewer and universal human feelings.",
+    "mascotSpec": "Pure minimalist matte-beige hand-sculpted polymer clay figurine (matching public/mascot/clay-mascot-seed.jpg) reserved STRICTLY for audience representation and universal human feelings (S01 holding your phone, S02 universal blame sting, S08 peaceful closing mirror). Never used as a stand-in for D. Richard Hipp—who is credited authentically with his real hero portrait (R01) and cinematic atmospheric scenes (A03–A07).",
+    "styleGuide": {
+      "A": "Emotional Dark-Studio 3D Objects & 2.5D Diagrams (#0F172A canvas, warm volumetric cyan #38BDF8 & amber #F59E0B rim lighting, dark glass UI cards) — used for high-emotion technical contrasts & global ripple.",
+      "B": "Pure Minimalist Clay Mascot (#131722 warm charcoal studio, amber #F59E0B & teal #2DD4BF rim lighting) — reserved exclusively for viewer/audience emotional connection (S01, S02 opening beat, S08 closing beat).",
+      "C": "Authentic Hero Photography & Warm Editorial Collage (#121417 textured charcoal surface, real photos of D. Richard Hipp, USS Oscar Austin, and Airbus A350, vintage cream archival paper, yellow #FDE047 highlighter swipes)."
+    },
+    "verifiedFacts": [
+      {
+        "year": "Spring 2000",
+        "title": "USS Oscar Austin & The Informix Blame",
+        "detail": "Working as a contractor for General Dynamics / Bath Iron Works on damage-control software for the U.S. Navy destroyer USS Oscar Austin (DDG-79), D. Richard Hipp's app relied on an Informix server. Whenever Informix went down, sailors saw 'Can't connect to database server' and blamed Hipp's team."
+      },
+      {
+        "year": "May – Aug 2000",
+        "title": "Contract Freeze, First Commit & Client Rejection",
+        "detail": "A government contract halt left Hipp out of work for months. He used the unpaid downtime to build SQLite (first check-in May 29, 2000; v1.0 released August 2000), using Donald Knuth's The Art of Computer Programming as a reference. When the Navy project resumed, the client still insisted on Informix."
+      },
+      {
+        "year": "Sept 15, 2001",
+        "title": "Public Domain & A Blessing Instead of a License",
+        "detail": "Hipp disclaimed copyright and placed SQLite in the public domain, adding a blessing at the top of the source code instead of a legal notice: 'May you do good and not evil...'"
+      },
+      {
+        "year": "2001 – 2008",
+        "title": "Palm Pilot to Every Pocket",
+        "detail": "After an early user posted about running SQLite on a Palm Pilot, adoption snowballed: Motorola (2001/2002), Apple Mac OS X 10.4 (2005), iPhone (2007), and Google Android (2008), plus Mozilla and Adobe backing the SQLite Consortium."
+      },
+      {
+        "year": "2008 – 2009",
+        "title": "The Year of 12-Hour Days (Aviation-Grade Testing)",
+        "detail": "Android's massive rollout triggered daily bug reports. Inspired by aviation standard DO-178B (through work with Rockwell Collins), Hipp worked ~60-hour weeks (12-hour days) from Sept 2008 to July 2009 to reach 100% MC/DC test coverage—after which Android bug reports nearly stopped."
+      },
+      {
+        "year": "2010 → 2050",
+        "title": "3 Core Engineers, 1 Trillion+ Databases & 2050 Pledge",
+        "detail": "Following a 2010 Airbus request for 40-year airframe longevity, SQLite's tiny core team (~3 active developers, zero VC) pledged backwards-compatible support through 2050. Today over 1 trillion SQLite databases are estimated to be in active use."
+      }
+    ],
+    "verifiedQuotes": [
+      {
+        "text": "We got the blame all the same, because we were painting the dialog box.",
+        "source": "CoRecursive Podcast #066 — The Untold Story of SQLite (2021)",
+        "context": "Taking the blame whenever the Informix server failed aboard the Navy warship"
+      },
+      {
+        "text": "Fortunately, I didn't know any experts, and so I did it anyway.",
+        "source": "CoRecursive Podcast #066 (2021)",
+        "context": "Building a serverless, single-file database when experts would have called it impossible"
+      },
+      {
+        "text": "All government contracts got shut down, so I was out of work for a few months, and I thought, 'Well, I'll just write that database engine now.'",
+        "source": "CoRecursive Podcast #066 (2021)",
+        "context": "Turning unexpected unpaid downtime in May 2000 into SQLite"
+      },
+      {
+        "text": "May you do good and not evil. May you find forgiveness for yourself and forgive others. May you share freely, never taking more than you give.",
+        "source": "SQLite Source Code Header Blessing (2001-09-15)",
+        "context": "Disclaiming copyright and gifting SQLite to the public domain"
+      },
+      {
+        "text": "That took a year of 60-hour weeks... Once we got to that point, we stopped getting bug reports from Android.",
+        "source": "CoRecursive Podcast #066 (2021)",
+        "context": "Achieving 100% MC/DC aviation-grade testing (2008–2009)"
+      },
+      {
+        "text": "Looking back, I understand now that I walked away from what could have been some very big deals. But there are no regrets.",
+        "source": "Redgate Simple Talk — Geek of the Week Interview (2008)",
+        "context": "Peace over choosing generosity and independence over cashing out"
+      }
+    ],
+    "acts": [
+      {
+        "id": "ACT1",
+        "title": "The Giant in Your Hand",
+        "timeRange": "0:00 – 0:30",
+        "summary": "The phone in your hand silently runs SQLite—over 1 trillion active databases worldwide—born in 2000 from unfair blame and a lost paycheck.",
+        "emotionStart": "Wonder",
+        "emotionEnd": "Curiosity",
+        "styleSkin": "B+A"
+      },
+      {
+        "id": "ACT2",
+        "title": "Taking the Blame & The Crazy Idea (2000)",
+        "timeRange": "0:30 – 1:30",
+        "summary": "Opening on the relatable sting of unfair blame (mascot), we meet real hero D. Richard Hipp aboard the USS Oscar Austin in 2000—where a broken server sparks a 'stupid' simple idea: one file, no server.",
+        "emotionStart": "Frustration",
+        "emotionEnd": "Quiet Rebellion",
+        "styleSkin": "A+B+C"
+      },
+      {
+        "id": "ACT3",
+        "title": "The Shutdown & The Rejection (May–Aug 2000)",
+        "timeRange": "1:30 – 2:05",
+        "summary": "A budget freeze wipes out his paycheck for months. At a quiet lamplit desk in May 2000, Richard builds SQLite from scratch—only for the Navy client to still say no.",
+        "emotionStart": "Fear",
+        "emotionEnd": "Heartbreak",
+        "styleSkin": "C"
+      },
+      {
+        "id": "ACT4",
+        "title": "A Blessing & The Quiet Ripple (2001–2008)",
+        "timeRange": "2:05 – 3:05",
+        "summary": "In September 2001, Richard gives SQLite to the public domain with a blessing instead of a license. Strangers, Motorola, Apple (2005), iPhone (2007), and Android (2008) carry it everywhere.",
+        "emotionStart": "Letting Go",
+        "emotionEnd": "Rising Hope",
+        "styleSkin": "A+C"
+      },
+      {
+        "id": "ACT5",
+        "title": "The Year Nobody Saw (2008–2009)",
+        "timeRange": "3:05 – 3:38",
+        "summary": "Android's daily bug flood tests Richard's heart. Instead of walking away, he grinds 12-hour days into the midnight rain for nearly a year to reach airplane-grade testing—until the bugs vanish.",
+        "emotionStart": "Exhaustion",
+        "emotionEnd": "Devotion",
+        "styleSkin": "A+C"
+      },
+      {
+        "id": "ACT6",
+        "title": "No Regrets & 2050",
+        "timeRange": "3:38 – 4:10",
+        "summary": "3 engineers, zero VC, Airbus A350 longevity (2010→2050), real hero portrait of Richard Hipp with 'There are no regrets.'—closing with our peaceful clay mascot mirroring the viewer's own journey.",
+        "emotionStart": "Quiet Awe",
+        "emotionEnd": "Inspiration",
+        "styleSkin": "B+C"
+      }
+    ],
+    "reviewerNotes": "Keep language simple and sentences slightly shorter. Include key milestone years. Feature real hero photos of D. Richard Hipp for full credit; reserve clay mascot strictly for audience representation and general human feelings."
+  },
+  "scenes": [
+    {
+      "id": "S01",
+      "actId": "ACT1",
+      "title": "The Giant in Your Hand",
+      "emotion": "Wonder → Curiosity",
+      "styleSkin": "B+A",
+      "spokenScript": "Look at the phone in your hand right now. Your messages, your photos, your browser—even the planes flying above us. Over one trillion databases are running across the planet today. Almost all of them rely on one tiny engine called S-Q-Lite. Most people have never even heard its name. It wasn't built by a Silicon Valley giant. Back in the year two thousand, it was born from two painful feelings we all know: getting blamed for someone else's mistake—and suddenly losing your paycheck.",
+      "pauseBufferSec": 2,
+      "layoutAscii": "+---------------------------------------------------------+\n|  [HERO HEADLINE]   IN YOUR HAND RIGHT NOW               |\n|                                                         |\n|   [1 TRILLION+]        -->     [Clay Mascot (YOU)       |\n|   Active Databases              holding glowing phone   |\n|   [SQLite PD Logo]              in warm studio light]   |\n|                                                         |\n|           [Bottom pill: SQLite · Born in 2000]          |\n+---------------------------------------------------------+",
+      "visualBeats": [
+        "Open warmly on minimalist clay mascot (representing the viewer) holding a glowing smartphone in quiet dark-charcoal studio light.",
+        "Soft cyan icon pills appear cleanly on left: Messages · Photos · Browser · Planes + official Public Domain SQLite feather mark.",
+        "Animated counter glides cleanly to '1 TRILLION+' databases.",
+        "On 'getting blamed... losing your paycheck', cyan dims to warm amber spotlight with '2000' date pill."
+      ],
+      "cameraMotion": "Gentle floating pull-back from phone glow → calm push-in on mascot.",
+      "transitionOut": "Soft warm fade/wipe into the relatable blame beat.",
+      "annotations": [
+        "Counter badge: 1 TRILLION+ active databases",
+        "Bottom date pill: SQLite · Born in 2000"
+      ],
+      "sfxMood": "Soft warm chime + gentle pulse → quiet room hush.",
+      "assetIds": [
+        "A01",
+        "R04"
+      ],
+      "status": "approved",
+      "reviewerNotes": ""
+    },
+    {
+      "id": "S02",
+      "actId": "ACT2",
+      "title": "Blamed on a Warship (2000)",
+      "emotion": "Relatable Sting → Frustration",
+      "styleSkin": "B+C",
+      "spokenScript": "Have you ever done your best work, only to take the blame when someone else's tool breaks? In the spring of two thousand, that was Richard Hipp. He was writing emergency software for a U-S Navy warship. If a pipe burst in battle, sailors needed fast answers. Underneath sat a huge database server. And whenever that server crashed, Richard's screen popped up a red error: \"Can't connect to database server.\" It wasn't his server. He didn't even control it. Yet, as he later said: \"We got the blame all the same.\"",
+      "pauseBufferSec": 2,
+      "layoutAscii": "+---------------------------------------------------------+\n|  BEAT 1 (Audience Feeling):    BEAT 2 (Real Hero 2000): |\n|  [Clay Mascot beside red       [Real USS Oscar Austin]  |\n|   flashing server rack]    --> [Real D. Richard Hipp]   |\n|                                [!] Can't connect to DB  |\n|   Quote: \"We got the blame all the same.\"               |\n+---------------------------------------------------------+",
+      "visualBeats": [
+        "Beat 1 (0–6s): Clay mascot shrugging helplessly beside flashing red server rack ('Have you ever done your best work...').",
+        "Beat 2 (6s+): Transition to real archival photo of USS Oscar Austin (DDG-79) paired with real hero portrait of D. Richard Hipp ('In the spring of 2000, that was Richard Hipp').",
+        "Crisp retro-editorial red error dialog snaps into focus: \"Can't connect to database server.\"",
+        "Yellow highlighter sweeps across Richard's real quote: \"We got the blame all the same.\""
+      ],
+      "cameraMotion": "Gentle push on mascot → steady documentary glide over USS Oscar Austin & Richard Hipp card + subtle micro-shake on red error popup.",
+      "transitionOut": "Clean slide left as the heavy server pushes to the edge.",
+      "annotations": [
+        "Date tag: SPRING 2000 · USS OSCAR AUSTIN (DDG-79)",
+        "Creator credit: D. Richard Hipp"
+      ],
+      "sfxMood": "Subtle muted error thud + quiet low tension hum.",
+      "assetIds": [
+        "A02",
+        "R01",
+        "R02"
+      ],
+      "status": "approved",
+      "reviewerNotes": ""
+    },
+    {
+      "id": "S03",
+      "actId": "ACT2",
+      "title": "The 'Stupid' Simple Idea (2000)",
+      "emotion": "Doubt → Quiet Rebellion",
+      "styleSkin": "A+C",
+      "spokenScript": "One day, a coworker joked: \"Richard, why don't you just write your own?\" Most people would have laughed it off. Instead, Richard asked a wild question. What if a database didn't need a server at all? No network. No setup. Just one simple file sitting right on the disk. Back in two thousand, every database expert would have laughed. \"Impossible,\" they'd say. \"A stupid idea.\" Richard smiled years later and admitted: \"Fortunately, I didn't know any experts. So I did it anyway.\"",
+      "pauseBufferSec": 2,
+      "layoutAscii": "+---------------------------------------------------------+\n|  [THE 2000 QUESTION: NO SERVER AT ALL?]                 |\n|                                                         |\n|   [SHADOWED SERVER]  --X-->  [ONE LUMINOUS FILE SLAB]   |\n|    Network / Crashes          Just disk. Zero setup.    |\n|                                                         |\n|   [Editorial quote w/ Richard Hipp avatar]              |\n|   \"Fortunately, I didn't know any experts.\"             |\n+---------------------------------------------------------+",
+      "visualBeats": [
+        "Cinematic dark-studio 3D split: tangled shadowy server racks on left vs. one radiant frosted-glass file slab bathed in warm volumetric light on right.",
+        "Three crisp badges reveal in sync: 'No Server' · 'No Network' · 'One File'.",
+        "Warm editorial quote card with D. Richard Hipp portrait avatar slides in: yellow highlight sweeps across \"Fortunately, I didn't know any experts.\""
+      ],
+      "cameraMotion": "Smooth horizontal glide from shadowed server to luminous single file.",
+      "transitionOut": "Gentle warm dim into the May 2000 lamplit study.",
+      "annotations": [
+        "3 clean pills: No Server · No Network · One File",
+        "Quote citation: D. Richard Hipp · 2000"
+      ],
+      "sfxMood": "Crisp airy whoosh + bright warm chime on single-file reveal.",
+      "assetIds": [
+        "A03",
+        "R01"
+      ],
+      "status": "approved",
+      "reviewerNotes": ""
+    },
+    {
+      "id": "S04",
+      "actId": "ACT3",
+      "title": "The Shutdown and the Rejection (2000)",
+      "emotion": "Fear → Quiet Grit → Heartbreak",
+      "styleSkin": "C",
+      "spokenScript": "Then came the real gut-punch. In May of two thousand, a government budget fight froze his contracts. Overnight, Richard had no work—and no paycheck for months. When your income stops, it's easy to panic. Instead, Richard sat down at his desk and thought: \"Well, I'll just write that database now.\" No funding. No big team. Just quiet grit and an old textbook on his shelf. By August, it worked. And here is the part that hurts: when the Navy project came back, the client still said no.",
+      "pauseBufferSec": 2,
+      "layoutAscii": "+---------------------------------------------------------+\n|  [MAY – AUG 2000]                                       |\n|                                                         |\n|  [May 2000: Frozen]     [Warm lamplit 2000 wooden desk, |\n|  [$0 Paycheck]           beige CRT, open textbook,      |\n|  [Aug 2000: v1.0 Works]  coffee mug in quiet dusk]      |\n|  [Navy Client: NO.]                                     |\n+---------------------------------------------------------+",
+      "visualBeats": [
+        "Cinematic atmospheric plate: quiet year-2000 wooden desk bathed in golden brass lamp light, beige CRT, open textbook, cool twilight window.",
+        "Clean vertical milestone beats lock in on left dark space: 'MAY 2000 · CONTRACT FROZEN' → '$0 PAYCHECK' → 'MAY 29 · FIRST CODE' → 'AUG 2000 · v1.0 WORKS'.",
+        "On 'the client still said no', warm lamp dims softly as a muted coral 'CLIENT SAID NO' stamp settles."
+      ],
+      "cameraMotion": "Slow intimate push-in toward the warm glowing CRT and open textbook.",
+      "transitionOut": "Soft warm dissolve into the sunlit 2001 blessing paper.",
+      "annotations": [
+        "Timeline: May 2000 (Frozen) → Aug 2000 (v1.0)",
+        "Muted coral stamp: CLIENT SAID NO"
+      ],
+      "sfxMood": "Quiet warm room ambience + soft keystrokes + muted low beat on 'said no'.",
+      "assetIds": [
+        "A04"
+      ],
+      "status": "approved",
+      "reviewerNotes": ""
+    },
+    {
+      "id": "S05",
+      "actId": "ACT4",
+      "title": "A Blessing, Not a License (2001)",
+      "emotion": "Letting Go → Warmth",
+      "styleSkin": "C",
+      "spokenScript": "Think about how that feels. You pour months of unpaid effort into something—and the people you built it for walk right past it. Most of us would quit, or lock the code behind a paywall. Richard did the opposite. He put S-Q-Lite online for free, in the public domain. And in September two thousand one, instead of legal fine print, he wrote a blessing at the top of his code: \"May you do good and not evil. Share freely, never taking more than you give.\"",
+      "pauseBufferSec": 3,
+      "layoutAscii": "+---------------------------------------------------------+\n|  [SEPTEMBER 15, 2001 · PUBLIC DOMAIN]                   |\n|                                                         |\n|  [Real D. Richard Hipp]  +---------------------------+  |\n|  editorial polaroid      | /* In place of a legal    |  |\n|  credit on left          |    notice, a blessing:    |  |\n|                          |  May you do good and not  |  |\n|                          |  evil. Share freely,      |  |\n|                          |  never taking more than   |  |\n|                          |  you give. */             |  |\n|                          +---------------------------+  |\n+---------------------------------------------------------+",
+      "visualBeats": [
+        "Sunlit cream cotton paper plate with antique brass paperclip on dark matte charcoal surface.",
+        "Red strikethrough cleanly crosses out 'PAYWALL / LEGAL FINE PRINT' and swaps to 'PUBLIC DOMAIN · SEPT 15, 2001'.",
+        "Real warm editorial portrait of D. Richard Hipp pins neatly to the left margin with full creator credit.",
+        "The verbatim blessing reveals cleanly onto the sunlit cream page with warm golden yellow highlighter swipes; respectful 1.5s hold."
+      ],
+      "cameraMotion": "Gentle slow drift across the sunlit paper grain settling cleanly on the blessing.",
+      "transitionOut": "Golden-cyan light wave sweeps right into the 2001–2008 ripple.",
+      "annotations": [
+        "Date stamp: SEPT 15, 2001 · PUBLIC DOMAIN",
+        "Creator credit: D. Richard Hipp"
+      ],
+      "sfxMood": "Crisp paper rustle + warm gentle chime.",
+      "assetIds": [
+        "A05",
+        "R01"
+      ],
+      "status": "approved",
+      "reviewerNotes": ""
+    },
+    {
+      "id": "S06",
+      "actId": "ACT4",
+      "title": "The Quiet Ripple (2001–2008)",
+      "emotion": "Surprise → Rising Hope",
+      "styleSkin": "A+C",
+      "spokenScript": "Then something wonderful happened. A stranger posted online: \"Wow, I've got an S-Q-L database running on my Palm Pilot.\" Word began to spread. First, Motorola called. By two thousand five, Apple built it straight into Mac O-S. Then came the iPhone in two thousand seven. And in two thousand eight, a bold team at Google packed it into Android. The tiny tool one client rejected was suddenly living inside millions of pockets around the world.",
+      "pauseBufferSec": 2,
+      "layoutAscii": "+---------------------------------------------------------+\n|  [2001 – 2008 · THE QUIET RIPPLE]                       |\n|  \"Wow, I've got an SQL database on my Palm Pilot.\"      |\n|                                                         |\n|   [2001 Palm] -> [Motorola] -> [2005 Mac OS]            |\n|                  -> [2007 iPhone] -> [2008 Android]     |\n|     [Luminous golden-cyan 3D device arc glowing up]     |\n+---------------------------------------------------------+",
+      "visualBeats": [
+        "Editorial quote card pops in cleanly: \"Wow, I've got an SQL database running on my Palm Pilot.\"",
+        "Uplifting dark-studio 3D hardware arc (PDA → flip phone → laptop → smartphone) illuminates along a golden-cyan wave.",
+        "Large readable milestone year pills reveal in rhythm: 2001 Motorola · 2005 Mac OS · 2007 iPhone · 2008 Android."
+      ],
+      "cameraMotion": "Smooth left-to-right uplifting glide along the rising device wave.",
+      "transitionOut": "Sudden mood shift into rainy midnight 2008–2009.",
+      "annotations": [
+        "Milestone pills: 2001 · 2005 · 2007 · 2008",
+        "Golden-cyan light ripple connecting hardware eras"
+      ],
+      "sfxMood": "Crisp upbeat pops synced to each year + warm rising shimmer.",
+      "assetIds": [
+        "A06"
+      ],
+      "status": "approved",
+      "reviewerNotes": ""
+    },
+    {
+      "id": "S07",
+      "actId": "ACT5",
+      "title": "The Year Nobody Saw (2008–2009)",
+      "emotion": "Exhaustion → Deep Devotion",
+      "styleSkin": "A+C",
+      "spokenScript": "Success sounds glamorous—until it hits your inbox. Once Android shipped in two thousand eight, bug reports poured in every single day. Remember, Richard had given the code away for free. He could have walked away. Instead, he chose the hardest road. He rebuilt his testing to match commercial airplane standards—testing every single path in the code. From late two thousand eight into two thousand nine, he worked twelve-hour days, sixty-hour weeks, for nearly a year. Exhausting, invisible work. Then one day… the bug reports stopped.",
+      "pauseBufferSec": 2,
+      "layoutAscii": "+---------------------------------------------------------+\n|  [2008 – 2009 · THE YEAR NOBODY SAW]                    |\n|                                                         |\n|  [Daily Bug Flood]      [Rainy midnight 2 AM desk,      |\n|  [12 hrs/day · 1 Year]   steaming mug & luminous        |\n|  [100% Airplane Tests]   emerald-shielded crystal DB]   |\n|  [2009: Bugs Stopped]                                   |\n+---------------------------------------------------------+",
+      "visualBeats": [
+        "Coral bug alert dots stream down the left dark area on 'bug reports poured in every single day'.",
+        "Rainy 2:00 AM midnight study scene holds steady on the right with the luminous emerald-shielded crystal file.",
+        "Crisp large stat cards lock in: '12-HOUR DAYS' · '60-HOUR WEEKS' · 'DO-178B AVIATION STANDARD'.",
+        "An emerald progress bar sweeps smoothly to '100% BRANCH COVERAGE' — all coral bug alerts dissolve into calm emerald stillness."
+      ],
+      "cameraMotion": "Slow heavy push-in during the 12-hour grind → steady calm hold as emerald shield hits 100%.",
+      "transitionOut": "Warm golden sunrise dissolve into the hero closing scene.",
+      "annotations": [
+        "Date tag: 2008 – 2009 · AVIATION-GRADE TESTING",
+        "Emerald bar: 100% Coverage → Bugs Stopped"
+      ],
+      "sfxMood": "Soft rapid ticks fading into a deep, relieved emerald chime.",
+      "assetIds": [
+        "A07"
+      ],
+      "status": "approved",
+      "reviewerNotes": ""
+    },
+    {
+      "id": "S08",
+      "actId": "ACT6",
+      "title": "No Regrets, Built for 2050",
+      "emotion": "Quiet Awe → Personal Inspiration",
+      "styleSkin": "B+C",
+      "spokenScript": "Today, over one trillion S-Q-Lite databases quietly hold our world together. Still cared for by roughly three full-time engineers. No venture capital. No hype. In two thousand ten, after Airbus asked to fly it for decades, the team promised to support your files all the way to twenty fifty—so even your grandchildren can open them. Someone once asked Richard if he regretted walking away from huge buyouts. His calm answer? \"There are no regrets.\" So when your hard season hits, keep building. Care about the unseen details. Share generously.",
+      "pauseBufferSec": 3,
+      "layoutAscii": "+---------------------------------------------------------+\n|  BEAT 1 (Hero Tribute + 2050):  BEAT 2 (For YOU):       |\n|  [1T+ DBs · 3 Devs · $0 VC]     [Peaceful Clay Mascot   |\n|  [Real Airbus A350 · 2010->2050] holding warm mug in    |\n|  [Real D. Richard Hipp portrait] golden sunrise light]  |\n|  \"There are no regrets.\"         Keep building.         |\n|                                  Share generously.      |\n+---------------------------------------------------------+",
+      "visualBeats": [
+        "Beat 1 (0–12s): Clean stat triad ('1T+ DATABASES' · '3 ENGINEERS' · '$0 VC') + real Airbus A350 XWB cutout anchoring the '2010 → 2050' promise.",
+        "Beat 2 (12–21s): Warm editorial hero spotlight on real D. Richard Hipp (2009 portrait, full credit) alongside his calm verbatim quote: \"There are no regrets.\"",
+        "Beat 3 (21s–end): Gentle golden dissolve to our peaceful clay mascot holding a warm mug (representing the viewer) with closing inspiring words: 'Keep building. Care deeply. Share generously.'"
+      ],
+      "cameraMotion": "Respectful slow push on Richard Hipp portrait → warm calm zoom-out on closing sunrise mascot.",
+      "transitionOut": "Slow fade to warm charcoal end card.",
+      "annotations": [
+        "Timeline arc: 2000 → 2010 Airbus → 2050",
+        "Hero tribute: D. Richard Hipp — Creator of SQLite"
+      ],
+      "sfxMood": "Warm resonant final chime + gentle ambient resolve.",
+      "assetIds": [
+        "R01",
+        "R03",
+        "A08"
+      ],
+      "status": "approved",
+      "reviewerNotes": ""
+    }
+  ],
+  "assets": [
+    {
+      "id": "MASCOT",
+      "name": "Clay Mascot Seed Reference",
+      "kind": "mascot",
+      "styleSkin": "B",
+      "role": "Master identity seed for audience/universal feeling scenes ONLY (A01, A02, A08).",
+      "linkedSceneIds": [
+        "S01",
+        "S02",
+        "S08"
+      ],
+      "prompt": "Original seed image locked from style exploration.",
+      "referencePath": null,
+      "filePath": "public/mascot/clay-mascot-seed.jpg",
+      "status": "approved",
+      "reviewerNotes": ""
+    },
+    {
+      "id": "R01",
+      "name": "D. Richard Hipp — Real Hero Portrait (2009)",
+      "kind": "editorial",
+      "styleSkin": "C",
+      "role": "Authentic, warm portrait of SQLite creator D. Richard Hipp giving him full human credit across S02, S03, S05, and S08. Credit: D. Richard Hipp, CC BY 2.0 (Wikimedia Commons).",
+      "linkedSceneIds": [
+        "S02",
+        "S03",
+        "S05",
+        "S08"
+      ],
+      "prompt": "Source: https://commons.wikimedia.org/wiki/File:D._Richard_Hipp,_2009%E5%B9%B4.jpg — License: CC BY 2.0 — Credit: D. Richard Hipp (Flickr / Wikimedia Commons). Frame cleanly in Remotion with warm editorial portrait treatment and subtle vignette.",
+      "referencePath": null,
+      "filePath": "src/projects/sqlite-origin-story/content/assets/richard-hipp-2009-real.jpg",
+      "status": "generated",
+      "reviewerNotes": ""
+    },
+    {
+      "id": "R02",
+      "name": "USS Oscar Austin (DDG-79) — Real U.S. Navy Photo",
+      "kind": "editorial",
+      "styleSkin": "C",
+      "role": "Authentic overhead U.S. Navy photograph of the guided-missile destroyer USS Oscar Austin for S02. Credit: MC2 Ryan Utah Kledzik, U.S. Navy — Public Domain (Wikimedia Commons).",
+      "linkedSceneIds": [
+        "S02"
+      ],
+      "prompt": "Source: https://commons.wikimedia.org/wiki/File:171107-N-UY653-164_USS_Oscar_Austin_DDG-79_transiting_Atlantic_Ocean.jpg — License: Public Domain (U.S. Navy).",
+      "referencePath": null,
+      "filePath": "src/projects/sqlite-origin-story/content/assets/uss-oscar-austin-real.jpg",
+      "status": "generated",
+      "reviewerNotes": ""
+    },
+    {
+      "id": "R03",
+      "name": "Airbus A350 XWB — Real Aviation Photo",
+      "kind": "editorial",
+      "styleSkin": "C",
+      "role": "Authentic photograph of the Airbus A350 XWB for the S08 2010→2050 longevity beat. Credit: MB-one, CC BY-SA 4.0 (Wikimedia Commons).",
+      "linkedSceneIds": [
+        "S08"
+      ],
+      "prompt": "Source: https://commons.wikimedia.org/wiki/File:Airbus_A350_XWB,_ILA_2018,_Schoenefeld_(1X7A6078).jpg — License: CC BY-SA 4.0 — Credit: MB-one (Wikimedia Commons).",
+      "referencePath": null,
+      "filePath": "src/projects/sqlite-origin-story/content/assets/airbus-a350-real.jpg",
+      "status": "generated",
+      "reviewerNotes": ""
+    },
+    {
+      "id": "R04",
+      "name": "SQLite Official Feather Logo (Public Domain)",
+      "kind": "editorial",
+      "styleSkin": "A",
+      "role": "Official SQLite feather mark released into the public domain by D. Richard Hipp.",
+      "linkedSceneIds": [
+        "S01",
+        "S08"
+      ],
+      "prompt": "Source: https://commons.wikimedia.org/wiki/File:SQLite370.svg — License: Public Domain (D. Richard Hipp / SVG by Mike Toews).",
+      "referencePath": null,
+      "filePath": "src/projects/sqlite-origin-story/content/assets/sqlite-logo-pd.svg",
+      "status": "generated",
+      "reviewerNotes": ""
+    },
+    {
+      "id": "A01",
+      "name": "Hook: Audience Mascot Holding Glowing Phone",
+      "kind": "mascot",
+      "styleSkin": "B",
+      "role": "Represents the viewer holding their phone in quiet wonder ('Look at the phone in your hand right now').",
+      "linkedSceneIds": [
+        "S01"
+      ],
+      "prompt": "16:9 widescreen cinematic moody dark charcoal studio scene (#131722), clay figurine holding tiny glowing smartphone on right third, soft cyan and warm amber lighting, wide dark left space, zero text.",
+      "referencePath": "public/mascot/clay-mascot-seed.jpg",
+      "filePath": "src/projects/sqlite-origin-story/content/assets/a01-mascot-glowing-phone.jpg",
+      "status": "generated",
+      "reviewerNotes": ""
+    },
+    {
+      "id": "A02",
+      "name": "Universal Blame Feeling: Mascot Beside Red Server",
+      "kind": "mascot",
+      "styleSkin": "B",
+      "role": "Represents the universal relatable feeling of taking unfair blame when someone else's system crashes (S02 Beat 1 before cutting to real Richard Hipp & USS Oscar Austin).",
+      "linkedSceneIds": [
+        "S02"
+      ],
+      "prompt": "16:9 widescreen cinematic dark charcoal studio scene (#131722), clay figurine shrugging helplessly beside towering dark enterprise server rack flashing coral-red alarm light, wide dark left space, zero text.",
+      "referencePath": "public/mascot/clay-mascot-seed.jpg",
+      "filePath": "src/projects/sqlite-origin-story/content/assets/a02-mascot-broken-server.jpg",
+      "status": "generated",
+      "reviewerNotes": ""
+    },
+    {
+      "id": "A03",
+      "name": "Heavy Shadowed Servers vs. One Luminous File",
+      "kind": "3d-object",
+      "styleSkin": "A",
+      "role": "Emotional 3D contrast between complex server racks and Richard's breathtakingly simple single-file breakthrough.",
+      "linkedSceneIds": [
+        "S03"
+      ],
+      "prompt": "16:9 widescreen emotional dark-studio 3D render: heavy tangled server racks in shadow on left vs. one radiant frosted-glass file slab in warm volumetric beam on right, zero text.",
+      "referencePath": null,
+      "filePath": "src/projects/sqlite-origin-story/content/assets/a03-server-vs-single-file.jpg",
+      "status": "generated",
+      "reviewerNotes": ""
+    },
+    {
+      "id": "A04",
+      "name": "May 2000 Quiet Lamplit Study Desk",
+      "kind": "editorial",
+      "styleSkin": "C",
+      "role": "Cinematic atmospheric desk scene capturing quiet grit during the May 2000 contract freeze (no mascot; pure authentic human solitude).",
+      "linkedSceneIds": [
+        "S04"
+      ],
+      "prompt": "16:9 widescreen emotional atmospheric night study circa 2000: humble wooden desk, golden brass lamp, beige CRT monitor, open hardcover textbook, mug, dusk window, uncluttered dark left space, zero text.",
+      "referencePath": null,
+      "filePath": "src/projects/sqlite-origin-story/content/assets/a04-2000-quiet-desk.jpg",
+      "status": "generated",
+      "reviewerNotes": ""
+    },
+    {
+      "id": "A05",
+      "name": "2001 Sunlit Archival Blessing Paper",
+      "kind": "editorial",
+      "styleSkin": "C",
+      "role": "Warm sunlit blank cotton paper plate for animating Richard's verbatim Sept 15, 2001 public-domain blessing alongside his real hero portrait.",
+      "linkedSceneIds": [
+        "S05"
+      ],
+      "prompt": "16:9 widescreen warm editorial overhead still-life on dark charcoal drafting surface: tilted blank cream deckle-edge paper with antique brass paperclip and diagonal golden sunlight beam, zero text.",
+      "referencePath": null,
+      "filePath": "src/projects/sqlite-origin-story/content/assets/a05-2001-blessing-paper.jpg",
+      "status": "generated",
+      "reviewerNotes": ""
+    },
+    {
+      "id": "A06",
+      "name": "2001–2008 Golden-Cyan Device Ripple",
+      "kind": "3d-object",
+      "styleSkin": "A",
+      "role": "Uplifting 3D wave of light linking Palm Pilot, flip phone, Mac laptop, and modern smartphone across 2001–2008.",
+      "linkedSceneIds": [
+        "S06"
+      ],
+      "prompt": "16:9 widescreen uplifting dark-studio 3D render: PDA, flip phone, slim laptop, and modern smartphone linked by glowing golden-amber and cyan light wave, wide clean dark upper space, zero text.",
+      "referencePath": null,
+      "filePath": "src/projects/sqlite-origin-story/content/assets/a06-device-ripple.jpg",
+      "status": "generated",
+      "reviewerNotes": ""
+    },
+    {
+      "id": "A07",
+      "name": "2008–2009 Rainy Midnight Devotion & Emerald Shield",
+      "kind": "3d-object",
+      "styleSkin": "A",
+      "role": "Cinematic late-night atmosphere showing invisible 2 AM dedication sealing SQLite inside an aviation-grade emerald shield.",
+      "linkedSceneIds": [
+        "S07"
+      ],
+      "prompt": "16:9 widescreen deeply emotional late-night desk circa 2009: rain on midnight window, golden lamp, 2 AM analog clock, steaming mug, crystal file inside glowing emerald shield dome, wide dark left space, zero text.",
+      "referencePath": null,
+      "filePath": "src/projects/sqlite-origin-story/content/assets/a07-midnight-devotion.jpg",
+      "status": "generated",
+      "reviewerNotes": ""
+    },
+    {
+      "id": "A08",
+      "name": "Closing Audience Mirror: Peaceful Mascot at Sunrise",
+      "kind": "mascot",
+      "styleSkin": "B",
+      "role": "Warm audience closing beat right after Richard Hipp's hero tribute ('Keep building. Care deeply. Share generously.').",
+      "linkedSceneIds": [
+        "S08"
+      ],
+      "prompt": "16:9 widescreen warm dark charcoal studio scene (#131722), peaceful smiling clay figurine sitting lower-center holding steaming clay mug in golden sunrise light, wide dark upper half, zero text.",
+      "referencePath": "public/mascot/clay-mascot-seed.jpg",
+      "filePath": "src/projects/sqlite-origin-story/content/assets/a08-mascot-sunrise.jpg",
+      "status": "generated",
+      "reviewerNotes": ""
+    }
+  ]
+}

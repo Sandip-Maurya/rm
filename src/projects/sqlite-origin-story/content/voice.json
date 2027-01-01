@@ -1,0 +1,70 @@
+{
+  "engine": "qwen",
+  "backend": "colab-cli",
+  "space": "Qwen/Qwen3-TTS",
+  "mode": "clone",
+  "speaker": "Aiden",
+  "model_size": "1.7B",
+  "language": "English",
+  "fps": 30,
+  "seed": 42,
+  "ref_audio": "tools/tts/voices/ref_evolution.wav",
+  "ref_text_file": "tools/tts/voices/ref_evolution.txt",
+  "x_vector_only": false,
+  "max_chunk_words": 45,
+  "chunk_gap_sec": 0.32,
+  "speed": 0.90,
+  "polish": true,
+  "sampling": {
+    "temperature": 0.8,
+    "top_p": 0.9,
+    "top_k": 50,
+    "repetition_penalty": 1.05,
+    "subtalker_temperature": 0.8
+  },
+  "instruct": "Warm, intimate, deeply human storyteller speaking directly to a friend—not a stiff documentary announcer. Simple clear diction, genuine heart, gentle breathing pauses between short sentences, and natural emotional warmth. Never robotic, flat, rushed, salesy, or overly theatrical.",
+  "out_dir": "public/audio/sqlite-origin-story",
+  "preview_dir": "tools/tts/out",
+  "scenes": {
+    "1": {
+      "out": "scene01_hook.wav",
+      "instruct": "Warm, intimate human storyteller opening with quiet wonder. Invite the listener gently on 'Look at the phone in your hand right now.' Let genuine amazement lift slightly on 'Over one trillion databases'. Lower into soft intrigue on 'Most people have never even heard its name.' Land 'getting blamed for someone else's mistake—and suddenly losing your paycheck.' with grounded, relatable human empathy.\n\nKeep sentences crisp and unhurried with short natural breath beats. Never sound like a dry news anchor or hype narrator.",
+      "text": "Look at the phone in your hand right now. Your messages, your photos, your browser—even the planes flying above us. Over one trillion databases are running across the planet today. Almost all of them rely on one tiny engine called S-Q-Lite. Most people have never even heard its name. It wasn't built by a Silicon Valley giant. Back in the year two thousand, it was born from two painful feelings we all know: getting blamed for someone else's mistake—and suddenly losing your paycheck."
+    },
+    "2": {
+      "out": "scene02_warship_blame.wav",
+      "instruct": "Same warm, relatable human storyteller speaking with genuine empathy. Open softly and personally on 'Have you ever done your best work'. Shift smoothly into vivid storytelling on 'In the spring of two thousand, that was Richard Hipp.' Give crisp urgency to 'If a pipe burst in battle, sailors needed fast answers.' Add quiet, knowing frustration on 'Can't connect to database server.' and let 'We got the blame all the same.' land with honest, tired sting.\n\nKeep pacing conversational and natural. Never shout, rush, or sound robotic.",
+      "text": "Have you ever done your best work, only to take the blame when someone else's tool breaks? In the spring of two thousand, that was Richard Hipp. He was writing emergency software for a U-S Navy warship. If a pipe burst in battle, sailors needed fast answers. Underneath sat a huge database server. And whenever that server crashed, Richard's screen popped up a red error: \"Can't connect to database server.\" It wasn't his server. He didn't even control it. Yet, as he later said: \"We got the blame all the same.\""
+    },
+    "3": {
+      "out": "scene03_simple_idea.wav",
+      "instruct": "Same warm storyteller lighting up with curious, playful spark. Speak the coworker's line 'Richard, why don't you just write your own?' with friendly lightness. Slow slightly with crisp clarity on 'No network. No setup. Just one simple file sitting right on the disk.' Give knowing amusement to 'Impossible' and 'A stupid idea.' Close with a genuine, warm smile in the voice on 'Fortunately, I didn't know any experts. So I did it anyway.'\n\nKeep short sentences clean and expressive with natural micro-pauses. Never sound goofy or exaggerated.",
+      "text": "One day, a coworker joked: \"Richard, why don't you just write your own?\" Most people would have laughed it off. Instead, Richard asked a wild question. What if a database didn't need a server at all? No network. No setup. Just one simple file sitting right on the disk. Back in two thousand, every database expert would have laughed. \"Impossible,\" they'd say. \"A stupid idea.\" Richard smiled years later and admitted: \"Fortunately, I didn't know any experts. So I did it anyway.\""
+    },
+    "4": {
+      "out": "scene04_shutdown_rejection.wav",
+      "instruct": "Same warm storyteller dropping into quiet, heartfelt honesty. Give real weight to 'Then came the real gut-punch.' and 'no work—and no paycheck for months.' Soften with genuine human understanding on 'When your income stops, it's easy to panic.' Bring calm, stubborn determination to 'Well, I'll just write that database now.' Brighten briefly on 'By August, it worked.' then pause gently before 'the client still said no.' with quiet heartbreak.\n\nKeep delivery intimate and unhurried with clear short pauses. Never sound melodramatic or flat.",
+      "text": "Then came the real gut-punch. In May of two thousand, a government budget fight froze his contracts. Overnight, Richard had no work—and no paycheck for months. When your income stops, it's easy to panic. Instead, Richard sat down at his desk and thought: \"Well, I'll just write that database now.\" No funding. No big team. Just quiet grit and an old textbook on his shelf. By August, it worked. And here is the part that hurts: when the Navy project came back, the client still said no."
+    },
+    "5": {
+      "out": "scene05_blessing.wav",
+      "instruct": "Same warm storyteller shifting from tender empathy into quiet reverence. Open gently on 'Think about how that feels.' Give sincere warmth to 'Richard did the opposite.' Slow slightly and soften the voice with heartfelt stillness as you read the blessing: 'May you do good and not evil. Share freely, never taking more than you give.' letting each phrase breathe naturally.\n\nKeep tone deeply human, humble, and grounded—never preachy or overly dramatic.",
+      "text": "Think about how that feels. You pour months of unpaid effort into something—and the people you built it for walk right past it. Most of us would quit, or lock the code behind a paywall. Richard did the opposite. He put S-Q-Light online for free, in the public domain. And in September two thousand one, instead of legal fine print, he wrote a blessing at the top of his code: \"May you do good and not evil. Share freely, never taking more than you give.\""
+    },
+    "6": {
+      "out": "scene06_quiet_ripple.wav",
+      "instruct": "Same warm storyteller lifting smoothly into delighted, hopeful momentum. Add genuine surprise and a light smile on 'Wow, I've got an S-Q-L database running on my Palm Pilot.' Build crisp, joyful rhythm cleanly across 'First, Motorola called.', 'two thousand five', 'two thousand seven', and 'two thousand eight'. Land 'suddenly living inside millions of pockets around the world.' with warm wonder.\n\nKeep energy bright yet grounded, with crisp pronunciation of years and names. Never rush.",
+      "text": "Then something wonderful happened. A stranger posted online: \"Wow, I've got an S-Q-L database running on my Palm Pilot.\" Word began to spread. First, Motorola called. By two thousand five, Apple built it straight into Mac O-S. Then came the iPhone in two thousand seven. And in two thousand eight, a bold team at Google packed it into Android. The tiny tool one client rejected was suddenly living inside millions of pockets around the world."
+    },
+    "7": {
+      "out": "scene07_year_nobody_saw.wav",
+      "instruct": "Same warm storyteller turning grounded, sober, and deeply admiring. Open with knowing honesty on 'Success sounds glamorous—until it hits your inbox.' Lower into quiet respect on 'He could have walked away. Instead, he chose the hardest road.' Give heavy, steady rhythm to 'twelve-hour days, sixty-hour weeks, for nearly a year.' Pause softly on 'Then one day…' and let 'the bug reports stopped.' land with quiet, earned relief.\n\nKeep pacing steady and sincere. Never sound rushed or overly theatrical.",
+      "text": "Success sounds glamorous—until it hits your inbox. Once Android shipped in two thousand eight, bug reports poured in every single day. Remember, Richard had given the code away for free. He could have walked away. Instead, he chose the hardest road. He rebuilt his testing to match commercial airplane standards—testing every single path in the code. From late two thousand eight into two thousand nine, he worked twelve-hour days, sixty-hour weeks, for nearly a year. Exhausting, invisible work. Then one day… the bug reports stopped."
+    },
+    "8": {
+      "out": "scene08_no_regrets_2050.wav",
+      "instruct": "Same warm storyteller delivering a peaceful, moving close. Speak with quiet awe on 'over one trillion S-Q-Lite databases' and warm pride on 'roughly three full-time engineers.' Bring gentle wonder to 'all the way to twenty fifty—so even your grandchildren can open them.' Pause calmly before 'There are no regrets.' speaking it with serene certainty. Close softly and directly to the viewer on 'So when your hard season hits, keep building. Care about the unseen details. Share generously.'\n\nUnhurried, sincere, and deeply comforting close; never cheesy or melodramatic.",
+      "text": "Today, over one trillion S-Q-Lite databases quietly hold our world together. Still cared for by roughly three full-time engineers. No venture capital. No hype. In two thousand ten, after Airbus asked to fly it for decades, the team promised to support your files all the way to twenty fifty—so even your grandchildren can open them. Someone once asked Richard if he regretted walking away from huge buyouts. His calm answer? \"There are no regrets.\" So when your hard season hits, keep building. Care about the unseen details. Share generously."
+    }
+  }
+}
