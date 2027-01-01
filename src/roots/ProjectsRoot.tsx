@@ -2,6 +2,7 @@ import React from "react";
 import { Composition, Folder, Still } from "remotion";
 import {
   SqliteOriginStory,
+  Thumbnail as SqliteOriginThumbnail,
   SqliteOriginPart01Hook,
   SqliteOriginPart02WarshipBlame,
   SqliteOriginPart03SimpleIdea,
@@ -308,6 +309,27 @@ export const ProjectsRoot: React.FC = () => {
             fps={SQLITE_FPS}
             width={SQLITE_WIDTH}
             height={SQLITE_HEIGHT}
+          />
+          <Still
+            id="SqliteOriginStory-Thumbnail"
+            component={SqliteOriginThumbnail}
+            defaultProps={{ variant: "lost-paycheck" as const }}
+            width={1280}
+            height={720}
+          />
+          <Still
+            id="SqliteOriginStory-Thumbnail-Alt2"
+            component={SqliteOriginThumbnail}
+            defaultProps={{ variant: "client-said-no" as const }}
+            width={1280}
+            height={720}
+          />
+          <Still
+            id="SqliteOriginStory-Thumbnail-Alt3"
+            component={SqliteOriginThumbnail}
+            defaultProps={{ variant: "three-engineers" as const }}
+            width={1280}
+            height={720}
           />
         </Folder>
       </Folder>

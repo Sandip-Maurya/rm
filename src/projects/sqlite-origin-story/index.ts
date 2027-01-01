@@ -16,4 +16,6 @@ export {
   SCENE_DURATIONS,
   TOTAL_DURATION_IN_FRAMES,
 } from "./constants";
+export { Thumbnail } from "./Thumbnail";
+export type { ThumbnailProps, ThumbnailVariant } from "./Thumbnail";
 export type { SqliteOriginStoryProps } from "./types";
