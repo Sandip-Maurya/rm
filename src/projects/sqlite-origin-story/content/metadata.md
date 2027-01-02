@@ -55,6 +55,20 @@ What's one hard or unpaid season in your life where you kept building anyway —
 3. **Option 3 (`HOW ONE FILE WON` — `1T+` vs `3`):** `src/projects/sqlite-origin-story/content/out/thumbnail_alt3.png` (`1280×720`, `SqliteOriginStory-Thumbnail-Alt3`)
    - **Focal Hook:** `SQLite · $0 VC` · `HOW ONE FILE WON` · `1T+ DATABASES` → `3 ENGINEERS` · `Supported through 2050.`
    - **Visual:** Orbital data constellation background paired with two crisp stat contrast cards.
+4. **Option 4 (`IT'S IN YOUR PHONE.` — recommended for broad CTR):** `src/projects/sqlite-origin-story/content/out/thumbnail_alt4.png` (`1280×720`, `SqliteOriginStory-Thumbnail-Alt4`)
+   - **Focal Hook:** `$0 · BUILT IN 2000` · `IT'S IN YOUR PHONE.` · `(And nobody paid for it.)`
+   - **Visual:** Glowing dusk smartphone with SQLite feather badge popping off the screen — zero jargon, instant self-relevance.
+5. **Option 5 (`REJECTED` → `1 TRILLION`):** `src/projects/sqlite-origin-story/content/out/thumbnail_alt5.png` (`1280×720`, `SqliteOriginStory-Thumbnail-Alt5`)
+   - **Focal Hook:** `YEAR 2000 · NAVY: REJECTED` / `TODAY · WORLDWIDE: 1 TRILLION`
+   - **Visual:** Dramatic diagonal split from USS Oscar Austin cutting dark ocean waves to the Airbus A350 XWB.
+6. **Option 6 (`NOBODY PAID FOR THIS.`):** `src/projects/sqlite-origin-story/content/out/thumbnail_alt6.png` (`1280×720`, `SqliteOriginStory-Thumbnail-Alt6`)
+   - **Focal Hook:** `1 ENGINEER · $0 VC` · `NOBODY PAID FOR THIS.` · `Now it runs in every pocket on Earth.`
+   - **Visual:** Glowing golden-cyan hardware evolution arc (PDA → flip phone → laptop → smartphone).
+
+### High-CTR A/B Test Title Options (Broad Curiosity, No Jargon)
+- **Pair with Option 4:** *The Navy Rejected His Code. Now It Flies on Airplanes.*
+- **Pair with Option 5:** *The Software Hidden Inside Every Phone (He Gave It Away for Free)*
+- **Pair with Option 6:** *Why 3 Engineers Secretly Power 1 Trillion Devices*
 
 ---
 

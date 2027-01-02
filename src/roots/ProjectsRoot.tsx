@@ -331,6 +331,27 @@ export const ProjectsRoot: React.FC = () => {
             width={1280}
             height={720}
           />
+          <Still
+            id="SqliteOriginStory-Thumbnail-Alt4"
+            component={SqliteOriginThumbnail}
+            defaultProps={{ variant: "inside-phone" as const }}
+            width={1280}
+            height={720}
+          />
+          <Still
+            id="SqliteOriginStory-Thumbnail-Alt5"
+            component={SqliteOriginThumbnail}
+            defaultProps={{ variant: "navy-to-airbus" as const }}
+            width={1280}
+            height={720}
+          />
+          <Still
+            id="SqliteOriginStory-Thumbnail-Alt6"
+            component={SqliteOriginThumbnail}
+            defaultProps={{ variant: "nobody-paid" as const }}
+            width={1280}
+            height={720}
+          />
         </Folder>
       </Folder>
 
